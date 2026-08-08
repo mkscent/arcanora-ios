@@ -1,0 +1,7 @@
+{
+  "id": "classic",
+  "name": "Smith-Waite Classic",
+  "isDefault": true,
+  "cardBackAssetName": "card-back-classic",
+  "releaseVersion": "1.0.0"
+}

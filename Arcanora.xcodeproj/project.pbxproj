@@ -6,19 +6,65 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		023AC44F39A6C11A72AC0C4C /* PersistenceControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495397D0AFB3895BE80C9735 /* PersistenceControllerTests.swift */; };
+		047FAA74182053EBD2238E65 /* RevealSequenceDriverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4A065C3233CCF069F4F68B /* RevealSequenceDriverTests.swift */; };
+		268F95A0CB7724B09B493DB3 /* ReadingFlowViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABB808C27967786EBE1E52E /* ReadingFlowViewModelTests.swift */; };
+		321194B93860AF2034D23028 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB17839A4F4C987E39FFCCB /* HomeViewModelTests.swift */; };
+		586426ABF2DFEF0017F95CF4 /* OnboardingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48040DFA3ABC0EBADECE762 /* OnboardingViewModelTests.swift */; };
+		978D420135D94E92E2684B49 /* ContentPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B261D35526681CDA009347A /* ContentPipelineTests.swift */; };
+		98D4DD0F8792FC5978EBE1E1 /* Bundled in Resources */ = {isa = PBXBuildFile; fileRef = CCD7975605C96CB5EDFB8C8C /* Bundled */; };
+		B4C3701F57171AA8B4816563 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F527974F94CA7BF554314172 /* Foundation.framework */; };
+		B88DDC5CE1158E80956FA341 /* ReadingFlowEntitlementGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C7B5AF19D977DAD81D91612 /* ReadingFlowEntitlementGateTests.swift */; };
+		D2CC36DFE3F7F8D8050C6BEC /* DrawEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41388551614D9EAFABADAB42 /* DrawEngineTests.swift */; };
+		FD8778C4D98856D26B58F5F6 /* AIContextBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B5CA64555018BAEDC93D85 /* AIContextBuilderTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		200B95A77418731790E90815 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6BDF4BE302709BF00CE9AB6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6BDF4C5302709BF00CE9AB6;
+			remoteInfo = Arcanora;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		3B261D35526681CDA009347A /* ContentPipelineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentPipelineTests.swift; sourceTree = "<group>"; };
+		3C7B5AF19D977DAD81D91612 /* ReadingFlowEntitlementGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReadingFlowEntitlementGateTests.swift; sourceTree = "<group>"; };
+		41388551614D9EAFABADAB42 /* DrawEngineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DrawEngineTests.swift; sourceTree = "<group>"; };
+		495397D0AFB3895BE80C9735 /* PersistenceControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PersistenceControllerTests.swift; sourceTree = "<group>"; };
+		A1B5CA64555018BAEDC93D85 /* AIContextBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIContextBuilderTests.swift; sourceTree = "<group>"; };
+		A48040DFA3ABC0EBADECE762 /* OnboardingViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingViewModelTests.swift; sourceTree = "<group>"; };
+		A83F26569ED56ACDB07C03CA /* ArcanoraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ArcanoraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD4A065C3233CCF069F4F68B /* RevealSequenceDriverTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RevealSequenceDriverTests.swift; sourceTree = "<group>"; };
+		BCB17839A4F4C987E39FFCCB /* HomeViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
+		CCD7975605C96CB5EDFB8C8C /* Bundled */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Bundled; path = Content/Bundled; sourceTree = "<group>"; };
+		EABB808C27967786EBE1E52E /* ReadingFlowViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReadingFlowViewModelTests.swift; sourceTree = "<group>"; };
+		F527974F94CA7BF554314172 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		F6BDF4C6302709BF00CE9AB6 /* Arcanora.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Arcanora.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F6BDF4C8302709BF00CE9AB6 /* Arcanora */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = Arcanora;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		E2D761FE60EF6DECFA4A0C16 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4C3701F57171AA8B4816563 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F6BDF4C3302709BF00CE9AB6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -29,11 +75,46 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9D2A6F51DD81E5C4D9C389D4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F527974F94CA7BF554314172 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		BA30F47EAC00674AAF6EC0ED /* ArcanoraTests */ = {
+			isa = PBXGroup;
+			children = (
+				495397D0AFB3895BE80C9735 /* PersistenceControllerTests.swift */,
+				3B261D35526681CDA009347A /* ContentPipelineTests.swift */,
+				41388551614D9EAFABADAB42 /* DrawEngineTests.swift */,
+				AD4A065C3233CCF069F4F68B /* RevealSequenceDriverTests.swift */,
+				3C7B5AF19D977DAD81D91612 /* ReadingFlowEntitlementGateTests.swift */,
+				EABB808C27967786EBE1E52E /* ReadingFlowViewModelTests.swift */,
+				BCB17839A4F4C987E39FFCCB /* HomeViewModelTests.swift */,
+				A48040DFA3ABC0EBADECE762 /* OnboardingViewModelTests.swift */,
+				A1B5CA64555018BAEDC93D85 /* AIContextBuilderTests.swift */,
+			);
+			path = ArcanoraTests;
+			sourceTree = "<group>";
+		};
+		C2BCEF624C7007889D20EE14 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9D2A6F51DD81E5C4D9C389D4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		F6BDF4BD302709BF00CE9AB6 = {
 			isa = PBXGroup;
 			children = (
 				F6BDF4C8302709BF00CE9AB6 /* Arcanora */,
 				F6BDF4C7302709BF00CE9AB6 /* Products */,
+				C2BCEF624C7007889D20EE14 /* Frameworks */,
+				BA30F47EAC00674AAF6EC0ED /* ArcanoraTests */,
+				CCD7975605C96CB5EDFB8C8C /* Bundled */,
 			);
 			sourceTree = "<group>";
 		};
@@ -41,6 +122,7 @@
 			isa = PBXGroup;
 			children = (
 				F6BDF4C6302709BF00CE9AB6 /* Arcanora.app */,
+				A83F26569ED56ACDB07C03CA /* ArcanoraTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +130,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C691E05B82C956CF0FB73FE9 /* ArcanoraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A4D6D063DEC6C420F18173F /* Build configuration list for PBXNativeTarget "ArcanoraTests" */;
+			buildPhases = (
+				589C768716158EAD796680E4 /* Sources */,
+				E2D761FE60EF6DECFA4A0C16 /* Frameworks */,
+				2E51481C65471215E7C80EBE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E7ACF6B26BDAD00911CC6153 /* PBXTargetDependency */,
+			);
+			name = ArcanoraTests;
+			productName = ArcanoraTests;
+			productReference = A83F26569ED56ACDB07C03CA /* ArcanoraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		F6BDF4C5302709BF00CE9AB6 /* Arcanora */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F6BDF4D1302709C100CE9AB6 /* Build configuration list for PBXNativeTarget "Arcanora" */;
@@ -64,8 +164,6 @@
 				F6BDF4C8302709BF00CE9AB6 /* Arcanora */,
 			);
 			name = Arcanora;
-			packageProductDependencies = (
-			);
 			productName = Arcanora;
 			productReference = F6BDF4C6302709BF00CE9AB6 /* Arcanora.app */;
 			productType = "com.apple.product-type.application";
@@ -100,21 +198,46 @@
 			projectRoot = "";
 			targets = (
 				F6BDF4C5302709BF00CE9AB6 /* Arcanora */,
+				C691E05B82C956CF0FB73FE9 /* ArcanoraTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		F6BDF4C4302709BF00CE9AB6 /* Resources */ = {
+		2E51481C65471215E7C80EBE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F6BDF4C4302709BF00CE9AB6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98D4DD0F8792FC5978EBE1E1 /* Bundled in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		589C768716158EAD796680E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				023AC44F39A6C11A72AC0C4C /* PersistenceControllerTests.swift in Sources */,
+				978D420135D94E92E2684B49 /* ContentPipelineTests.swift in Sources */,
+				D2CC36DFE3F7F8D8050C6BEC /* DrawEngineTests.swift in Sources */,
+				047FAA74182053EBD2238E65 /* RevealSequenceDriverTests.swift in Sources */,
+				B88DDC5CE1158E80956FA341 /* ReadingFlowEntitlementGateTests.swift in Sources */,
+				268F95A0CB7724B09B493DB3 /* ReadingFlowViewModelTests.swift in Sources */,
+				321194B93860AF2034D23028 /* HomeViewModelTests.swift in Sources */,
+				586426ABF2DFEF0017F95CF4 /* OnboardingViewModelTests.swift in Sources */,
+				FD8778C4D98856D26B58F5F6 /* AIContextBuilderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F6BDF4C2302709BF00CE9AB6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +247,69 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		E7ACF6B26BDAD00911CC6153 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Arcanora;
+			target = F6BDF4C5302709BF00CE9AB6 /* Arcanora */;
+			targetProxy = 200B95A77418731790E90815 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		15CCED8014C0A786F881F55E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = WXU87WZ569;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.ArcanoraTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Arcanora.app/Arcanora";
+				TEST_TARGET_NAME = Arcanora;
+			};
+			name = Debug;
+		};
+		C1143D61FA04609B06F5BA3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = WXU87WZ569;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.ArcanoraTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Arcanora.app/Arcanora";
+				TEST_TARGET_NAME = Arcanora;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		F6BDF4CF302709C100CE9AB6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -246,6 +431,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Arcanora/Arcanora.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WXU87WZ569;
@@ -264,23 +451,25 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.Arcanora;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.5;
 			};
 			name = Debug;
@@ -290,6 +479,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Arcanora/Arcanora.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WXU87WZ569;
@@ -308,23 +499,25 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.Arcanora;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.5;
 			};
 			name = Release;
@@ -332,6 +525,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		8A4D6D063DEC6C420F18173F /* Build configuration list for PBXNativeTarget "ArcanoraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1143D61FA04609B06F5BA3B /* Release */,
+				15CCED8014C0A786F881F55E /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F6BDF4C1302709BF00CE9AB6 /* Build configuration list for PBXProject "Arcanora" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

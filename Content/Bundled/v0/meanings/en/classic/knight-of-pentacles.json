@@ -1,0 +1,27 @@
+{
+  "cardID": "knight-of-pentacles",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Knight of Pentacles",
+    "[PLACEHOLDER] keyword 2 for Knight of Pentacles",
+    "[PLACEHOLDER] keyword 3 for Knight of Pentacles"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Knight of Pentacles. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Knight of Pentacles. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Knight of Pentacles in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Knight of Pentacles in a career and work reading.",
+  "money": "[PLACEHOLDER] Knight of Pentacles in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Knight of Pentacles in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Knight of Pentacles in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Knight of Pentacles — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Knight of Pentacles, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Knight of Pentacles's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Earth) for Knight of Pentacles.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Knight of Pentacles.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Knight of Pentacles.",
+  "relatedCards": [
+    "queen-of-pentacles",
+    "page-of-pentacles"
+  ]
+}

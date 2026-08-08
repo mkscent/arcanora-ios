@@ -1,0 +1,27 @@
+{
+  "cardID": "seven-of-wands",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Seven of Wands",
+    "[PLACEHOLDER] keyword 2 for Seven of Wands",
+    "[PLACEHOLDER] keyword 3 for Seven of Wands"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Seven of Wands. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Seven of Wands. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Seven of Wands in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Seven of Wands in a career and work reading.",
+  "money": "[PLACEHOLDER] Seven of Wands in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Seven of Wands in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Seven of Wands in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Seven of Wands — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Seven of Wands, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Seven of Wands's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Fire) for Seven of Wands.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Seven of Wands.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Seven of Wands.",
+  "relatedCards": [
+    "eight-of-wands",
+    "six-of-wands"
+  ]
+}

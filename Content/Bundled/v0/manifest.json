@@ -1,0 +1,499 @@
+{
+  "contentVersion": "1.0.0",
+  "locale": "en",
+  "deckSlug": "classic",
+  "records": [
+    {
+      "id": "deck",
+      "type": "deck",
+      "version": "1.0.0",
+      "path": "deck.json"
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "version": "1.0.0",
+      "path": "cards.json"
+    },
+    {
+      "id": "spreads",
+      "type": "spreads",
+      "version": "1.0.0",
+      "path": "spreads.json"
+    },
+    {
+      "id": "reflection-prompts-en",
+      "type": "reflectionPrompts",
+      "version": "1.0.0",
+      "path": "reflection-prompts/en.json"
+    },
+    {
+      "id": "meaning-classic-en-the-fool",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-fool.json"
+    },
+    {
+      "id": "meaning-classic-en-the-magician",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-magician.json"
+    },
+    {
+      "id": "meaning-classic-en-the-high-priestess",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-high-priestess.json"
+    },
+    {
+      "id": "meaning-classic-en-the-empress",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-empress.json"
+    },
+    {
+      "id": "meaning-classic-en-the-emperor",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-emperor.json"
+    },
+    {
+      "id": "meaning-classic-en-the-hierophant",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-hierophant.json"
+    },
+    {
+      "id": "meaning-classic-en-the-lovers",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-lovers.json"
+    },
+    {
+      "id": "meaning-classic-en-the-chariot",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-chariot.json"
+    },
+    {
+      "id": "meaning-classic-en-strength",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/strength.json"
+    },
+    {
+      "id": "meaning-classic-en-the-hermit",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-hermit.json"
+    },
+    {
+      "id": "meaning-classic-en-wheel-of-fortune",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/wheel-of-fortune.json"
+    },
+    {
+      "id": "meaning-classic-en-justice",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/justice.json"
+    },
+    {
+      "id": "meaning-classic-en-the-hanged-man",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-hanged-man.json"
+    },
+    {
+      "id": "meaning-classic-en-death",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/death.json"
+    },
+    {
+      "id": "meaning-classic-en-temperance",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/temperance.json"
+    },
+    {
+      "id": "meaning-classic-en-the-devil",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-devil.json"
+    },
+    {
+      "id": "meaning-classic-en-the-tower",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-tower.json"
+    },
+    {
+      "id": "meaning-classic-en-the-star",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-star.json"
+    },
+    {
+      "id": "meaning-classic-en-the-moon",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-moon.json"
+    },
+    {
+      "id": "meaning-classic-en-the-sun",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-sun.json"
+    },
+    {
+      "id": "meaning-classic-en-judgement",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/judgement.json"
+    },
+    {
+      "id": "meaning-classic-en-the-world",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/the-world.json"
+    },
+    {
+      "id": "meaning-classic-en-ace-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ace-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-two-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/two-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-three-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/three-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-four-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/four-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-five-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/five-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-six-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/six-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-seven-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/seven-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-eight-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/eight-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-nine-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/nine-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-ten-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ten-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-page-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/page-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-knight-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/knight-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-queen-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/queen-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-king-of-wands",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/king-of-wands.json"
+    },
+    {
+      "id": "meaning-classic-en-ace-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ace-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-two-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/two-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-three-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/three-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-four-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/four-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-five-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/five-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-six-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/six-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-seven-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/seven-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-eight-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/eight-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-nine-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/nine-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-ten-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ten-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-page-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/page-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-knight-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/knight-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-queen-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/queen-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-king-of-cups",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/king-of-cups.json"
+    },
+    {
+      "id": "meaning-classic-en-ace-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ace-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-two-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/two-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-three-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/three-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-four-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/four-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-five-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/five-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-six-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/six-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-seven-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/seven-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-eight-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/eight-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-nine-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/nine-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-ten-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ten-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-page-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/page-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-knight-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/knight-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-queen-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/queen-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-king-of-swords",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/king-of-swords.json"
+    },
+    {
+      "id": "meaning-classic-en-ace-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ace-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-two-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/two-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-three-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/three-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-four-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/four-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-five-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/five-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-six-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/six-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-seven-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/seven-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-eight-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/eight-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-nine-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/nine-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-ten-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/ten-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-page-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/page-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-knight-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/knight-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-queen-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/queen-of-pentacles.json"
+    },
+    {
+      "id": "meaning-classic-en-king-of-pentacles",
+      "type": "cardMeaning",
+      "version": "1.0.0",
+      "path": "meanings/en/classic/king-of-pentacles.json"
+    }
+  ]
+}

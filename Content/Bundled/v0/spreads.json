@@ -1,0 +1,126 @@
+[
+  {
+    "id": "daily-card",
+    "name": "Daily Card",
+    "cardCount": 1,
+    "sortOrder": 0,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Today"
+      }
+    ]
+  },
+  {
+    "id": "one-card",
+    "name": "One Card",
+    "cardCount": 1,
+    "sortOrder": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Your question"
+      }
+    ]
+  },
+  {
+    "id": "past-present-future",
+    "name": "Past / Present / Future",
+    "cardCount": 3,
+    "sortOrder": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Past"
+      },
+      {
+        "index": 1,
+        "label": "Present"
+      },
+      {
+        "index": 2,
+        "label": "Future"
+      }
+    ]
+  },
+  {
+    "id": "situation-challenge-advice",
+    "name": "Situation / Challenge / Advice",
+    "cardCount": 3,
+    "sortOrder": 3,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Situation"
+      },
+      {
+        "index": 1,
+        "label": "Challenge"
+      },
+      {
+        "index": 2,
+        "label": "Advice"
+      }
+    ]
+  },
+  {
+    "id": "mind-body-spirit",
+    "name": "Mind / Body / Spirit",
+    "cardCount": 3,
+    "sortOrder": 4,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Mind"
+      },
+      {
+        "index": 1,
+        "label": "Body"
+      },
+      {
+        "index": 2,
+        "label": "Spirit"
+      }
+    ]
+  },
+  {
+    "id": "you-them-relationship",
+    "name": "You / Them / The relationship",
+    "cardCount": 3,
+    "sortOrder": 5,
+    "positions": [
+      {
+        "index": 0,
+        "label": "You"
+      },
+      {
+        "index": 1,
+        "label": "Them"
+      },
+      {
+        "index": 2,
+        "label": "The relationship"
+      }
+    ]
+  },
+  {
+    "id": "problem-cause-solution",
+    "name": "Problem / Cause / Solution",
+    "cardCount": 3,
+    "sortOrder": 6,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Problem"
+      },
+      {
+        "index": 1,
+        "label": "Cause"
+      },
+      {
+        "index": 2,
+        "label": "Solution"
+      }
+    ]
+  }
+]

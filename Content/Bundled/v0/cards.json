@@ -1,0 +1,782 @@
+[
+  {
+    "slug": "the-fool",
+    "deckID": "classic",
+    "name": "The Fool",
+    "arcana": "major",
+    "suit": null,
+    "number": 0,
+    "sortOrder": 0,
+    "imageAssetName": "card-the-fool"
+  },
+  {
+    "slug": "the-magician",
+    "deckID": "classic",
+    "name": "The Magician",
+    "arcana": "major",
+    "suit": null,
+    "number": 1,
+    "sortOrder": 1,
+    "imageAssetName": "card-the-magician"
+  },
+  {
+    "slug": "the-high-priestess",
+    "deckID": "classic",
+    "name": "The High Priestess",
+    "arcana": "major",
+    "suit": null,
+    "number": 2,
+    "sortOrder": 2,
+    "imageAssetName": "card-the-high-priestess"
+  },
+  {
+    "slug": "the-empress",
+    "deckID": "classic",
+    "name": "The Empress",
+    "arcana": "major",
+    "suit": null,
+    "number": 3,
+    "sortOrder": 3,
+    "imageAssetName": "card-the-empress"
+  },
+  {
+    "slug": "the-emperor",
+    "deckID": "classic",
+    "name": "The Emperor",
+    "arcana": "major",
+    "suit": null,
+    "number": 4,
+    "sortOrder": 4,
+    "imageAssetName": "card-the-emperor"
+  },
+  {
+    "slug": "the-hierophant",
+    "deckID": "classic",
+    "name": "The Hierophant",
+    "arcana": "major",
+    "suit": null,
+    "number": 5,
+    "sortOrder": 5,
+    "imageAssetName": "card-the-hierophant"
+  },
+  {
+    "slug": "the-lovers",
+    "deckID": "classic",
+    "name": "The Lovers",
+    "arcana": "major",
+    "suit": null,
+    "number": 6,
+    "sortOrder": 6,
+    "imageAssetName": "card-the-lovers"
+  },
+  {
+    "slug": "the-chariot",
+    "deckID": "classic",
+    "name": "The Chariot",
+    "arcana": "major",
+    "suit": null,
+    "number": 7,
+    "sortOrder": 7,
+    "imageAssetName": "card-the-chariot"
+  },
+  {
+    "slug": "strength",
+    "deckID": "classic",
+    "name": "Strength",
+    "arcana": "major",
+    "suit": null,
+    "number": 8,
+    "sortOrder": 8,
+    "imageAssetName": "card-strength"
+  },
+  {
+    "slug": "the-hermit",
+    "deckID": "classic",
+    "name": "The Hermit",
+    "arcana": "major",
+    "suit": null,
+    "number": 9,
+    "sortOrder": 9,
+    "imageAssetName": "card-the-hermit"
+  },
+  {
+    "slug": "wheel-of-fortune",
+    "deckID": "classic",
+    "name": "Wheel of Fortune",
+    "arcana": "major",
+    "suit": null,
+    "number": 10,
+    "sortOrder": 10,
+    "imageAssetName": "card-wheel-of-fortune"
+  },
+  {
+    "slug": "justice",
+    "deckID": "classic",
+    "name": "Justice",
+    "arcana": "major",
+    "suit": null,
+    "number": 11,
+    "sortOrder": 11,
+    "imageAssetName": "card-justice"
+  },
+  {
+    "slug": "the-hanged-man",
+    "deckID": "classic",
+    "name": "The Hanged Man",
+    "arcana": "major",
+    "suit": null,
+    "number": 12,
+    "sortOrder": 12,
+    "imageAssetName": "card-the-hanged-man"
+  },
+  {
+    "slug": "death",
+    "deckID": "classic",
+    "name": "Death",
+    "arcana": "major",
+    "suit": null,
+    "number": 13,
+    "sortOrder": 13,
+    "imageAssetName": "card-death"
+  },
+  {
+    "slug": "temperance",
+    "deckID": "classic",
+    "name": "Temperance",
+    "arcana": "major",
+    "suit": null,
+    "number": 14,
+    "sortOrder": 14,
+    "imageAssetName": "card-temperance"
+  },
+  {
+    "slug": "the-devil",
+    "deckID": "classic",
+    "name": "The Devil",
+    "arcana": "major",
+    "suit": null,
+    "number": 15,
+    "sortOrder": 15,
+    "imageAssetName": "card-the-devil"
+  },
+  {
+    "slug": "the-tower",
+    "deckID": "classic",
+    "name": "The Tower",
+    "arcana": "major",
+    "suit": null,
+    "number": 16,
+    "sortOrder": 16,
+    "imageAssetName": "card-the-tower"
+  },
+  {
+    "slug": "the-star",
+    "deckID": "classic",
+    "name": "The Star",
+    "arcana": "major",
+    "suit": null,
+    "number": 17,
+    "sortOrder": 17,
+    "imageAssetName": "card-the-star"
+  },
+  {
+    "slug": "the-moon",
+    "deckID": "classic",
+    "name": "The Moon",
+    "arcana": "major",
+    "suit": null,
+    "number": 18,
+    "sortOrder": 18,
+    "imageAssetName": "card-the-moon"
+  },
+  {
+    "slug": "the-sun",
+    "deckID": "classic",
+    "name": "The Sun",
+    "arcana": "major",
+    "suit": null,
+    "number": 19,
+    "sortOrder": 19,
+    "imageAssetName": "card-the-sun"
+  },
+  {
+    "slug": "judgement",
+    "deckID": "classic",
+    "name": "Judgement",
+    "arcana": "major",
+    "suit": null,
+    "number": 20,
+    "sortOrder": 20,
+    "imageAssetName": "card-judgement"
+  },
+  {
+    "slug": "the-world",
+    "deckID": "classic",
+    "name": "The World",
+    "arcana": "major",
+    "suit": null,
+    "number": 21,
+    "sortOrder": 21,
+    "imageAssetName": "card-the-world"
+  },
+  {
+    "slug": "ace-of-wands",
+    "deckID": "classic",
+    "name": "Ace of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 1,
+    "sortOrder": 22,
+    "imageAssetName": "card-ace-of-wands"
+  },
+  {
+    "slug": "two-of-wands",
+    "deckID": "classic",
+    "name": "Two of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 2,
+    "sortOrder": 23,
+    "imageAssetName": "card-two-of-wands"
+  },
+  {
+    "slug": "three-of-wands",
+    "deckID": "classic",
+    "name": "Three of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 3,
+    "sortOrder": 24,
+    "imageAssetName": "card-three-of-wands"
+  },
+  {
+    "slug": "four-of-wands",
+    "deckID": "classic",
+    "name": "Four of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 4,
+    "sortOrder": 25,
+    "imageAssetName": "card-four-of-wands"
+  },
+  {
+    "slug": "five-of-wands",
+    "deckID": "classic",
+    "name": "Five of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 5,
+    "sortOrder": 26,
+    "imageAssetName": "card-five-of-wands"
+  },
+  {
+    "slug": "six-of-wands",
+    "deckID": "classic",
+    "name": "Six of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 6,
+    "sortOrder": 27,
+    "imageAssetName": "card-six-of-wands"
+  },
+  {
+    "slug": "seven-of-wands",
+    "deckID": "classic",
+    "name": "Seven of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 7,
+    "sortOrder": 28,
+    "imageAssetName": "card-seven-of-wands"
+  },
+  {
+    "slug": "eight-of-wands",
+    "deckID": "classic",
+    "name": "Eight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 8,
+    "sortOrder": 29,
+    "imageAssetName": "card-eight-of-wands"
+  },
+  {
+    "slug": "nine-of-wands",
+    "deckID": "classic",
+    "name": "Nine of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 9,
+    "sortOrder": 30,
+    "imageAssetName": "card-nine-of-wands"
+  },
+  {
+    "slug": "ten-of-wands",
+    "deckID": "classic",
+    "name": "Ten of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 10,
+    "sortOrder": 31,
+    "imageAssetName": "card-ten-of-wands"
+  },
+  {
+    "slug": "page-of-wands",
+    "deckID": "classic",
+    "name": "Page of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 11,
+    "sortOrder": 32,
+    "imageAssetName": "card-page-of-wands"
+  },
+  {
+    "slug": "knight-of-wands",
+    "deckID": "classic",
+    "name": "Knight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 12,
+    "sortOrder": 33,
+    "imageAssetName": "card-knight-of-wands"
+  },
+  {
+    "slug": "queen-of-wands",
+    "deckID": "classic",
+    "name": "Queen of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 13,
+    "sortOrder": 34,
+    "imageAssetName": "card-queen-of-wands"
+  },
+  {
+    "slug": "king-of-wands",
+    "deckID": "classic",
+    "name": "King of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 14,
+    "sortOrder": 35,
+    "imageAssetName": "card-king-of-wands"
+  },
+  {
+    "slug": "ace-of-cups",
+    "deckID": "classic",
+    "name": "Ace of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 1,
+    "sortOrder": 36,
+    "imageAssetName": "card-ace-of-cups"
+  },
+  {
+    "slug": "two-of-cups",
+    "deckID": "classic",
+    "name": "Two of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 2,
+    "sortOrder": 37,
+    "imageAssetName": "card-two-of-cups"
+  },
+  {
+    "slug": "three-of-cups",
+    "deckID": "classic",
+    "name": "Three of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 3,
+    "sortOrder": 38,
+    "imageAssetName": "card-three-of-cups"
+  },
+  {
+    "slug": "four-of-cups",
+    "deckID": "classic",
+    "name": "Four of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 4,
+    "sortOrder": 39,
+    "imageAssetName": "card-four-of-cups"
+  },
+  {
+    "slug": "five-of-cups",
+    "deckID": "classic",
+    "name": "Five of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 5,
+    "sortOrder": 40,
+    "imageAssetName": "card-five-of-cups"
+  },
+  {
+    "slug": "six-of-cups",
+    "deckID": "classic",
+    "name": "Six of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 6,
+    "sortOrder": 41,
+    "imageAssetName": "card-six-of-cups"
+  },
+  {
+    "slug": "seven-of-cups",
+    "deckID": "classic",
+    "name": "Seven of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 7,
+    "sortOrder": 42,
+    "imageAssetName": "card-seven-of-cups"
+  },
+  {
+    "slug": "eight-of-cups",
+    "deckID": "classic",
+    "name": "Eight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 8,
+    "sortOrder": 43,
+    "imageAssetName": "card-eight-of-cups"
+  },
+  {
+    "slug": "nine-of-cups",
+    "deckID": "classic",
+    "name": "Nine of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 9,
+    "sortOrder": 44,
+    "imageAssetName": "card-nine-of-cups"
+  },
+  {
+    "slug": "ten-of-cups",
+    "deckID": "classic",
+    "name": "Ten of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 10,
+    "sortOrder": 45,
+    "imageAssetName": "card-ten-of-cups"
+  },
+  {
+    "slug": "page-of-cups",
+    "deckID": "classic",
+    "name": "Page of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 11,
+    "sortOrder": 46,
+    "imageAssetName": "card-page-of-cups"
+  },
+  {
+    "slug": "knight-of-cups",
+    "deckID": "classic",
+    "name": "Knight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 12,
+    "sortOrder": 47,
+    "imageAssetName": "card-knight-of-cups"
+  },
+  {
+    "slug": "queen-of-cups",
+    "deckID": "classic",
+    "name": "Queen of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 13,
+    "sortOrder": 48,
+    "imageAssetName": "card-queen-of-cups"
+  },
+  {
+    "slug": "king-of-cups",
+    "deckID": "classic",
+    "name": "King of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 14,
+    "sortOrder": 49,
+    "imageAssetName": "card-king-of-cups"
+  },
+  {
+    "slug": "ace-of-swords",
+    "deckID": "classic",
+    "name": "Ace of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 1,
+    "sortOrder": 50,
+    "imageAssetName": "card-ace-of-swords"
+  },
+  {
+    "slug": "two-of-swords",
+    "deckID": "classic",
+    "name": "Two of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 2,
+    "sortOrder": 51,
+    "imageAssetName": "card-two-of-swords"
+  },
+  {
+    "slug": "three-of-swords",
+    "deckID": "classic",
+    "name": "Three of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 3,
+    "sortOrder": 52,
+    "imageAssetName": "card-three-of-swords"
+  },
+  {
+    "slug": "four-of-swords",
+    "deckID": "classic",
+    "name": "Four of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 4,
+    "sortOrder": 53,
+    "imageAssetName": "card-four-of-swords"
+  },
+  {
+    "slug": "five-of-swords",
+    "deckID": "classic",
+    "name": "Five of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 5,
+    "sortOrder": 54,
+    "imageAssetName": "card-five-of-swords"
+  },
+  {
+    "slug": "six-of-swords",
+    "deckID": "classic",
+    "name": "Six of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 6,
+    "sortOrder": 55,
+    "imageAssetName": "card-six-of-swords"
+  },
+  {
+    "slug": "seven-of-swords",
+    "deckID": "classic",
+    "name": "Seven of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 7,
+    "sortOrder": 56,
+    "imageAssetName": "card-seven-of-swords"
+  },
+  {
+    "slug": "eight-of-swords",
+    "deckID": "classic",
+    "name": "Eight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 8,
+    "sortOrder": 57,
+    "imageAssetName": "card-eight-of-swords"
+  },
+  {
+    "slug": "nine-of-swords",
+    "deckID": "classic",
+    "name": "Nine of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 9,
+    "sortOrder": 58,
+    "imageAssetName": "card-nine-of-swords"
+  },
+  {
+    "slug": "ten-of-swords",
+    "deckID": "classic",
+    "name": "Ten of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 10,
+    "sortOrder": 59,
+    "imageAssetName": "card-ten-of-swords"
+  },
+  {
+    "slug": "page-of-swords",
+    "deckID": "classic",
+    "name": "Page of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 11,
+    "sortOrder": 60,
+    "imageAssetName": "card-page-of-swords"
+  },
+  {
+    "slug": "knight-of-swords",
+    "deckID": "classic",
+    "name": "Knight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 12,
+    "sortOrder": 61,
+    "imageAssetName": "card-knight-of-swords"
+  },
+  {
+    "slug": "queen-of-swords",
+    "deckID": "classic",
+    "name": "Queen of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 13,
+    "sortOrder": 62,
+    "imageAssetName": "card-queen-of-swords"
+  },
+  {
+    "slug": "king-of-swords",
+    "deckID": "classic",
+    "name": "King of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 14,
+    "sortOrder": 63,
+    "imageAssetName": "card-king-of-swords"
+  },
+  {
+    "slug": "ace-of-pentacles",
+    "deckID": "classic",
+    "name": "Ace of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 1,
+    "sortOrder": 64,
+    "imageAssetName": "card-ace-of-pentacles"
+  },
+  {
+    "slug": "two-of-pentacles",
+    "deckID": "classic",
+    "name": "Two of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 2,
+    "sortOrder": 65,
+    "imageAssetName": "card-two-of-pentacles"
+  },
+  {
+    "slug": "three-of-pentacles",
+    "deckID": "classic",
+    "name": "Three of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 3,
+    "sortOrder": 66,
+    "imageAssetName": "card-three-of-pentacles"
+  },
+  {
+    "slug": "four-of-pentacles",
+    "deckID": "classic",
+    "name": "Four of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 4,
+    "sortOrder": 67,
+    "imageAssetName": "card-four-of-pentacles"
+  },
+  {
+    "slug": "five-of-pentacles",
+    "deckID": "classic",
+    "name": "Five of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 5,
+    "sortOrder": 68,
+    "imageAssetName": "card-five-of-pentacles"
+  },
+  {
+    "slug": "six-of-pentacles",
+    "deckID": "classic",
+    "name": "Six of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 6,
+    "sortOrder": 69,
+    "imageAssetName": "card-six-of-pentacles"
+  },
+  {
+    "slug": "seven-of-pentacles",
+    "deckID": "classic",
+    "name": "Seven of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 7,
+    "sortOrder": 70,
+    "imageAssetName": "card-seven-of-pentacles"
+  },
+  {
+    "slug": "eight-of-pentacles",
+    "deckID": "classic",
+    "name": "Eight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 8,
+    "sortOrder": 71,
+    "imageAssetName": "card-eight-of-pentacles"
+  },
+  {
+    "slug": "nine-of-pentacles",
+    "deckID": "classic",
+    "name": "Nine of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 9,
+    "sortOrder": 72,
+    "imageAssetName": "card-nine-of-pentacles"
+  },
+  {
+    "slug": "ten-of-pentacles",
+    "deckID": "classic",
+    "name": "Ten of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 10,
+    "sortOrder": 73,
+    "imageAssetName": "card-ten-of-pentacles"
+  },
+  {
+    "slug": "page-of-pentacles",
+    "deckID": "classic",
+    "name": "Page of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 11,
+    "sortOrder": 74,
+    "imageAssetName": "card-page-of-pentacles"
+  },
+  {
+    "slug": "knight-of-pentacles",
+    "deckID": "classic",
+    "name": "Knight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 12,
+    "sortOrder": 75,
+    "imageAssetName": "card-knight-of-pentacles"
+  },
+  {
+    "slug": "queen-of-pentacles",
+    "deckID": "classic",
+    "name": "Queen of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 13,
+    "sortOrder": 76,
+    "imageAssetName": "card-queen-of-pentacles"
+  },
+  {
+    "slug": "king-of-pentacles",
+    "deckID": "classic",
+    "name": "King of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 14,
+    "sortOrder": 77,
+    "imageAssetName": "card-king-of-pentacles"
+  }
+]

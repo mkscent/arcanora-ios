@@ -1,0 +1,27 @@
+{
+  "cardID": "ace-of-swords",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Ace of Swords",
+    "[PLACEHOLDER] keyword 2 for Ace of Swords",
+    "[PLACEHOLDER] keyword 3 for Ace of Swords"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Ace of Swords. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Ace of Swords. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Ace of Swords in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Ace of Swords in a career and work reading.",
+  "money": "[PLACEHOLDER] Ace of Swords in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Ace of Swords in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Ace of Swords in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Ace of Swords — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Ace of Swords, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Ace of Swords's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Air) for Ace of Swords.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Ace of Swords.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Ace of Swords.",
+  "relatedCards": [
+    "two-of-swords",
+    "king-of-cups"
+  ]
+}

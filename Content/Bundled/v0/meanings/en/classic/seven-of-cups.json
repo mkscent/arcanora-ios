@@ -1,0 +1,27 @@
+{
+  "cardID": "seven-of-cups",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Seven of Cups",
+    "[PLACEHOLDER] keyword 2 for Seven of Cups",
+    "[PLACEHOLDER] keyword 3 for Seven of Cups"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Seven of Cups. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Seven of Cups. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Seven of Cups in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Seven of Cups in a career and work reading.",
+  "money": "[PLACEHOLDER] Seven of Cups in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Seven of Cups in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Seven of Cups in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Seven of Cups — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Seven of Cups, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Seven of Cups's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Water) for Seven of Cups.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Seven of Cups.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Seven of Cups.",
+  "relatedCards": [
+    "eight-of-cups",
+    "six-of-cups"
+  ]
+}

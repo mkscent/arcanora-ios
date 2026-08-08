@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://arcanora.invalid/schema/card-content.schema.json",
+  "title": "Arcanora CardMeaning content record",
+  "description": "One card's authored content for one deck and locale. Mirrors the CardMeaning entity 1:1 (implementation file 01) and CardMeaningPayload.swift (file 02). Every field is required and non-empty — the content-integrity checker (ContentIntegrityChecker.swift) enforces this, including for the placeholder bundle, so the schema stays honest even before real copy exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cardID",
+    "deckID",
+    "locale",
+    "keywords",
+    "uprightMeaning",
+    "reversedMeaning",
+    "love",
+    "career",
+    "money",
+    "personalGrowth",
+    "spirituality",
+    "symbolism",
+    "longDescription",
+    "artworkDescription",
+    "element",
+    "astrologicalAssociation",
+    "numerology",
+    "relatedCards"
+  ],
+  "properties": {
+    "cardID": {
+      "type": "string",
+      "description": "Stable content slug for the card this record describes, e.g. \"the-fool\". Matches Card.slug, never the local Core Data UUID.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "deckID": {
+      "type": "string",
+      "description": "Stable content slug for the deck, e.g. \"classic\". Matches Deck.slug. §11.2: CardMeaning is keyed by (deckID, locale) so alternate decks need no schema change.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP-47 locale tag, e.g. \"en\". §18.4: locale-keyed from day one even though only one locale ships at launch.",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Short association words, most evocative first.",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "uprightMeaning": { "type": "string", "minLength": 1 },
+    "reversedMeaning": { "type": "string", "minLength": 1 },
+    "love": { "type": "string", "minLength": 1 },
+    "career": { "type": "string", "minLength": 1 },
+    "money": { "type": "string", "minLength": 1 },
+    "personalGrowth": { "type": "string", "minLength": 1 },
+    "spirituality": { "type": "string", "minLength": 1 },
+    "symbolism": { "type": "string", "minLength": 1 },
+    "longDescription": { "type": "string", "minLength": 1 },
+    "artworkDescription": {
+      "type": "string",
+      "minLength": 1,
+      "description": "VoiceOver description of the card artwork (§6.11). P0-required for all 78 cards, never deferred, never generic."
+    },
+    "element": { "type": "string", "minLength": 1 },
+    "astrologicalAssociation": { "type": "string", "minLength": 1 },
+    "numerology": { "type": "string", "minLength": 1 },
+    "relatedCards": {
+      "type": "array",
+      "description": "Slugs of thematically related cards, not prose.",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    }
+  }
+}

@@ -7,15 +7,52 @@
 
 import SwiftUI
 
+private struct PlaceholderTabView: View {
+    let title: String
+
+    var body: some View {
+        ZStack {
+            Color.surfaceVoid.ignoresSafeArea()
+            Text(title)
+                .font(.title1)
+                .foregroundStyle(Color.textPrimary)
+        }
+    }
+}
+
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            homeTab
+                .tabItem { Label("Home", systemImage: "house") }
+
+            // File 05 fills this in.
+            PlaceholderTabView(title: "Read")
+                .tabItem { Label("Read", systemImage: "moon.stars") }
+
+            // File 13 fills this in.
+            PlaceholderTabView(title: "Journal")
+                .tabItem { Label("Journal", systemImage: "book") }
+
+            // File 14 fills this in.
+            PlaceholderTabView(title: "Learn")
+                .tabItem { Label("Learn", systemImage: "sparkles") }
+
+            // No dedicated file yet.
+            PlaceholderTabView(title: "Profile")
+                .tabItem { Label("Profile", systemImage: "person") }
         }
-        .padding()
+        .tint(Color.accentGold)
+        .preferredColorScheme(.dark)
+    }
+
+    @ViewBuilder
+    private var homeTab: some View {
+        if let homeView = HomeView() {
+            homeView
+        } else {
+            PlaceholderTabView(title: "Home")
+        }
     }
 }
 

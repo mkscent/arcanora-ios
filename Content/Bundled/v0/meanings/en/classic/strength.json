@@ -1,0 +1,27 @@
+{
+  "cardID": "strength",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Strength",
+    "[PLACEHOLDER] keyword 2 for Strength",
+    "[PLACEHOLDER] keyword 3 for Strength"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Strength. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Strength. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Strength in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Strength in a career and work reading.",
+  "money": "[PLACEHOLDER] Strength in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Strength in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Strength in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Strength — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Strength, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Strength's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Spirit) for Strength.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Strength.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Strength.",
+  "relatedCards": [
+    "the-hermit",
+    "the-chariot"
+  ]
+}

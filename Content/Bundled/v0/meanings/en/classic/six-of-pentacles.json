@@ -1,0 +1,27 @@
+{
+  "cardID": "six-of-pentacles",
+  "deckID": "classic",
+  "locale": "en",
+  "keywords": [
+    "[PLACEHOLDER] keyword 1 for Six of Pentacles",
+    "[PLACEHOLDER] keyword 2 for Six of Pentacles",
+    "[PLACEHOLDER] keyword 3 for Six of Pentacles"
+  ],
+  "uprightMeaning": "[PLACEHOLDER] Upright meaning for Six of Pentacles. This stands in for the authored reading a contracted tarot writer will provide per PRD §12.1 — reflective, exploratory language, never a flat prediction.",
+  "reversedMeaning": "[PLACEHOLDER] Reversed meaning for Six of Pentacles. Placeholder prose describing how this card's energy turns inward or stalls when drawn reversed.",
+  "love": "[PLACEHOLDER] Six of Pentacles in a love and relationships reading.",
+  "career": "[PLACEHOLDER] Six of Pentacles in a career and work reading.",
+  "money": "[PLACEHOLDER] Six of Pentacles in a money and finances reading.",
+  "personalGrowth": "[PLACEHOLDER] Six of Pentacles in a personal growth reading.",
+  "spirituality": "[PLACEHOLDER] Six of Pentacles in a spirituality and inner life reading.",
+  "symbolism": "[PLACEHOLDER] Symbolism notes for Six of Pentacles — the imagery, figures, and traditional visual motifs a reader would learn to recognise.",
+  "longDescription": "[PLACEHOLDER] Long-form description of Six of Pentacles, roughly the length of the eventual encyclopedia entry, so layout and the 68-character measure can be tested against realistic prose before real copy exists. This placeholder paragraph runs several sentences so text wrapping, Dynamic Type reflow, and scroll behaviour in the encyclopedia detail view all have something representative to render against.",
+  "artworkDescription": "[PLACEHOLDER] VoiceOver description of Six of Pentacles's artwork — a card-specific description of what is depicted, for accessibility (§6.11).",
+  "element": "[PLACEHOLDER] Element (Earth) for Six of Pentacles.",
+  "astrologicalAssociation": "[PLACEHOLDER] Astrological association for Six of Pentacles.",
+  "numerology": "[PLACEHOLDER] Numerology notes for Six of Pentacles.",
+  "relatedCards": [
+    "seven-of-pentacles",
+    "five-of-pentacles"
+  ]
+}

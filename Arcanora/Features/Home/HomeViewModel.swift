@@ -1,0 +1,141 @@
+//
+//  HomeViewModel.swift
+//  Arcanora
+//
+//  §7.3: Home has one job — get the user into today's reading in one tap. Everything here
+//  is a read of already-persisted state; nothing on this screen ever draws a card itself
+//  (that's file 05, launched from here).
+//
+
+import Combine
+import CoreData
+import Foundation
+
+enum DailyCardHomeState {
+    case loading
+    case undrawn
+    case drawn(reading: Reading, readingCard: ReadingCard, meaningSnippet: String)
+}
+
+@MainActor
+final class HomeViewModel: ObservableObject {
+    /// Insights are never surfaced before this many completed readings — the honest
+    /// progress line references the same number (§10.3, §7.3).
+    static let insightThreshold = 10
+
+    @Published private(set) var greeting: String = ""
+    @Published private(set) var dailyCardState: DailyCardHomeState = .loading
+    @Published private(set) var continueReading: Reading?
+    @Published private(set) var recentReading: Reading?
+    @Published private(set) var completedReadingCount: Int = 0
+
+    private let readingRepository: ReadingRepository
+    private let profileRepository: ProfileRepository
+    private let contentRepository: ContentRepository
+    private let deck: Deck
+    private let clock: () -> Date
+    private let timeZone: () -> TimeZone
+
+    init(
+        readingRepository: ReadingRepository,
+        profileRepository: ProfileRepository,
+        contentRepository: ContentRepository,
+        deck: Deck,
+        clock: @escaping () -> Date = Date.init,
+        timeZone: @escaping () -> TimeZone = { .current }
+    ) {
+        self.readingRepository = readingRepository
+        self.profileRepository = profileRepository
+        self.contentRepository = contentRepository
+        self.deck = deck
+        self.clock = clock
+        self.timeZone = timeZone
+    }
+
+    /// Called on appear and on every scene-foreground (§7.3 step 3) — catches a Daily Card
+    /// drawn on another device and synced in, with no manual refresh needed.
+    func refresh() {
+        refreshGreeting()
+        refreshDailyCardState()
+        refreshContinue()
+        refreshRecentReading()
+        refreshInsightProgress()
+    }
+
+    var insightProgressText: String {
+        "Patterns appear after \(Self.insightThreshold) readings — you have \(completedReadingCount)."
+    }
+
+    // MARK: - Greeting
+
+    private func refreshGreeting() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone()
+        let hour = calendar.component(.hour, from: clock())
+        let base: String
+        switch hour {
+        case 5..<12: base = "Good morning"
+        case 12..<18: base = "Good afternoon"
+        default: base = "Good evening"
+        }
+        let displayName = (try? profileRepository.currentProfile())?.displayName
+        if let displayName, !displayName.isEmpty {
+            greeting = "\(base), \(displayName)"
+        } else {
+            greeting = base
+        }
+    }
+
+    // MARK: - Daily Card module
+
+    private func refreshDailyCardState() {
+        let today = DrawEngine.localDateString(for: clock(), timeZone: timeZone())
+        guard
+            let reading = try? readingRepository.dailyCard(localDate: today),
+            let readingCard = reading.cards.first
+        else {
+            dailyCardState = .undrawn
+            return
+        }
+        dailyCardState = .drawn(reading: reading, readingCard: readingCard, meaningSnippet: meaningSnippet(for: readingCard))
+    }
+
+    private func meaningSnippet(for readingCard: ReadingCard) -> String {
+        guard
+            let card = readingCard.card,
+            let cardID = card.id,
+            let deckID = deck.id,
+            let meaning = try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
+        else {
+            return ""
+        }
+        return (readingCard.isReversed ? meaning.reversedMeaning : meaning.uprightMeaning) ?? ""
+    }
+
+    // MARK: - Continue
+
+    private func refreshContinue() {
+        let recent = (try? readingRepository.recentReadings(limit: 10)) ?? []
+        // The Daily Card module already offers its own "Continue reflecting" affordance
+        // (§7.3) for itself, so this row only ever considers other spread types — showing
+        // both for the same reading would be a redundant, confusing double control.
+        continueReading = recent.first { reading in
+            guard !reading.isDailyCard, let id = reading.id else { return false }
+            let neverViewed = !ViewedReadingStore.isViewed(id)
+            let hasDraftJournalEntry = reading.journalEntry != nil && (reading.journalEntry?.note ?? "").isEmpty
+            return neverViewed || hasDraftJournalEntry
+        }
+    }
+
+    // MARK: - Recent reading
+
+    private func refreshRecentReading() {
+        recentReading = (try? readingRepository.recentReadings(limit: 1))?.first
+    }
+
+    // MARK: - Insight preview (progress line only — file 15 ships the real feature)
+
+    private func refreshInsightProgress() {
+        completedReadingCount = (try? readingRepository.totalReadingCount()) ?? 0
+    }
+}
