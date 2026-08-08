@@ -1,0 +1,18 @@
+{
+  "contentVersion": "a3f9c21",
+  "locale": "en",
+  "deckSlug": "classic",
+  "cardContentVersion": "a3f9c21",
+  "spreadsVersion": "6e18b0d",
+  "reflectionPromptsVersion": "0c77f4a",
+  "crisisResourcesVersion": "5b2d9e1",
+  "records": [
+    { "id": "deck", "type": "deck", "version": "6e18b0d", "path": "deck.json" },
+    { "id": "cards", "type": "cards", "version": "a3f9c21", "path": "cards.json" },
+    { "id": "spreads", "type": "spreads", "version": "6e18b0d", "path": "spreads.json" },
+    { "id": "reflection-prompts-en", "type": "reflectionPrompts", "version": "0c77f4a", "path": "reflection-prompts/en.json" },
+    { "id": "meaning-classic-en-the-fool", "type": "cardMeaning", "version": "a3f9c21", "path": "meanings/en/classic/the-fool.json" },
+    { "id": "meaning-classic-en-the-magician", "type": "cardMeaning", "version": "1d40aa7", "path": "meanings/en/classic/the-magician.json" },
+    { "id": "meaning-classic-en-the-star", "type": "cardMeaning", "version": "1d40aa7", "path": "meanings/en/classic/the-star.json" }
+  ]
+}

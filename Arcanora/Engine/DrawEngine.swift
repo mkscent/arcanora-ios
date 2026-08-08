@@ -146,6 +146,60 @@ final class DrawEngine {
         )
     }
 
+    // MARK: - Clarification card (§7.5, file 12)
+
+    /// The AI follow-up sheet's clarification-card flow, drawn through this same engine
+    /// and the same `SystemRandomNumberGenerator` as every other draw — no special-cased
+    /// randomness (per this file's own header rule). Excludes cards already present in
+    /// this reading so a clarification can never duplicate an existing draw, and uses the
+    /// reading's own `reversalsEnabledSnapshot` rather than live preferences, so a
+    /// clarification's reversal rule always matches the reading it's clarifying even if
+    /// the user has changed their preference since.
+    @discardableResult
+    func drawClarificationCard(into reading: Reading, deck: Deck) throws -> ReadingCard {
+        let deckCards = (deck.cards as? Set<Card>) ?? []
+        let alreadyDrawnCardIDs = Set(reading.cards.compactMap(\.card?.id))
+        let available = deckCards.filter { card in
+            guard let id = card.id else { return true }
+            return !alreadyDrawnCardIDs.contains(id)
+        }
+        guard !available.isEmpty else {
+            throw DrawEngineError.insufficientCards(available: 0, required: 1)
+        }
+
+        var rng = SystemRandomNumberGenerator()
+        guard let card = available.shuffled(using: &rng).first else {
+            throw DrawEngineError.insufficientCards(available: 0, required: 1)
+        }
+        let isReversed = reading.reversalsEnabledSnapshot && Bool.random(using: &rng)
+
+        return try readingRepository.addClarificationCard(to: reading, card: card, isReversed: isReversed)
+    }
+
+    // MARK: - Seeded card (§7.7, file 14)
+
+    /// The encyclopedia's "Read with this card" action: the card is the user's choice, not
+    /// a random draw. Still an independent reversal coin flip, per reversal preferences,
+    /// same as every other draw — only the card identity is non-random. Persisted with
+    /// `isSeededCard: true` so file 15's frequency statistics can exclude it; a forced
+    /// card is never evidence of what the shuffle actually produces.
+    @discardableResult
+    func drawSeeded(card: Card, spread: Spread, deck: Deck, question: String?, category: String?) throws -> Reading {
+        let positions = ((spread.positions as? Set<SpreadPosition>) ?? []).sorted { $0.index < $1.index }
+        guard let position = positions.first else { throw DrawEngineError.noPositions }
+
+        let reversalsEnabled = try preferencesRepository.currentPreferences().reversalsEnabled
+        var rng = SystemRandomNumberGenerator()
+        let isReversed = reversalsEnabled && Bool.random(using: &rng)
+
+        return try readingRepository.createReading(
+            spread: spread, deck: deck, question: question, category: category,
+            isDailyCard: false, readingLocalDate: nil, reversalsEnabled: reversalsEnabled,
+            drawnCards: [DrawnCard(card: card, positionIndex: 0, positionLabel: position.label ?? "", isReversed: isReversed)],
+            isSeededCard: true
+        )
+    }
+
     // MARK: - Randomization
 
     /// Pure and side-effect-free so it can be unit-tested (uniformity, no-duplicates,

@@ -20,6 +20,12 @@ struct ArcanoraApp: App {
         _ = try? CoreDataUserRepository(context: context).currentUser()
         persistenceController.syncStatusMonitor.beginMonitoring()
 
+        // Best-effort purge sweep (file 13 step 10) — bounded by how often the app is
+        // opened, since there's no background-task infrastructure to run this while the
+        // app isn't running at all.
+        let journalRepository = CoreDataJournalRepository(context: context)
+        _ = try? JournalDeletionService(journalRepository: journalRepository).purgeExpiredJournalEntries(now: Date())
+
         // Bundled content load: zero network dependency, safe to re-run (§16.1, §16.5).
         do {
             try ContentLoader(context: context).loadBundledContentIfNeeded()

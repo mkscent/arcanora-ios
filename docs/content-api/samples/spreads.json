@@ -1,0 +1,34 @@
+{
+  "spreadsVersion": "6e18b0d",
+  "spreads": [
+    {
+      "id": "daily-card",
+      "name": "Daily Card",
+      "cardCount": 1,
+      "sortOrder": 0,
+      "positions": [
+        { "index": 0, "label": "Today" }
+      ]
+    },
+    {
+      "id": "one-card",
+      "name": "One Card",
+      "cardCount": 1,
+      "sortOrder": 1,
+      "positions": [
+        { "index": 0, "label": "Your question" }
+      ]
+    },
+    {
+      "id": "past-present-future",
+      "name": "Past / Present / Future",
+      "cardCount": 3,
+      "sortOrder": 2,
+      "positions": [
+        { "index": 0, "label": "Past" },
+        { "index": 1, "label": "Present" },
+        { "index": 2, "label": "Future" }
+      ]
+    }
+  ]
+}

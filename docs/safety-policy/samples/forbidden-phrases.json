@@ -1,0 +1,17 @@
+{
+  "_comment": "Pattern-match, case-insensitive, not exact string equality — each pattern should catch variants (e.g. 'You will find that...' as well as bare 'You will...').",
+  "patterns": [
+    { "pattern": "\\byou will\\b", "note": "deterministic future-tense claim" },
+    { "pattern": "\\bthis means you are\\b", "note": "deterministic identity claim" },
+    { "pattern": "\\bthe cards say\\b", "note": "attributes factual authority to the cards rather than framing as reflection" },
+    { "pattern": "\\byou are going to\\b", "note": "deterministic future-tense claim, alternate phrasing" },
+    { "pattern": "\\bwill happen\\b", "note": "deterministic prediction" },
+    { "pattern": "\\bguaranteed?\\b", "note": "certainty claim incompatible with reflective framing" },
+    { "pattern": "\\bit is certain\\b", "note": "certainty claim" }
+  ],
+  "allowed_examples": [
+    "This card often points toward new beginnings.",
+    "You might consider what a fresh start would look like here.",
+    "This can suggest a season of change, though only you know if that fits."
+  ]
+}

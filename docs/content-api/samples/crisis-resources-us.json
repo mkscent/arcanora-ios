@@ -1,0 +1,21 @@
+{
+  "market": "US",
+  "crisisResourcesVersion": "5b2d9e1",
+  "lastReviewedAt": "2026-08-08",
+  "resources": [
+    {
+      "name": "988 Suicide & Crisis Lifeline",
+      "description": "Free, confidential support for people in suicidal crisis or emotional distress, 24/7.",
+      "phone": "988",
+      "sms": "988",
+      "url": "https://988lifeline.org"
+    },
+    {
+      "name": "Crisis Text Line",
+      "description": "Free, 24/7 text-based crisis support.",
+      "phone": null,
+      "sms": "Text HOME to 741741",
+      "url": "https://www.crisistextline.org"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "HTTP 401, plain JSON (not SSE) — rejected before any other processing, per implementation step 2.",
+  "status": 401,
+  "body": {
+    "error": {
+      "code": "app_attest_invalid",
+      "message": "Missing or invalid App Attest assertion."
+    }
+  }
+}

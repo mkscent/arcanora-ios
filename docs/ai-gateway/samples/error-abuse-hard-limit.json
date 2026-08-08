@@ -1,0 +1,10 @@
+{
+  "_comment": "HTTP 429, plain JSON (not SSE) — distinct from the soft free-tier paywall signal, which rides the SSE channel instead. This is the one case where blocking/erroring at the transport level is correct (implementation step 3).",
+  "status": 429,
+  "body": {
+    "error": {
+      "code": "abuse_threshold_exceeded",
+      "message": "This key has been flagged for exceeding usage limits and is temporarily hard rate-limited pending review."
+    }
+  }
+}

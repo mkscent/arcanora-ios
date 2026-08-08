@@ -1,0 +1,32 @@
+{
+  "_comment": "Illustrative only — one example body per status code, not a single response.",
+
+  "400_malformed_market": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "invalid_market",
+        "message": "Unrecognized market code 'ZZ'."
+      }
+    }
+  },
+
+  "404_unknown_locale_no_fallback": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "locale_not_found",
+        "message": "No content available for locale 'xx-XX'."
+      }
+    }
+  },
+
+  "empty_delta_is_not_an_error": {
+    "status": 200,
+    "body": {
+      "cardContentVersion": "a3f9c21",
+      "cards": []
+    },
+    "note": "since= matching the current version returns 200 with an empty array, never 304/404 — the client always expects a well-formed body."
+  }
+}

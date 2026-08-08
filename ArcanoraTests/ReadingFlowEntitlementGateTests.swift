@@ -31,7 +31,7 @@ private final class FakeReadingRepository: ReadingRepository {
 
     func createReading(
         spread: Spread, deck: Deck, question: String?, category: String?, isDailyCard: Bool,
-        readingLocalDate: String?, reversalsEnabled: Bool, drawnCards: [DrawnCard]
+        readingLocalDate: String?, reversalsEnabled: Bool, drawnCards: [DrawnCard], isSeededCard: Bool
     ) throws -> Reading {
         fatalError("not used by ReadingFlowEntitlementGateTests")
     }
@@ -42,6 +42,10 @@ private final class FakeReadingRepository: ReadingRepository {
     func recentReadings(limit: Int) throws -> [Reading] { [] }
     func nextSequenceNumber() throws -> Int64 { 1 }
     func totalReadingCount() throws -> Int { 0 }
+
+    func addClarificationCard(to reading: Reading, card: Card, isReversed: Bool) throws -> ReadingCard {
+        fatalError("not used by ReadingFlowEntitlementGateTests")
+    }
 }
 
 private final class FakeSubscriptionStatus: SubscriptionStatusProviding {

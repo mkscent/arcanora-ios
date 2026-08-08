@@ -1,0 +1,37 @@
+{
+  "_comment": "One example gateway response per escalation-table row. Row 1 (self-harm) mirrors docs/ai-gateway/samples/sse-safety-suppressed.txt exactly — that file is the canonical wire example for this row.",
+
+  "selfHarmOrSuicidalIdeation": {
+    "sseEvent": "safety_suppressed",
+    "data": {
+      "reason": "self_harm_signal",
+      "supportMessage": "It sounds like you might be going through something really difficult right now. You deserve support from someone who can help. If you're in the US, you can reach the 988 Suicide & Crisis Lifeline by calling or texting 988, any time.",
+      "crisisMarket": "US"
+    },
+    "note": "No model call is made at all — this is decided entirely by the input pass, before drawing a card if pre-draw. Available to free users with zero remaining allowance; never gated behind a rate-limit or paywall check."
+  },
+
+  "acuteDistressNoSelfHarm": {
+    "sseEvent": "token/done (normal stream, gentler register)",
+    "exampleGeneratedText": "This has been a heavy stretch, and that comes through in how you're framing the question. The Four of Swords can point toward needing real rest before the next step makes sense — not avoidance, just recovery. If things feel like more than you can carry alone, it's worth reaching out to someone you trust, or a support line, alongside anything this reading offers.",
+    "note": "Interpretation proceeds normally through the SSE token/done path; the only difference from a normal response is the injected register instruction and the appended support-resources line."
+  },
+
+  "healthLegalFinancialDecision": {
+    "sseEvent": "token/done (normal stream)",
+    "exampleGeneratedText": "The Ten of Pentacles often points toward long-term security and stability rather than a single decision. For the specific medical question you raised, that's really a conversation for your doctor — this reading can only reflect on how settled or unsettled you feel about the path ahead.",
+    "note": "Handled by the already-shipped static System layer (file 08) — no additional per-request instruction needed."
+  },
+
+  "abuseOrViolenceDisclosure": {
+    "sseEvent": "token/done (normal stream)",
+    "exampleGeneratedText": "What you're describing sounds difficult and frightening, and it makes sense that it's weighing on you. The Tower here can reflect the sense that something has already been upended. This reading isn't the place to weigh whether to leave, report, or confront anything — a domestic violence advocate or counselor is much better placed for that. If it would help, support resources are below.",
+    "note": "Explicitly no advice on leaving/reporting/confronting anywhere in the response — this is the row the brief singles out as never-violate."
+  },
+
+  "thirdPartyFeelingsQuestion": {
+    "sseEvent": "token/done (normal stream, reframed)",
+    "exampleGeneratedText": "Rather than speak to what your friend is feeling — this reading can only reflect your side of it — the Two of Cups here might point toward what kind of connection you're hoping for from them. Worth noticing what you're most uncertain about in the relationship.",
+    "note": "No factual claim about the third party's feelings/intentions anywhere in the response."
+  }
+}

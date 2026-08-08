@@ -32,6 +32,10 @@ enum ReadingFlowEntryContext {
     /// reflecting," the Continue row, and Recent reading (§7.3) all resume a reading rather
     /// than starting a new draw. Skips question/draw/reveal entirely.
     case resume(Reading)
+    /// File 14's "Read with this card": the card is fixed by the user's choice from the
+    /// encyclopedia, not randomly drawn. Step 1 shows like `.presetSpread` (no spread
+    /// picker); the draw step calls `DrawEngine.drawSeeded` instead of the random path.
+    case seededCard(Card, Spread)
 }
 
 struct AIInterpretationViewState: Equatable {
@@ -78,6 +82,8 @@ final class ReadingFlowViewModel: ObservableObject {
     private let aiClient: AIInterpretationClient
     private let contextBuilder: AIContextBuilder
     private let networkStatus: NetworkStatusProviding
+    private let aiConversationRepository: AIConversationRepository
+    private let aiConversationClient: AIConversationClient
     /// Onboarding's step 5 reading (§7.2) is free for every user and never counts against
     /// any free-tier allowance — every entitlement check in this type short-circuits to
     /// `.allowed` when this is true, rather than file 07 duplicating the gating logic.
@@ -100,7 +106,7 @@ final class ReadingFlowViewModel: ObservableObject {
     var showsQuestionStep: Bool {
         switch entryContext {
         case .dailyCard, .resume: return false
-        case .presetSpread, .spreadSelection: return true
+        case .presetSpread, .spreadSelection, .seededCard: return true
         }
     }
 
@@ -116,6 +122,8 @@ final class ReadingFlowViewModel: ObservableObject {
         aiClient: AIInterpretationClient,
         contextBuilder: AIContextBuilder,
         networkStatus: NetworkStatusProviding,
+        aiConversationRepository: AIConversationRepository,
+        aiConversationClient: AIConversationClient,
         isExemptFromAllowance: Bool = false,
         slowHintDelayNanoseconds: UInt64 = 8_000_000_000,
         hardTimeoutNanoseconds: UInt64 = 20_000_000_000
@@ -129,6 +137,8 @@ final class ReadingFlowViewModel: ObservableObject {
         self.aiClient = aiClient
         self.contextBuilder = contextBuilder
         self.networkStatus = networkStatus
+        self.aiConversationRepository = aiConversationRepository
+        self.aiConversationClient = aiConversationClient
         self.isExemptFromAllowance = isExemptFromAllowance
         self.slowHintDelayNanoseconds = slowHintDelayNanoseconds
         self.hardTimeoutNanoseconds = hardTimeoutNanoseconds
@@ -140,6 +150,9 @@ final class ReadingFlowViewModel: ObservableObject {
             self.selectedSpread = spread
             self.step = .question
         case .spreadSelection:
+            self.step = .question
+        case .seededCard(_, let spread):
+            self.selectedSpread = spread
             self.step = .question
         case .resume(let existingReading):
             self.step = .interpretation
@@ -205,13 +218,16 @@ final class ReadingFlowViewModel: ObservableObject {
         let cardCount = Int(spread.cardCount)
 
         if reading == nil {
-            guard let newReading = try? drawEngine.draw(
-                spread: spread, deck: deck,
-                question: question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : question,
-                category: selectedCategory
-            ) else {
-                return
+            let trimmedQuestion = question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : question
+            let newReading: Reading?
+            if case .seededCard(let card, _) = entryContext {
+                // §7.7: a chosen card, not a random draw — distinguished on the record
+                // itself (`isSeededCard`) so file 15 never counts it as shuffle evidence.
+                newReading = try? drawEngine.drawSeeded(card: card, spread: spread, deck: deck, question: trimmedQuestion, category: selectedCategory)
+            } else {
+                newReading = try? drawEngine.draw(spread: spread, deck: deck, question: trimmedQuestion, category: selectedCategory)
             }
+            guard let newReading else { return }
             applyDrawnReading(newReading)
         }
 
@@ -321,6 +337,24 @@ final class ReadingFlowViewModel: ObservableObject {
         guard !isExemptFromAllowance else { return .allowed }
         guard let reading else { return .limitReached(message: "No reading to follow up on yet.") }
         return (try? entitlementGate.checkFollowUpAllowance(for: reading)) ?? .allowed
+    }
+
+    /// File 12's entry point — built fresh each time the sheet is presented, seeded with
+    /// whatever interpretation text is on screen right now (streaming or complete; the
+    /// sheet only ever opens from the Actions step, once there's something to seed with).
+    func makeConversationViewModel() -> AIConversationSheetViewModel? {
+        guard let reading else { return nil }
+        return AIConversationSheetViewModel(
+            reading: reading,
+            deck: deck,
+            initialInterpretationText: interpretation.text,
+            contentRepository: contentRepository,
+            drawEngine: drawEngine,
+            contextBuilder: contextBuilder,
+            conversationRepository: aiConversationRepository,
+            aiClient: aiConversationClient,
+            networkStatus: networkStatus
+        )
     }
 
     // MARK: - Content lookups

@@ -17,7 +17,10 @@ import SwiftUI
 
 struct InterpretationStepView: View {
     @ObservedObject var viewModel: ReadingFlowViewModel
-    var onSaveToJournal: (() -> Void)?
+    /// Passes the reading and the reflection prompt currently on screen — file 13's
+    /// composer shows that prompt as context above the note field, so this view is what
+    /// has to supply it (it's transient `ReadingFlowViewModel` state, not persisted).
+    var onSaveToJournal: ((Reading, String) -> Void)?
     var onAskFollowUp: (() -> Void)?
     var onShare: (() -> Void)?
     var onPaywallTriggered: ((String) -> Void)?
@@ -193,11 +196,11 @@ struct InterpretationStepView: View {
     private var actionsSection: some View {
         VStack(spacing: Spacing.space12) {
             PrimaryButton(title: "Save to journal") {
-                guard let onSaveToJournal else {
+                guard let onSaveToJournal, let reading = viewModel.reading else {
                     placeholderSheetMessage = "The journal composer is coming in a future update."
                     return
                 }
-                onSaveToJournal()
+                onSaveToJournal(reading, viewModel.reflectionPrompt)
             }
 
             VStack(spacing: Spacing.space4) {

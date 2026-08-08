@@ -104,6 +104,8 @@ final class ReadingFlowViewModelTests: XCTestCase {
             aiClient: aiClient,
             contextBuilder: contextBuilder,
             networkStatus: networkStatus,
+            aiConversationRepository: CoreDataAIConversationRepository(context: context),
+            aiConversationClient: UnavailableAIConversationClient(),
             isExemptFromAllowance: isExemptFromAllowance,
             slowHintDelayNanoseconds: slowHintMs * 1_000_000,
             hardTimeoutNanoseconds: hardTimeoutMs * 1_000_000

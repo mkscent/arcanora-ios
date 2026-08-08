@@ -12,17 +12,19 @@ import SwiftUI
 
 struct ReadingFlowView: View {
     @StateObject private var viewModel: ReadingFlowViewModel
-    var onSaveToJournal: (() -> Void)?
+    @StateObject private var modalCoordinator = ModalCoordinator()
+    var onSaveToJournal: ((Reading, String) -> Void)?
     var onAskFollowUp: (() -> Void)?
     var onShare: (() -> Void)?
     var onPaywallTriggered: ((String) -> Void)?
     var onExit: (() -> Void)?
 
     @State private var paywallPlaceholderMessage: String?
+    @State private var conversationViewModel: AIConversationSheetViewModel?
 
     init(
         viewModel: ReadingFlowViewModel,
-        onSaveToJournal: (() -> Void)? = nil,
+        onSaveToJournal: ((Reading, String) -> Void)? = nil,
         onAskFollowUp: (() -> Void)? = nil,
         onShare: (() -> Void)? = nil,
         onPaywallTriggered: ((String) -> Void)? = nil,
@@ -50,20 +52,47 @@ struct ReadingFlowView: View {
         .onChange(of: viewModel.blockedByAllowance) { _, newValue in
             guard case .limitReached(let message) = newValue else { return }
             viewModel.blockedByAllowance = nil
+            // §6.12: never stack a second modal on top of the AI conversation sheet — if
+            // it's open, this trigger is simply dropped rather than queued. The two can't
+            // actually collide today (this fires only at the question→draw gate, well
+            // before the interpretation step the conversation sheet opens from), but the
+            // coordinator makes that invariant explicit rather than accidental.
+            guard modalCoordinator.present(.paywall) else { return }
             // File 16 owns the real paywall; this is only the trigger point (implementation
             // file 05 step 9) naming the specific limit hit.
             if let onPaywallTriggered {
                 onPaywallTriggered(message)
+                // The external caller owns that presentation's lifecycle, not this view —
+                // release the slot immediately rather than holding it with no dismiss hook.
+                modalCoordinator.dismiss(.paywall)
             } else {
                 paywallPlaceholderMessage = message
             }
         }
         .sheet(item: Binding(
             get: { paywallPlaceholderMessage.map(PaywallPlaceholderItem.init) },
-            set: { paywallPlaceholderMessage = $0?.message }
+            set: { newValue in
+                paywallPlaceholderMessage = newValue?.message
+                if newValue == nil { modalCoordinator.dismiss(.paywall) }
+            }
         )) { item in
             PaywallPlaceholderView(message: item.message)
         }
+        .appSheet(
+            item: $conversationViewModel,
+            onDismiss: { modalCoordinator.dismiss(.aiConversation) }
+        ) { conversationViewModel in
+            AIConversationSheet(viewModel: conversationViewModel)
+        }
+    }
+
+    private func presentConversationSheet() {
+        guard modalCoordinator.present(.aiConversation) else { return }
+        guard let built = viewModel.makeConversationViewModel() else {
+            modalCoordinator.dismiss(.aiConversation)
+            return
+        }
+        conversationViewModel = built
     }
 
     @ViewBuilder
@@ -79,7 +108,7 @@ struct ReadingFlowView: View {
             InterpretationStepView(
                 viewModel: viewModel,
                 onSaveToJournal: onSaveToJournal,
-                onAskFollowUp: onAskFollowUp,
+                onAskFollowUp: onAskFollowUp ?? presentConversationSheet,
                 onShare: onShare,
                 onPaywallTriggered: onPaywallTriggered
             )
@@ -122,7 +151,7 @@ extension ReadingFlowView {
     init?(
         entryContext: ReadingFlowEntryContext,
         isExemptFromAllowance: Bool = false,
-        onSaveToJournal: (() -> Void)? = nil,
+        onSaveToJournal: ((Reading, String) -> Void)? = nil,
         onAskFollowUp: (() -> Void)? = nil,
         onShare: (() -> Void)? = nil,
         onPaywallTriggered: ((String) -> Void)? = nil,
@@ -178,6 +207,7 @@ extension ReadingFlowViewModel {
         )
         let networkStatus = NetworkStatusMonitor()
         networkStatus.beginMonitoring()
+        let aiConversationRepository = CoreDataAIConversationRepository(context: context)
 
         return ReadingFlowViewModel(
             entryContext: entryContext,
@@ -189,6 +219,8 @@ extension ReadingFlowViewModel {
             aiClient: UnavailableAIInterpretationClient(),
             contextBuilder: contextBuilder,
             networkStatus: networkStatus,
+            aiConversationRepository: aiConversationRepository,
+            aiConversationClient: UnavailableAIConversationClient(),
             isExemptFromAllowance: isExemptFromAllowance
         )
     }

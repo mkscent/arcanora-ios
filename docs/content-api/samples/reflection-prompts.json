@@ -1,0 +1,11 @@
+{
+  "reflectionPromptsVersion": "0c77f4a",
+  "locale": "en",
+  "prompts": [
+    "[SAMPLE] What part of this reading feels most true to where you are right now?",
+    "[SAMPLE] Is there a card here that surprised you? Why do you think it showed up?",
+    "[SAMPLE] What would it look like to act on this reading over the next week?",
+    "[SAMPLE] Which card are you most resistant to hearing right now?",
+    "[SAMPLE] If a friend drew this same reading, what would you tell them?"
+  ]
+}

@@ -21,6 +21,22 @@ extension View {
                 .background(Color.surfaceRaised)
         }
     }
+
+    /// Identity-driven variant (file 12: the AI conversation sheet is keyed by its view
+    /// model, not a plain flag) — same detents/chrome as the `Bool` overload above.
+    func appSheet<Item: Identifiable>(
+        item: Binding<Item?>,
+        onDismiss: (() -> Void)? = nil,
+        @ViewBuilder content: @escaping (Item) -> some View
+    ) -> some View {
+        sheet(item: item, onDismiss: onDismiss) { value in
+            content(value)
+                .presentationDetents([.medium, .large])
+                .presentationCornerRadius(Geometry.sheetRadius)
+                .presentationDragIndicator(.visible)
+                .background(Color.surfaceRaised)
+        }
+    }
 }
 
 #Preview {

@@ -25,6 +25,10 @@ extension ReadingCard {
     /// Denormalized from `SpreadPosition.label` at draw time — never a live reference.
     @NSManaged public var positionLabel: String?
     @NSManaged public var isReversed: Bool
+    /// Set once at creation, never after (§7.5) — a card drawn mid-conversation via the
+    /// AI follow-up sheet's clarification-card flow, permanently distinguished from the
+    /// original draw wherever the reading is displayed.
+    @NSManaged public var isClarification: Bool
     @NSManaged public var drawnAt: Date?
     @NSManaged public var createdAt: Date?
     @NSManaged public var modifiedAt: Date?

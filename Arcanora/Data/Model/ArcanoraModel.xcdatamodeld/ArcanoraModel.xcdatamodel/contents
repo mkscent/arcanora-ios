@@ -121,6 +121,7 @@
         <attribute name="question" optional="YES" attributeType="String"/>
         <attribute name="category" optional="YES" attributeType="String"/>
         <attribute name="isDailyCard" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isSeededCard" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
         <attribute name="readingLocalDate" optional="YES" attributeType="String"/>
         <attribute name="reversalsEnabledSnapshot" optional="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
         <attribute name="drawnAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -138,6 +139,7 @@
         <attribute name="positionIndex" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="positionLabel" optional="YES" attributeType="String"/>
         <attribute name="isReversed" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="isClarification" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
         <attribute name="drawnAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -174,6 +176,14 @@
         <relationship name="reading" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Reading" inverseName="journalEntry" inverseEntity="Reading"/>
         <relationship name="mood" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Mood" inverseName="entries" inverseEntity="Mood"/>
         <relationship name="tags" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Tag" inverseName="entries" inverseEntity="Tag"/>
+    </entity>
+    <entity name="CardFavourite" representedClassName="CardFavourite" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <!-- Keyed by the content bundle's stable slug, not a local Card UUID — same
+             precedent as CardMeaning.relatedCardIDsJSON (file 02), since a favourite must
+             survive a content reseed the way a UUID-keyed reference wouldn't. -->
+        <attribute name="cardSlug" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
     </entity>
     <entity name="Mood" representedClassName="Mood" syncable="YES" codeGenerationType="class">
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>

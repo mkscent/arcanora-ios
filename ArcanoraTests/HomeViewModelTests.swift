@@ -11,6 +11,15 @@ import CoreData
 import XCTest
 @testable import Arcanora
 
+/// Matches `makeViewModel`'s default UTC zone below — without this, `drawEngine` (which
+/// otherwise defaults to the real system timezone) and the view model under test can
+/// disagree about what day "today" is whenever local time and UTC fall on different
+/// calendar days, which is a real, if narrow, window every day, not a hypothetical one.
+private struct UTCDrawEngineClock: DrawEngineClock {
+    func now() -> Date { Date() }
+    func currentTimeZone() -> TimeZone { TimeZone(identifier: "UTC")! }
+}
+
 @MainActor
 final class HomeViewModelTests: XCTestCase {
     private var controller: PersistenceController!
@@ -36,7 +45,7 @@ final class HomeViewModelTests: XCTestCase {
         let userRepository = CoreDataUserRepository(context: context)
         profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
         let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
-        drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: preferencesRepository)
+        drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: preferencesRepository, clock: UTCDrawEngineClock())
 
         deck = try XCTUnwrap(contentRepository.defaultDeck())
         dailyCardSpread = try XCTUnwrap(contentRepository.spread(slug: "daily-card"))

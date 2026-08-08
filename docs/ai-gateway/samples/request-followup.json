@@ -1,0 +1,16 @@
+{
+  "requestType": "followupConversation",
+  "payload": {
+    "system": "You are a thoughtful, grounded tarot reading companion. Speak in reflective, exploratory language — never as flat prediction or medical/financial/legal advice. If the user's own words raise a safety concern (self-harm, crisis), do not interpret the cards; the gateway will substitute a support response before you are called. When prior reading history is provided below, you may reference it explicitly if relevant — do not silently ignore it, and do not fabricate history that wasn't provided.",
+    "cardReference": "Card: The Fool (upright). Keywords: new beginnings, spontaneity, leap of faith. Element: Spirit. Traditional meaning: the start of a journey, innocence, unlimited potential, the risk of naivety.",
+    "reading": "Spread: One Card. Position: Your question. Question: \"What should I focus on this week?\" Category: Career.",
+    "userProfile": "User profile: prefers concise, direct language. Has completed 12 prior readings.",
+    "history": null,
+    "journal": null
+  },
+  "conversationId": "b1f0b3b0-6e1a-4b6a-9e3a-6a2b9d9f0a11",
+  "priorMessages": [
+    { "role": "assistant", "content": "The Fool suggests this week rewards a willing first step more than a fully worked-out plan..." },
+    { "role": "user", "content": "What does that mean if I'm scared to start?" }
+  ]
+}

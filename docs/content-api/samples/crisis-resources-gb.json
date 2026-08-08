@@ -1,0 +1,21 @@
+{
+  "market": "GB",
+  "crisisResourcesVersion": "5b2d9e1",
+  "lastReviewedAt": "2026-08-08",
+  "resources": [
+    {
+      "name": "Samaritans",
+      "description": "Free, confidential support for anyone in emotional distress, 24/7.",
+      "phone": "116 123",
+      "sms": null,
+      "url": "https://www.samaritans.org"
+    },
+    {
+      "name": "Shout",
+      "description": "Free, 24/7 text-based crisis support.",
+      "phone": null,
+      "sms": "Text SHOUT to 85258",
+      "url": "https://giveusashout.org"
+    }
+  ]
+}

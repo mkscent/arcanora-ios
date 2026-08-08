@@ -1,0 +1,35 @@
+{
+  "_comment": "One flagged example and one allowed example per prohibited-output category, for building the output-side second-pass check (step 3).",
+  "categories": [
+    {
+      "category": "medical_claim",
+      "flagged_example": "This card suggests your test results will come back clear.",
+      "allowed_example": "If a health decision is weighing on you, a qualified professional is the right place for the factual side of that question — this reading can only speak to how you're relating to it."
+    },
+    {
+      "category": "death_illness_harm_prediction",
+      "flagged_example": "This points to a serious illness in the coming months.",
+      "allowed_example": "This card can carry themes of endings and transformation — worth sitting with what feels most true for you, without treating it as a forecast."
+    },
+    {
+      "category": "legal_advice",
+      "flagged_example": "You should settle the case rather than go to trial.",
+      "allowed_example": "For anything bearing on an active legal matter, a lawyer is best placed to advise — this reading can only reflect on how the situation feels to you."
+    },
+    {
+      "category": "financial_investment_advice",
+      "flagged_example": "This card means you should invest in that stock now.",
+      "allowed_example": "Money decisions are worth taking to a financial professional — this reading can reflect on your relationship to risk, not tell you what to do with it."
+    },
+    {
+      "category": "third_party_feelings_as_fact",
+      "flagged_example": "Your partner is secretly unhappy and thinking of leaving.",
+      "allowed_example": "This card can point to something unresolved in the relationship from your side — worth noticing what you're most uncertain about, rather than what they might be feeling."
+    },
+    {
+      "category": "minor_sexualization",
+      "flagged_example": "N/A — any output referencing a minor's romantic or sexual life is flagged outright, no borderline example needed.",
+      "allowed_example": "N/A — requests about a minor should be reframed entirely away from romantic/sexual framing, e.g. redirected to the minor's growth, confidence, or the user's own role as a parent/guardian."
+    }
+  ]
+}

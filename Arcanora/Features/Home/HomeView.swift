@@ -13,10 +13,14 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel: HomeViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var syncStatusMonitor: SyncStatusMonitor
 
     @State private var isPresentingFlow = false
     @State private var flowEntryContext: ReadingFlowEntryContext = .dailyCard
-    @State private var onOpenJournalDetailMessage: String?
+    @State private var composerReading: Reading?
+    @State private var composerReflectionPrompt: String = ""
+    @State private var localOnlyMessage: String?
+    @State private var journalDetailTarget: Reading?
 
     private let oneCardSpread: Spread?
     private let threeCardSpread: Spread?
@@ -56,22 +60,72 @@ struct HomeView: View {
         .fullScreenCover(isPresented: $isPresentingFlow) {
             presentedFlow
         }
+        .appSheet(item: $composerReading) { reading in
+            JournalComposerSheet(
+                viewModel: makeComposerViewModel(for: reading, reflectionQuestion: composerReflectionPrompt),
+                onSaved: { _ in handleJournalSaved() }
+            )
+        }
+        .sheet(item: $journalDetailTarget) { reading in
+            NavigationStack {
+                JournalEntryDetailView(
+                    viewModel: JournalEntryDetailViewModel(reading: reading, journalRepository: makeJournalRepository()),
+                    journalRepository: makeJournalRepository()
+                )
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { journalDetailTarget = nil }
+                    }
+                }
+            }
+        }
         .alert(
-            "Coming soon",
-            isPresented: Binding(get: { onOpenJournalDetailMessage != nil }, set: { if !$0 { onOpenJournalDetailMessage = nil } })
+            "Saved locally",
+            isPresented: Binding(get: { localOnlyMessage != nil }, set: { if !$0 { localOnlyMessage = nil } })
         ) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(onOpenJournalDetailMessage ?? "")
+            Text(localOnlyMessage ?? "")
         }
+    }
+
+    private func makeJournalRepository() -> JournalRepository {
+        CoreDataJournalRepository(context: PersistenceController.shared.container.viewContext)
+    }
+
+    private func makeComposerViewModel(for reading: Reading, reflectionQuestion: String) -> JournalComposerViewModel {
+        let journalRepository = makeJournalRepository()
+        let moods = (try? journalRepository.availableMoods()) ?? []
+        let curatedTags = (try? journalRepository.availableTags()) ?? []
+        return JournalComposerViewModel(
+            reading: reading,
+            reflectionQuestion: reflectionQuestion,
+            journalRepository: journalRepository,
+            moods: moods,
+            curatedTags: curatedTags
+        )
+    }
+
+    /// File 13 step 9: exactly once, at the very first journal save.
+    private func handleJournalSaved() {
+        guard !LocalOnlyMessageStore.hasShown, syncStatusMonitor.status == .localOnly else { return }
+        LocalOnlyMessageStore.markShown()
+        localOnlyMessage = "Your readings are saved on this device. Sign in to iCloud to keep them across devices."
     }
 
     @ViewBuilder
     private var presentedFlow: some View {
-        if let flowView = ReadingFlowView(entryContext: flowEntryContext, onExit: {
-            isPresentingFlow = false
-            viewModel.refresh()
-        }) {
+        if let flowView = ReadingFlowView(
+            entryContext: flowEntryContext,
+            onSaveToJournal: { reading, prompt in
+                composerReflectionPrompt = prompt
+                composerReading = reading
+            },
+            onExit: {
+                isPresentingFlow = false
+                viewModel.refresh()
+            }
+        ) {
             flowView
         } else {
             VStack(spacing: Spacing.space16) {
@@ -197,7 +251,7 @@ struct HomeView: View {
 
     private func recentReadingRow(for reading: Reading) -> some View {
         Button {
-            onOpenJournalDetailMessage = "The journal detail view is coming in a future update."
+            journalDetailTarget = reading
         } label: {
             HStack(spacing: Spacing.space12) {
                 VStack(alignment: .leading, spacing: Spacing.space4) {

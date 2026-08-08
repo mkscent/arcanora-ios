@@ -1,0 +1,27 @@
+{
+  "_comment": "Example response to GET /v1/content/cards?locale=en&since=1d40aa7 — only the card(s) whose version changed after the client's known version come back, not the full 78.",
+  "cardContentVersion": "a3f9c21",
+  "cards": [
+    {
+      "cardID": "the-fool",
+      "deckID": "classic",
+      "locale": "en",
+      "keywords": ["new beginnings", "spontaneity", "leap of faith", "innocence"],
+      "uprightMeaning": "[SAMPLE] Upright meaning for The Fool — revised copy, note the added 'innocence' keyword above versus the full-fetch sample.",
+      "reversedMeaning": "[SAMPLE] Reversed meaning for The Fool.",
+      "love": "[SAMPLE] The Fool in a love and relationships reading.",
+      "career": "[SAMPLE] The Fool in a career and work reading.",
+      "money": "[SAMPLE] The Fool in a money and finances reading.",
+      "personalGrowth": "[SAMPLE] The Fool in a personal growth reading.",
+      "spirituality": "[SAMPLE] The Fool in a spirituality and inner life reading.",
+      "symbolism": "[SAMPLE] Symbolism notes for The Fool.",
+      "longDescription": "[SAMPLE] Long-form encyclopedia-style description of The Fool.",
+      "artworkDescription": "[SAMPLE] VoiceOver description of The Fool's artwork.",
+      "element": "Spirit",
+      "astrologicalAssociation": "Uranus",
+      "numerology": "0",
+      "relatedCards": ["the-magician", "king-of-pentacles"],
+      "version": "a3f9c21"
+    }
+  ]
+}

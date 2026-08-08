@@ -28,7 +28,11 @@ protocol ReadingRepository {
         isDailyCard: Bool,
         readingLocalDate: String?,
         reversalsEnabled: Bool,
-        drawnCards: [DrawnCard]
+        drawnCards: [DrawnCard],
+        /// True only for file 14's "Read with this card" (a chosen, not randomly drawn,
+        /// card) — see the convenience overload below for every other caller, which
+        /// forwards `false` so none of them need to change.
+        isSeededCard: Bool
     ) throws -> Reading
 
     func reading(id: UUID) throws -> Reading?
@@ -50,6 +54,34 @@ protocol ReadingRepository {
     /// Supports the free-tier AI interpretation allowance check (§9.4): 3 lifetime, then 1
     /// per week. Pass `nil` for the lifetime count, a week-ago `Date` for the weekly one.
     func aiInterpretationCount(drawnOnOrAfter: Date?) throws -> Int
+
+    /// The one exception to "no update method for a Reading" (file 12, §7.5): appends a
+    /// clarification card drawn mid-conversation. Never mutates or removes an existing
+    /// `ReadingCard` — `positionIndex` continues from the reading's current max, and the
+    /// new card is permanently flagged `isClarification`.
+    @discardableResult
+    func addClarificationCard(to reading: Reading, card: Card, isReversed: Bool) throws -> ReadingCard
+}
+
+extension ReadingRepository {
+    /// Every caller before file 14 — a genuine random draw, never seeded.
+    @discardableResult
+    func createReading(
+        spread: Spread,
+        deck: Deck,
+        question: String?,
+        category: String?,
+        isDailyCard: Bool,
+        readingLocalDate: String?,
+        reversalsEnabled: Bool,
+        drawnCards: [DrawnCard]
+    ) throws -> Reading {
+        try createReading(
+            spread: spread, deck: deck, question: question, category: category,
+            isDailyCard: isDailyCard, readingLocalDate: readingLocalDate,
+            reversalsEnabled: reversalsEnabled, drawnCards: drawnCards, isSeededCard: false
+        )
+    }
 }
 
 final class CoreDataReadingRepository: ReadingRepository {
@@ -80,7 +112,8 @@ final class CoreDataReadingRepository: ReadingRepository {
         isDailyCard: Bool,
         readingLocalDate: String?,
         reversalsEnabled: Bool,
-        drawnCards: [DrawnCard]
+        drawnCards: [DrawnCard],
+        isSeededCard: Bool
     ) throws -> Reading {
         let now = Date()
 
@@ -93,6 +126,7 @@ final class CoreDataReadingRepository: ReadingRepository {
         reading.question = question
         reading.category = category
         reading.isDailyCard = isDailyCard
+        reading.isSeededCard = isSeededCard
         reading.readingLocalDate = readingLocalDate
         reading.reversalsEnabledSnapshot = reversalsEnabled
         reading.drawnAt = now
@@ -173,5 +207,26 @@ final class CoreDataReadingRepository: ReadingRepository {
         }
         request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
         return try context.count(for: request)
+    }
+
+    @discardableResult
+    func addClarificationCard(to reading: Reading, card: Card, isReversed: Bool) throws -> ReadingCard {
+        let now = Date()
+        let nextIndex = (reading.cards.map(\.positionIndex).max() ?? -1) + 1
+
+        let readingCard = ReadingCard(context: context)
+        readingCard.id = UUID()
+        readingCard.reading = reading
+        readingCard.card = card
+        readingCard.positionIndex = nextIndex
+        readingCard.positionLabel = "Clarification"
+        readingCard.isReversed = isReversed
+        readingCard.isClarification = true
+        readingCard.drawnAt = now
+        readingCard.createdAt = now
+        readingCard.modifiedAt = now
+
+        try context.save()
+        return readingCard
     }
 }

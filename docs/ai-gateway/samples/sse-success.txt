@@ -1,0 +1,21 @@
+event: token
+data: {"text": "The Fool "}
+
+event: token
+data: {"text": "suggests this week rewards "}
+
+event: token
+data: {"text": "a willing first step "}
+
+event: token
+data: {"text": "more than a fully worked-out plan. "}
+
+event: token
+data: {"text": "What would it look like to begin "}
+
+event: token
+data: {"text": "before you feel ready?"}
+
+event: done
+data: {"finishReason": "complete", "modelTier": "mid"}
+

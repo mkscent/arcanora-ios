@@ -1,0 +1,13 @@
+{
+  "_comment": "The complete set of fields a zero-retention log entry may contain. Never prompt/response content, never anything joinable back to a specific reading or journal entry.",
+  "timestamp": "2026-08-08T14:03:21Z",
+  "appAttestKeyId": "b64-key-id-abc123",
+  "revenueCatAppUserId": "rc_abc123",
+  "requestType": "oneCardContextual",
+  "modelTier": "mid",
+  "inputTokens": 1840,
+  "outputTokens": 410,
+  "latencyMs": 3120,
+  "costUsd": 0.0142,
+  "outcome": "complete"
+}

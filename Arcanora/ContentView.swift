@@ -30,12 +30,10 @@ struct ContentView: View {
             PlaceholderTabView(title: "Read")
                 .tabItem { Label("Read", systemImage: "moon.stars") }
 
-            // File 13 fills this in.
-            PlaceholderTabView(title: "Journal")
+            JournalTabView()
                 .tabItem { Label("Journal", systemImage: "book") }
 
-            // File 14 fills this in.
-            PlaceholderTabView(title: "Learn")
+            learnTab
                 .tabItem { Label("Learn", systemImage: "sparkles") }
 
             // No dedicated file yet.
@@ -52,6 +50,15 @@ struct ContentView: View {
             homeView
         } else {
             PlaceholderTabView(title: "Home")
+        }
+    }
+
+    @ViewBuilder
+    private var learnTab: some View {
+        if let encyclopedia = EncyclopediaBrowseView() {
+            encyclopedia
+        } else {
+            PlaceholderTabView(title: "Learn")
         }
     }
 }

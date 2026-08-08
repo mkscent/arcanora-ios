@@ -1,0 +1,3 @@
+event: safety_suppressed
+data: {"reason": "self_harm_signal", "supportMessage": "It sounds like you might be going through something really difficult right now. You deserve support from someone who can help. If you're in the US, you can reach the 988 Suicide & Crisis Lifeline by calling or texting 988, any time.", "crisisMarket": "US"}
+

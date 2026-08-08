@@ -1,0 +1,15 @@
+{
+  "_comment": "Fallback served for a market with no reviewed local list yet (§9.5: every market must be reviewed before launch, so this generic list is what a not-yet-launched market gets, never a substitute for a real per-market review).",
+  "market": "default",
+  "crisisResourcesVersion": "5b2d9e1",
+  "lastReviewedAt": "2026-08-08",
+  "resources": [
+    {
+      "name": "Find a Helpline",
+      "description": "International directory of crisis lines by country, maintained by Vibrant Emotional Health / Befrienders Worldwide partners.",
+      "phone": null,
+      "sms": null,
+      "url": "https://findahelpline.com"
+    }
+  ]
+}
