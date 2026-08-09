@@ -36,11 +36,20 @@ final class JournalEntryDetailViewModel: ObservableObject {
     var spreadName: String? { reading.spreadNameSnapshot }
 
     private let journalRepository: JournalRepository
+    private let contentRepository: ContentRepository
 
-    init(reading: Reading, journalRepository: JournalRepository) {
+    init(reading: Reading, journalRepository: JournalRepository, contentRepository: ContentRepository) {
         self.reading = reading
         self.journalRepository = journalRepository
+        self.contentRepository = contentRepository
         load()
+    }
+
+    /// §6.11/file 19: the P0 artwork description for VoiceOver, following the same
+    /// fetch-by-locale pattern as `ReadingFlowViewModel.meaning(for:)`.
+    func meaning(for readingCard: ReadingCard) -> CardMeaning? {
+        guard let card = readingCard.card, let cardID = card.id, let deckID = reading.deck?.id else { return nil }
+        return try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
     }
 
     func load() {

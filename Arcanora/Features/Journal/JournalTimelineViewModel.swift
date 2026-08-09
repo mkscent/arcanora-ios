@@ -37,7 +37,6 @@ struct JournalMonthSection: Identifiable, Equatable {
 
 @MainActor
 final class JournalTimelineViewModel: ObservableObject {
-    static let freeTierHistoryWindowDays = 30
     static let lockedRowMessage = "Entries older than 30 days are part of Premium history. Upgrade to browse your full journal."
 
     @Published private(set) var sections: [JournalMonthSection] = []
@@ -50,7 +49,7 @@ final class JournalTimelineViewModel: ObservableObject {
     @Published var lockedRowTapMessage: String?
 
     private let journalRepository: JournalRepository
-    private let subscriptionStatus: SubscriptionStatusProviding
+    private let entitlementGate: EntitlementGate
     private let deletionService: DeletionService
     private let clock: () -> Date
 
@@ -68,12 +67,12 @@ final class JournalTimelineViewModel: ObservableObject {
 
     init(
         journalRepository: JournalRepository,
-        subscriptionStatus: SubscriptionStatusProviding,
+        entitlementGate: EntitlementGate,
         deletionService: DeletionService,
         clock: @escaping () -> Date = Date.init
     ) {
         self.journalRepository = journalRepository
-        self.subscriptionStatus = subscriptionStatus
+        self.entitlementGate = entitlementGate
         self.deletionService = deletionService
         self.clock = clock
     }
@@ -94,15 +93,15 @@ final class JournalTimelineViewModel: ObservableObject {
         )
         let entries = (try? journalRepository.searchEntries(filter)) ?? []
         isEmpty = entries.isEmpty
-        sections = Self.group(entries: entries, isPremium: (try? subscriptionStatus.isPremium()) ?? false, now: clock())
+        sections = Self.group(entries: entries, entitlementGate: entitlementGate, now: clock())
     }
 
+    /// Returns `false` for a locked row without setting `lockedRowTapMessage` itself — the
+    /// §6.10 Locked-state requirement is that tapping opens the *paywall* with context, so
+    /// the view routes to that first and only falls back to `lockedRowTapMessage`'s alert
+    /// when no paywall presenter is wired (mirroring `beginExport()`'s own fallback).
     func handleRowTapped(_ row: JournalEntryRow) -> Bool {
-        guard !row.isLocked else {
-            lockedRowTapMessage = Self.lockedRowMessage
-            return false
-        }
-        return true
+        !row.isLocked
     }
 
     func delete(entryID: UUID) {
@@ -110,16 +109,14 @@ final class JournalTimelineViewModel: ObservableObject {
         reload()
     }
 
-    private static func group(entries: [JournalEntry], isPremium: Bool, now: Date) -> [JournalMonthSection] {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -freeTierHistoryWindowDays, to: now) ?? now
-
+    private static func group(entries: [JournalEntry], entitlementGate: EntitlementGate, now: Date) -> [JournalMonthSection] {
         var buckets: [String: (title: String, rows: [JournalEntryRow])] = [:]
         var order: [String] = []
 
         for entry in entries {
             let date = entry.createdAt ?? now
             let key = monthKeyFormatter.string(from: date)
-            let isLocked = !isPremium && date < cutoff
+            let isLocked = !((try? entitlementGate.isJournalHistoryVisible(entryDate: date)) ?? true)
 
             let row = JournalEntryRow(
                 id: entry.id ?? UUID(),

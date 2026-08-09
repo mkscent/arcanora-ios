@@ -14,6 +14,7 @@ struct EncyclopediaBrowseView: View {
     @ObservedObject var viewModel: EncyclopediaViewModel
     let contentRepository: ContentRepository
     let favouriteRepository: CardFavouriteRepository
+    var onPaywallTriggered: ((String) -> Void)?
 
     @State private var selectedCard: Card?
 
@@ -43,7 +44,8 @@ struct EncyclopediaBrowseView: View {
                     ),
                     contentRepository: contentRepository,
                     favouriteRepository: favouriteRepository,
-                    onSelectRelatedCard: { selectedCard = $0 }
+                    onSelectRelatedCard: { selectedCard = $0 },
+                    onPaywallTriggered: onPaywallTriggered
                 )
             }
         }
@@ -68,7 +70,7 @@ struct EncyclopediaBrowseView: View {
                 if viewModel.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     EmptyStateView(message: "Search all 78 cards by name.")
                 } else if viewModel.searchResults.isEmpty {
-                    EmptyStateView(message: "No cards match \u{201C}\(viewModel.searchQuery)\u{201D}.")
+                    EmptyStateView(message: "Nothing matches \u{201C}\(viewModel.searchQuery)\u{201D} yet \u{2014} try another name.")
                 } else {
                     cardGrid(viewModel.searchResults)
                 }
@@ -116,12 +118,17 @@ struct EncyclopediaBrowseView: View {
                         selectedCard = card
                     } label: {
                         VStack(spacing: Spacing.space8) {
-                            CardFaceView(artwork: CardArtworkResolver.image(assetName: card.imageAssetName))
+                            CardFaceView(
+                                artwork: CardArtworkResolver.image(assetName: card.imageAssetName),
+                                name: card.name,
+                                artworkDescription: artworkDescription(for: card)
+                            )
                             Text(card.name ?? "")
                                 .font(.caption)
                                 .foregroundStyle(Color.textPrimary)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(2)
+                                .accessibilityHidden(true)
                         }
                     }
                     .buttonStyle(.plain)
@@ -129,6 +136,11 @@ struct EncyclopediaBrowseView: View {
             }
             .padding(Spacing.screenMargin)
         }
+    }
+
+    private func artworkDescription(for card: Card) -> String? {
+        guard let cardID = card.id, let deckID = viewModel.deck.id else { return nil }
+        return (try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en"))?.artworkDescription
     }
 }
 
@@ -138,7 +150,7 @@ extension EncyclopediaBrowseView {
     /// Builds the Learn tab's Encyclopedia surface from the default persistence stack,
     /// mirroring `HomeView.init?()`/`JournalTabView.init()`. Returns `nil` only if bundled
     /// content hasn't loaded — `ArcanoraApp` guarantees that happens before any tab shows.
-    init?() {
+    init?(onPaywallTriggered: ((String) -> Void)? = nil) {
         let context = PersistenceController.shared.container.viewContext
         let contentRepository = CoreDataContentRepository(context: context)
         guard let deck = try? contentRepository.defaultDeck() else { return nil }
@@ -147,7 +159,8 @@ extension EncyclopediaBrowseView {
         self.init(
             viewModel: EncyclopediaViewModel(deck: deck, contentRepository: contentRepository),
             contentRepository: contentRepository,
-            favouriteRepository: favouriteRepository
+            favouriteRepository: favouriteRepository,
+            onPaywallTriggered: onPaywallTriggered
         )
     }
 }

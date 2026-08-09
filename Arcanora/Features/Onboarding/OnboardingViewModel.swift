@@ -130,6 +130,10 @@ final class OnboardingViewModel: ObservableObject {
     /// §15) — there is nothing left to ask once this is called; onboarding simply ends.
     func declineNotifications() {
         try? preferencesRepository.setNotificationPreference(category: "dailyCard", isEnabled: false, timeOfDay: nil)
+        // File 17 step 2: the 14-day re-ask cooldown starts here too — declining this
+        // in-app pre-ask never shows the real system prompt, so `NotificationPermissionCoordinator`
+        // (which only wraps `acceptNotifications`'s path) never gets a chance to record it.
+        NotificationPermissionRequestStore.lastRequestedAt = Date()
         finish()
     }
 

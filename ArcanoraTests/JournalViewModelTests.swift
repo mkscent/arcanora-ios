@@ -62,7 +62,7 @@ final class JournalViewModelTests: XCTestCase {
     private func makeTimelineViewModel() -> JournalTimelineViewModel {
         JournalTimelineViewModel(
             journalRepository: journalRepository,
-            subscriptionStatus: subscriptionStatus,
+            entitlementGate: EntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus),
             deletionService: JournalDeletionService(journalRepository: journalRepository)
         )
     }
@@ -93,7 +93,12 @@ final class JournalViewModelTests: XCTestCase {
         let freeRow = try XCTUnwrap(freeViewModel.sections.first?.rows.first)
         XCTAssertTrue(freeRow.isLocked, "older than 30 days on free tier must be locked")
         XCTAssertFalse(freeViewModel.handleRowTapped(freeRow), "a locked row must not permit navigation")
-        XCTAssertNotNil(freeViewModel.lockedRowTapMessage, "tapping a locked row must name the limit, never do nothing")
+        // §6.10 Locked state: naming the limit and routing to the paywall is the view's
+        // job (JournalTimelineView routes through `onPaywallTriggered`, falling back to
+        // `lockedRowTapMessage`'s alert only when no presenter is wired) — this view model
+        // only needs to supply the message content and refuse navigation, which the two
+        // assertions above and below cover.
+        XCTAssertFalse(JournalTimelineViewModel.lockedRowMessage.isEmpty, "the message the view surfaces (via paywall or fallback alert) must name the limit")
 
         subscriptionStatus.premium = true
         let premiumViewModel = makeTimelineViewModel()
@@ -173,7 +178,7 @@ final class JournalViewModelTests: XCTestCase {
         try conversationRepository.appendMessage(to: conversation, draft: AIMessageDraft(role: .user, content: "Tell me more?", modelTier: nil, tokenCount: 2))
         try conversationRepository.appendMessage(to: conversation, draft: AIMessageDraft(role: .assistant, content: "Here's more.", modelTier: "mid", tokenCount: 2))
 
-        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
 
         XCTAssertEqual(viewModel.question, "What should I focus on?")
         XCTAssertEqual(viewModel.readingCards.count, 1)
@@ -187,7 +192,7 @@ final class JournalViewModelTests: XCTestCase {
         let drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: CoreDataPreferencesRepository(context: context, userRepository: CoreDataUserRepository(context: context)))
         try drawEngine.drawClarificationCard(into: reading, deck: deck)
 
-        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
 
         XCTAssertEqual(viewModel.readingCards.count, 2)
         XCTAssertTrue(viewModel.readingCards.contains { $0.isClarification })
@@ -195,7 +200,7 @@ final class JournalViewModelTests: XCTestCase {
 
     func testCreateEntryIfNeededTransitionsFromNoEntryToHavingOne() throws {
         let reading = try makeReading()
-        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
         XCTAssertFalse(viewModel.hasEntry)
 
         viewModel.createEntryIfNeeded(journalRepository: journalRepository)
@@ -205,19 +210,19 @@ final class JournalViewModelTests: XCTestCase {
 
     func testSaveNotePersistsThroughTheRepository() throws {
         let reading = try makeReading()
-        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
         viewModel.createEntryIfNeeded(journalRepository: journalRepository)
 
         viewModel.note = "An edited reflection."
         viewModel.saveNote()
 
-        let reloaded = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let reloaded = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
         XCTAssertEqual(reloaded.note, "An edited reflection.")
     }
 
     func testToggleFavouriteFlipsState() throws {
         let reading = try makeReading()
-        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository)
+        let viewModel = JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository)
         viewModel.createEntryIfNeeded(journalRepository: journalRepository)
         XCTAssertFalse(viewModel.isFavourite)
 

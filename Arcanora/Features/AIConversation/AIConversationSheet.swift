@@ -16,6 +16,7 @@ struct AIConversationSheet: View {
     @ObservedObject var viewModel: AIConversationSheetViewModel
     @FocusState private var isInputFocused: Bool
     @State private var availableWidth: CGFloat = 320
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -120,7 +121,7 @@ struct AIConversationSheet: View {
                 TextField("Ask a follow-up…", text: $viewModel.draftText, axis: .vertical)
                     .font(.bodyUI)
                     .foregroundStyle(Color.textPrimary)
-                    .lineLimit(1...4)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 1...12 : 1...4)
                     .padding(Spacing.space12)
                     .background(Color.surfaceCard)
                     .clipShape(RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous))

@@ -66,9 +66,15 @@ final class ReadingFlowViewModel: ObservableObject {
     @Published private(set) var reading: Reading?
     @Published private(set) var orderedReadingCards: [ReadingCard] = []
     @Published private(set) var tappedPositionCount: Int = 0
+    /// §6.10 Error state: the draw is the core loop's single most consequential action — a
+    /// failed local Core Data write must surface inline, with a retry, never fail silently.
+    @Published var drawErrorMessage: String?
     @Published private(set) var interpretation = AIInterpretationViewState()
     @Published private(set) var reflectionPrompt: String = ""
     @Published var blockedByAllowance: ReadingAllowanceResult?
+    /// File 18 step 1 — non-nil exactly when a consent decision is newly relevant. The
+    /// view clears this once the user has answered (or dismissed) the prompt.
+    @Published var consentPromptRequest: AIConsentPromptRequest?
 
     let entryContext: ReadingFlowEntryContext
     let availableSpreads: [Spread]
@@ -78,7 +84,7 @@ final class ReadingFlowViewModel: ObservableObject {
     private let deck: Deck
     private let drawEngine: DrawEngine
     private let contentRepository: ContentRepository
-    private let entitlementGate: ReadingFlowEntitlementGate
+    private let entitlementGate: EntitlementGate
     private let aiClient: AIInterpretationClient
     private let contextBuilder: AIContextBuilder
     private let networkStatus: NetworkStatusProviding
@@ -118,7 +124,7 @@ final class ReadingFlowViewModel: ObservableObject {
         availableSpreads: [Spread],
         drawEngine: DrawEngine,
         contentRepository: ContentRepository,
-        entitlementGate: ReadingFlowEntitlementGate,
+        entitlementGate: EntitlementGate,
         aiClient: AIInterpretationClient,
         contextBuilder: AIContextBuilder,
         networkStatus: NetworkStatusProviding,
@@ -195,8 +201,15 @@ final class ReadingFlowViewModel: ObservableObject {
     }
 
     private func performDailyCardDraw() {
-        guard let spread = try? contentRepository.spread(slug: "daily-card") else { return }
-        guard let outcome = try? drawEngine.drawDailyCard(spread: spread, deck: deck) else { return }
+        drawErrorMessage = nil
+        guard let spread = try? contentRepository.spread(slug: "daily-card") else {
+            drawErrorMessage = "Couldn't draw right now. Tap to try again."
+            return
+        }
+        guard let outcome = try? drawEngine.drawDailyCard(spread: spread, deck: deck) else {
+            drawErrorMessage = "Couldn't draw right now. Tap to try again."
+            return
+        }
 
         switch outcome {
         case .newDraw(let newReading):
@@ -214,6 +227,7 @@ final class ReadingFlowViewModel: ObservableObject {
     }
 
     private func performSpreadDraw() {
+        drawErrorMessage = nil
         guard let spread = selectedSpread else { return }
         let cardCount = Int(spread.cardCount)
 
@@ -227,7 +241,10 @@ final class ReadingFlowViewModel: ObservableObject {
             } else {
                 newReading = try? drawEngine.draw(spread: spread, deck: deck, question: trimmedQuestion, category: selectedCategory)
             }
-            guard let newReading else { return }
+            guard let newReading else {
+                drawErrorMessage = "Couldn't draw right now. Tap to try again."
+                return
+            }
             applyDrawnReading(newReading)
         }
 
@@ -267,6 +284,13 @@ final class ReadingFlowViewModel: ObservableObject {
             reflectionPrompt = ReflectionPromptStore.randomPrompt() ?? "What does this card ask you to notice?"
         }
 
+        // File 18 step 3: the master toggle — checked before anything else, so a "no AI"
+        // choice fully bypasses the gateway rather than merely omitting context layers.
+        guard contextBuilder.isAIInterpretationEnabled() else {
+            interpretation = AIInterpretationViewState(phase: .unavailable(reason: "AI interpretation is turned off in Settings. Traditional card meanings are always available above."))
+            return
+        }
+
         if !isExemptFromAllowance,
            let allowance = try? entitlementGate.checkAIInterpretationAllowance(),
            case .limitReached(let message) = allowance {
@@ -277,6 +301,12 @@ final class ReadingFlowViewModel: ObservableObject {
             interpretation = AIInterpretationViewState(phase: .unavailable(reason: "You're offline. Interpret this once you're back online."))
             return
         }
+
+        // File 18 step 1: a non-blocking check — never delays or alters *this* dispatch
+        // (§6.7's beat-2 timing rule), just surfaces the prompt for the UI to show
+        // alongside the streaming response. The consent decision, whichever way it goes,
+        // takes effect starting with the *next* request.
+        consentPromptRequest = contextBuilder.consentPromptNeeded(for: reading)
 
         interpretationTask?.cancel()
         firstTokenWatchdog?.cancel()
@@ -333,10 +363,54 @@ final class ReadingFlowViewModel: ObservableObject {
 
     // MARK: - Step 5 — Actions gating
 
+    /// File 18 step 1 — records the user's answer(s) and clears the prompt. Takes effect
+    /// starting with the next interpretation/follow-up request, never retroactively.
+    func respondToConsentPrompt(historyGranted: Bool?, journalGranted: Bool?) {
+        contextBuilder.recordConsentDecision(historyGranted: historyGranted, journalGranted: journalGranted)
+        consentPromptRequest = nil
+    }
+
+    func dismissConsentPrompt() {
+        consentPromptRequest = nil
+    }
+
     func followUpAllowance() -> ReadingAllowanceResult {
+        guard contextBuilder.isAIInterpretationEnabled() else {
+            return .limitReached(message: "AI interpretation is turned off in Settings.")
+        }
         guard !isExemptFromAllowance else { return .allowed }
         guard let reading else { return .limitReached(message: "No reading to follow up on yet.") }
         return (try? entitlementGate.checkFollowUpAllowance(for: reading)) ?? .allowed
+    }
+
+    /// File 20 step 7: gates the share *action* itself — tapping "Share" on the free tier
+    /// must never reach the share sheet at all, per that file's own acceptance criteria.
+    func shareAllowance() -> ReadingAllowanceResult {
+        guard !isExemptFromAllowance else { return .allowed }
+        return (try? entitlementGate.checkShareExportAllowance()) ?? .allowed
+    }
+
+    /// File 20 steps 4-5: built fresh each time the share sheet opens, seeded with
+    /// whatever's already on screen (the AI interpretation text, if any) rather than
+    /// re-deriving it — mirrors `makeConversationViewModel()`'s own on-demand construction.
+    func makeShareCardViewModel() -> ShareCardViewModel? {
+        guard let reading else { return nil }
+        let cardEntries = orderedReadingCards.map { readingCard -> ShareCardCardEntry in
+            ShareCardCardEntry(
+                id: readingCard.id ?? UUID(),
+                artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
+                name: readingCard.card?.name ?? "",
+                isReversed: readingCard.isReversed,
+                positionLabel: readingCard.positionLabel,
+                traditionalMeaning: traditionalMeaningText(for: readingCard)
+            )
+        }
+        return ShareCardViewModel(
+            cards: cardEntries,
+            question: reading.question,
+            journalNote: reading.journalEntry?.note,
+            aiInterpretation: interpretation.phase == .complete ? interpretation.text : nil
+        )
     }
 
     /// File 12's entry point — built fresh each time the sheet is presented, seeded with
@@ -374,7 +448,8 @@ final class ReadingFlowViewModel: ObservableObject {
             artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
             name: readingCard.card?.name ?? "",
             isReversed: readingCard.isReversed,
-            traditionalMeaning: traditionalMeaningText(for: readingCard)
+            traditionalMeaning: traditionalMeaningText(for: readingCard),
+            artworkDescription: meaning(for: readingCard)?.artworkDescription
         )
     }
 }

@@ -13,6 +13,10 @@ struct QuestionFieldShell: View {
     var placeholder: String = ""
 
     @FocusState private var isFocused: Bool
+    // §6.11/file 19: a 1–4 line cap reads as auto-grow at standard sizes, but at
+    // accessibility Dynamic Type sizes a long question can genuinely need more lines —
+    // capping it there would silently clip rather than reflow.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         TextField(placeholder, text: $text, axis: .vertical)
@@ -20,7 +24,7 @@ struct QuestionFieldShell: View {
             .lineSpacing(LineSpacing.bodyRead)
             .foregroundStyle(Color.textPrimary)
             .tint(Color.accentGold)
-            .lineLimit(1...4)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 1...12 : 1...4)
             .focused($isFocused)
             .padding(Spacing.space12)
             .background(

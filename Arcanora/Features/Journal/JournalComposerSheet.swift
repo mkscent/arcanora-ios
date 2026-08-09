@@ -14,6 +14,7 @@ struct JournalComposerSheet: View {
     @StateObject var viewModel: JournalComposerViewModel
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isNoteFocused: Bool
+    @State private var saveErrorMessage: String?
     var onSaved: ((JournalEntry?) -> Void)?
 
     var body: some View {
@@ -52,15 +53,36 @@ struct JournalComposerSheet: View {
         }
         .background(Color.surfaceRaised)
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Save") {
-                let entry = viewModel.save()
-                dismiss()
-                onSaved?(entry)
+            VStack(spacing: Spacing.space8) {
+                // §6.10 Error state: a failed save keeps the sheet open with the note
+                // intact, rather than dismissing and silently discarding it.
+                if let saveErrorMessage {
+                    Text(saveErrorMessage)
+                        .font(.caption)
+                        .foregroundStyle(Color.accentBurgundy)
+                        .multilineTextAlignment(.center)
+                }
+                PrimaryButton(title: "Save") {
+                    guard let entry = viewModel.save() else {
+                        saveErrorMessage = "That didn't save. Try again?"
+                        return
+                    }
+                    dismiss()
+                    onSaved?(entry)
+                }
             }
             .padding(Spacing.screenMargin)
             .background(Color.surfaceRaised)
         }
         .onAppear { isNoteFocused = true }
+        // §6.11/file 19: the sheet otherwise relies entirely on the system swipe-down
+        // gesture to cancel — no on-screen affordance for a Voice Control user, or a
+        // keyboard-only/switch-control user with no reliable swipe gesture.
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
+            }
+        }
     }
 
     // MARK: - Tags
@@ -116,5 +138,8 @@ struct JournalComposerSheet: View {
                 .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
         }
         .buttonStyle(.plain)
+        // §6.11: selection is conveyed by a gold fill for sighted users — VoiceOver never
+        // announces color, so this is the non-visual equivalent.
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

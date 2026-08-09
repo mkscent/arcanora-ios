@@ -15,6 +15,7 @@ struct FirstReadingStepView: View {
     let onReachedInterpretation: () -> Void
 
     @StateObject private var readingViewModel: ReadingFlowViewModel
+    @State private var isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
 
     init?(onReachedInterpretation: @escaping () -> Void) {
         let context = PersistenceController.shared.container.viewContext
@@ -51,6 +52,10 @@ struct FirstReadingStepView: View {
                 .transition(.opacity)
             }
         }
-        .animation(Motion.quick, value: readingViewModel.step)
+        .animation(isReduceMotionEnabled ? nil : Motion.quick, value: readingViewModel.step)
+        .onAppear { isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.reduceMotionStatusDidChangeNotification)) { _ in
+            isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
+        }
     }
 }

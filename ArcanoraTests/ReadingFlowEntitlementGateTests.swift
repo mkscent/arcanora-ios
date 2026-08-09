@@ -40,6 +40,7 @@ private final class FakeReadingRepository: ReadingRepository {
     func dailyCard(localDate: String) throws -> Reading? { nil }
     func latestDailyCard() throws -> Reading? { nil }
     func recentReadings(limit: Int) throws -> [Reading] { [] }
+    func readingsForAnalysis() throws -> [Reading] { [] }
     func nextSequenceNumber() throws -> Int64 { 1 }
     func totalReadingCount() throws -> Int { 0 }
 

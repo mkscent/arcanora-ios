@@ -15,11 +15,12 @@ struct AIRequestPayload: Equatable {
     let cardReference: String
     let reading: String
     let userProfile: String
-    /// Present only when history gating (§9.2) passes; omitted entirely otherwise — never
-    /// a partial/weaker version.
+    /// Present only when history gating (§9.2) passes and history consent is granted
+    /// (§17.1, split by file 18); omitted entirely otherwise — never a partial/weaker
+    /// version.
     let history: String?
-    /// Present only when history gating passes *and* AI-personalization consent is
-    /// granted (§17.1); omitted otherwise.
+    /// Present only when journal gating passes and journal consent is granted — entirely
+    /// independent of the history layer/consent above (file 18); omitted otherwise.
     let journal: String?
 
     /// System + Card reference lead every payload, in this fixed order, so the shared

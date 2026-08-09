@@ -23,7 +23,19 @@
     <entity name="Preferences" representedClassName="Preferences" syncable="YES" codeGenerationType="class">
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="reversalsEnabled" optional="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
-        <attribute name="aiPersonalizationConsent" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <!-- File 18 step 1: separately declinable per data type — replaces the earlier
+             single bundled `aiPersonalizationConsent` flag. "Asked" and "granted" are
+             tracked separately so the contextual consent prompt can tell "never asked"
+             (show it) apart from "asked and declined" (never re-show it uninvited). -->
+        <attribute name="aiHistoryConsentAsked" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="aiHistoryConsent" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="aiJournalConsentAsked" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="aiJournalConsent" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <!-- File 18 step 3: the master toggle ("Disable AI personalization entirely" in
+             the PRD's own label, though its actual effect is broader — it disables AI
+             interpretation altogether, not just the personalization layers). Default YES
+             — AI interpretation is available unless the user turns it off. -->
+        <attribute name="aiInterpretationEnabled" optional="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
         <attribute name="journalLockEnabled" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
         <attribute name="quietHoursStart" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="quietHoursEnd" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -38,6 +50,11 @@
         <attribute name="source" optional="YES" attributeType="String"/>
         <attribute name="expiresAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="lastValidatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <!-- File 16 step 7's frequency cap: at most 2 more paywall views within 7 days of
+             a dismissal. Lives here (not UserDefaults) because the brief requires it
+             tracked "local + synced," not a per-session-only counter. -->
+        <attribute name="paywallLastDismissedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="paywallViewsSinceDismissal" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <relationship name="user" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="User" inverseName="subscription" inverseEntity="User"/>

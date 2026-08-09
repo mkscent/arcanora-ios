@@ -42,6 +42,10 @@ protocol ReadingRepository {
     /// disagree with the date the draw actually anchored to.
     func latestDailyCard() throws -> Reading?
     func recentReadings(limit: Int) throws -> [Reading]
+    /// Every completed reading, unbounded — file 15's insight engine needs the full
+    /// history to compute distributions, not a capped recent window like
+    /// `recentReadings(limit:)` (which backs UI, not statistics).
+    func readingsForAnalysis() throws -> [Reading]
     func nextSequenceNumber() throws -> Int64
     /// Every reading, regardless of type — backs Home's insight-preview progress line
     /// (§7.3: "Patterns appear after 10 readings — you have {n}"), not the insight engine
@@ -179,6 +183,12 @@ final class CoreDataReadingRepository: ReadingRepository {
         let request = Reading.fetchRequest()
         request.sortDescriptors = [NSSortDescriptor(key: "sequenceNumber", ascending: false)]
         request.fetchLimit = limit
+        return try context.fetch(request)
+    }
+
+    func readingsForAnalysis() throws -> [Reading] {
+        let request = Reading.fetchRequest()
+        request.sortDescriptors = [NSSortDescriptor(key: "sequenceNumber", ascending: true)]
         return try context.fetch(request)
     }
 

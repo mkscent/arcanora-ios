@@ -30,6 +30,8 @@ struct EmptyStateView: View {
 }
 
 #Preview {
-    EmptyStateView(message: "No readings yet.", actionTitle: "Draw your first card") {}
+    // §6.10: the reference example is deliberately an invitation, not an absence — this
+    // component exists specifically to prevent "No readings yet." phrasing from spreading.
+    EmptyStateView(message: "Your readings will gather here.", actionTitle: "Draw your first card") {}
         .background(Color.surfaceVoid)
 }

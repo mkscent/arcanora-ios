@@ -27,6 +27,7 @@ final class HomeViewModelTests: XCTestCase {
     private var contentRepository: ContentRepository!
     private var readingRepository: ReadingRepository!
     private var profileRepository: ProfileRepository!
+    private var subscriptionStatus: SubscriptionStatusProviding!
     private var drawEngine: DrawEngine!
     private var deck: Deck!
     private var dailyCardSpread: Spread!
@@ -44,6 +45,7 @@ final class HomeViewModelTests: XCTestCase {
         readingRepository = CoreDataReadingRepository(context: context)
         let userRepository = CoreDataUserRepository(context: context)
         profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
+        subscriptionStatus = CoreDataSubscriptionStatusProvider(userRepository: userRepository)
         let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
         drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: preferencesRepository, clock: UTCDrawEngineClock())
 
@@ -58,6 +60,7 @@ final class HomeViewModelTests: XCTestCase {
             readingRepository: readingRepository,
             profileRepository: profileRepository,
             contentRepository: contentRepository,
+            subscriptionStatus: subscriptionStatus,
             deck: deck,
             clock: { date },
             timeZone: { zone }
@@ -72,6 +75,26 @@ final class HomeViewModelTests: XCTestCase {
         guard case .undrawn = viewModel.dailyCardState else {
             return XCTFail("expected undrawn state with no prior daily card")
         }
+    }
+
+    // File 20 step 3: `refresh()` keeps the widget's shared cache current on the same
+    // cadence Home itself refreshes on. Skips (not fails) if this test environment can't
+    // resolve the App Group container — see `WidgetSharingTests`' own note on that.
+    func testRefreshWritesTheWidgetSnapshotWhenTheAppGroupContainerIsResolvable() throws {
+        guard WidgetSharing.containerURL != nil else {
+            throw XCTSkip("App Group container isn't resolvable in this test environment.")
+        }
+        try drawEngine.drawDailyCard(spread: dailyCardSpread, deck: deck)
+
+        let viewModel = makeViewModel()
+        viewModel.refresh()
+        guard case .drawn(_, let readingCard, _) = viewModel.dailyCardState else {
+            return XCTFail("expected drawn state once today's daily card exists")
+        }
+
+        let snapshot = WidgetSharing.readSnapshot()
+        XCTAssertTrue(snapshot.isDrawn)
+        XCTAssertEqual(snapshot.cardName, readingCard.card?.name)
     }
 
     func testDrawnStateAfterDailyCardExistsNeverOffersARedraw() throws {

@@ -11,13 +11,25 @@ import CoreData
 protocol PreferencesRepository {
     func currentPreferences() throws -> Preferences
     func setReversalsEnabled(_ enabled: Bool) throws
-    func setAIPersonalizationConsent(_ enabled: Bool) throws
+    /// §17.1/file 18 step 1: separately declinable from journal consent — never a single
+    /// bundled toggle. Also marks the "asked" flag, so the contextual consent prompt
+    /// knows not to ask again regardless of the answer.
+    func setAIHistoryConsent(_ granted: Bool) throws
+    func setAIJournalConsent(_ granted: Bool) throws
+    /// File 18 step 3: the master toggle. When `false`, no AI interpretation of any kind
+    /// runs — not even a plain, non-personalized one — so the app falls back to
+    /// traditional card meanings only.
+    func setAIInterpretationEnabled(_ enabled: Bool) throws
     func setJournalLockEnabled(_ enabled: Bool) throws
     func setQuietHours(start: Date?, end: Date?) throws
     func setPreferredDeckID(_ deckID: UUID?) throws
 
     func notificationPreferences() throws -> [NotificationPreference]
     func setNotificationPreference(category: String, isEnabled: Bool, timeOfDay: Date?) throws
+    /// File 17's lifecycle weekly cap ("max one per week across all lifecycle types
+    /// combined") reads this back via `NotificationPreference.lastSentAt` — the one write
+    /// path for a field file 01 defined but nothing wrote until now.
+    func markNotificationSent(category: String, at date: Date) throws
 }
 
 final class CoreDataPreferencesRepository: PreferencesRepository {
@@ -38,7 +50,11 @@ final class CoreDataPreferencesRepository: PreferencesRepository {
         let preferences = Preferences(context: context)
         preferences.id = UUID()
         preferences.reversalsEnabled = true
-        preferences.aiPersonalizationConsent = false
+        preferences.aiHistoryConsentAsked = false
+        preferences.aiHistoryConsent = false
+        preferences.aiJournalConsentAsked = false
+        preferences.aiJournalConsent = false
+        preferences.aiInterpretationEnabled = true
         preferences.journalLockEnabled = false
         preferences.createdAt = now
         preferences.modifiedAt = now
@@ -54,9 +70,25 @@ final class CoreDataPreferencesRepository: PreferencesRepository {
         try context.save()
     }
 
-    func setAIPersonalizationConsent(_ enabled: Bool) throws {
+    func setAIHistoryConsent(_ granted: Bool) throws {
         let preferences = try currentPreferences()
-        preferences.aiPersonalizationConsent = enabled
+        preferences.aiHistoryConsentAsked = true
+        preferences.aiHistoryConsent = granted
+        preferences.modifiedAt = Date()
+        try context.save()
+    }
+
+    func setAIJournalConsent(_ granted: Bool) throws {
+        let preferences = try currentPreferences()
+        preferences.aiJournalConsentAsked = true
+        preferences.aiJournalConsent = granted
+        preferences.modifiedAt = Date()
+        try context.save()
+    }
+
+    func setAIInterpretationEnabled(_ enabled: Bool) throws {
+        let preferences = try currentPreferences()
+        preferences.aiInterpretationEnabled = enabled
         preferences.modifiedAt = Date()
         try context.save()
     }
@@ -109,6 +141,16 @@ final class CoreDataPreferencesRepository: PreferencesRepository {
         preference.isEnabled = isEnabled
         preference.timeOfDay = timeOfDay
         preference.modifiedAt = Date()
+        try context.save()
+    }
+
+    func markNotificationSent(category: String, at date: Date) throws {
+        let user = try userRepository.currentUser()
+        guard let preference = (user.notificationPreferences as? Set<NotificationPreference>)?.first(where: { $0.category == category }) else {
+            return
+        }
+        preference.lastSentAt = date
+        preference.modifiedAt = date
         try context.save()
     }
 }

@@ -1,0 +1,31 @@
+{
+  "" : {
+    "const-values" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary.swiftconstvalues",
+    "dependencies" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary.d",
+    "diagnostics" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary.dia",
+    "emit-module-dependencies" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary-emit-module.dia",
+    "pch" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgets-primary.swiftdeps"
+  },
+  "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/Arcanora/Shared/Widgets/DailyCardWidgetSnapshot.swift" : {
+    "index-unit-output-path" : "/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidgetSnapshot.o",
+    "llvm-bc" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidgetSnapshot.bc",
+    "object" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidgetSnapshot.o"
+  },
+  "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/ArcanoraWidgets/ArcanoraWidgetsBundle.swift" : {
+    "index-unit-output-path" : "/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgetsBundle.o",
+    "llvm-bc" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgetsBundle.bc",
+    "object" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/ArcanoraWidgetsBundle.o"
+  },
+  "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/ArcanoraWidgets/DailyCardWidget.swift" : {
+    "index-unit-output-path" : "/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidget.o",
+    "llvm-bc" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidget.bc",
+    "object" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/DailyCardWidget.o"
+  },
+  "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/ArcanoraWidgets/WidgetColors.swift" : {
+    "index-unit-output-path" : "/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/WidgetColors.o",
+    "llvm-bc" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/WidgetColors.bc",
+    "object" : "/Users/crescentmusyoki/Code/XCodeProjects/Arcanora/build/Arcanora.build/Release-iphoneos/ArcanoraWidgets.build/Objects-normal/arm64/WidgetColors.o"
+  }
+}

@@ -13,7 +13,8 @@ struct JournalTimelineView: View {
     @ObservedObject var viewModel: JournalTimelineViewModel
     @ObservedObject var lockController: JournalLockController
     let journalRepository: JournalRepository
-    let subscriptionStatus: SubscriptionStatusProviding
+    let contentRepository: ContentRepository
+    let entitlementGate: EntitlementGate
     let exportService: JournalExportService
     var onPaywallTriggered: ((String) -> Void)?
 
@@ -22,12 +23,21 @@ struct JournalTimelineView: View {
     @State private var exportPaywallMessage: String?
     @State private var isPreparingExport = false
     @State private var exportedFileURL: IdentifiableURL?
+    @State private var isPresentingReadingFlow = false
+    @State private var composerReading: Reading?
+    @State private var composerReflectionPrompt: String = ""
 
     var body: some View {
         NavigationStack {
             Group {
                 if viewModel.isEmpty {
-                    EmptyStateView(message: "Your journal is empty. Save a reading to start your first entry.")
+                    // §6.10 Empty state: an invitation, not an absence — never "No entries."
+                    EmptyStateView(
+                        message: "Your readings will gather here.",
+                        actionTitle: "Draw a card"
+                    ) {
+                        isPresentingReadingFlow = true
+                    }
                 } else {
                     list
                 }
@@ -65,7 +75,7 @@ struct JournalTimelineView: View {
             .searchable(text: $viewModel.searchQuery, prompt: "Search notes, questions, cards, tags")
             .navigationDestination(item: $selectedReading) { reading in
                 JournalEntryDetailView(
-                    viewModel: JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository),
+                    viewModel: JournalEntryDetailViewModel(reading: reading, journalRepository: journalRepository, contentRepository: contentRepository),
                     journalRepository: journalRepository
                 )
             }
@@ -87,12 +97,45 @@ struct JournalTimelineView: View {
         } message: {
             Text(exportPaywallMessage ?? "")
         }
+        .fullScreenCover(isPresented: $isPresentingReadingFlow) {
+            presentedReadingFlow
+        }
+        .appSheet(item: $composerReading) { reading in
+            JournalComposerSheet(
+                viewModel: makeComposerViewModel(for: reading, reflectionQuestion: composerReflectionPrompt),
+                onSaved: { _ in viewModel.reload() }
+            )
+        }
         .sheet(item: $exportedFileURL) { item in
             ShareLink(item: item.url) {
                 Label("Share export", systemImage: "square.and.arrow.up")
             }
             .padding(Spacing.screenMargin)
             .presentationDetents([.medium])
+        }
+    }
+
+    @ViewBuilder
+    private var presentedReadingFlow: some View {
+        if let flowView = ReadingFlowView(
+            entryContext: .spreadSelection,
+            onSaveToJournal: { reading, prompt in
+                composerReflectionPrompt = prompt
+                composerReading = reading
+            },
+            onPaywallTriggered: onPaywallTriggered,
+            onExit: { isPresentingReadingFlow = false }
+        ) {
+            flowView
+        } else {
+            VStack(spacing: Spacing.space16) {
+                Text("Getting things ready…")
+                    .font(.bodyRead)
+                    .foregroundStyle(Color.textSecondary)
+                SecondaryButton(title: "Close") { isPresentingReadingFlow = false }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.surfaceVoid.ignoresSafeArea())
         }
     }
 
@@ -104,7 +147,18 @@ struct JournalTimelineView: View {
                         JournalRowView(row: row)
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                guard viewModel.handleRowTapped(row) else { return }
+                                guard viewModel.handleRowTapped(row) else {
+                                    // §6.10 Locked state: tapping opens the paywall with
+                                    // context about what specifically was locked, not a
+                                    // dead-end alert — same fallback pattern as
+                                    // `beginExport()` below, for when no presenter is wired.
+                                    if let onPaywallTriggered {
+                                        onPaywallTriggered(JournalTimelineViewModel.lockedRowMessage)
+                                    } else {
+                                        viewModel.lockedRowTapMessage = JournalTimelineViewModel.lockedRowMessage
+                                    }
+                                    return
+                                }
                                 selectedReading = row.reading
                             }
                             .swipeActions {
@@ -141,9 +195,20 @@ struct JournalTimelineView: View {
         (try? journalRepository.availableMoods()) ?? []
     }
 
+    private func makeComposerViewModel(for reading: Reading, reflectionQuestion: String) -> JournalComposerViewModel {
+        let moods = (try? journalRepository.availableMoods()) ?? []
+        let curatedTags = (try? journalRepository.availableTags()) ?? []
+        return JournalComposerViewModel(
+            reading: reading,
+            reflectionQuestion: reflectionQuestion,
+            journalRepository: journalRepository,
+            moods: moods,
+            curatedTags: curatedTags
+        )
+    }
+
     private func beginExport() {
-        guard (try? subscriptionStatus.isPremium()) == true else {
-            let message = "Exporting your journal is a Premium feature."
+        if case .limitReached(let message) = (try? entitlementGate.checkExportAllowance()) ?? .allowed {
             if let onPaywallTriggered {
                 onPaywallTriggered(message)
             } else {

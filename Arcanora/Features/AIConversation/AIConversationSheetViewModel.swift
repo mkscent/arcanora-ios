@@ -217,17 +217,18 @@ final class AIConversationSheetViewModel: ObservableObject, Identifiable {
             artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
             name: readingCard.card?.name ?? "",
             isReversed: readingCard.isReversed,
-            traditionalMeaning: traditionalMeaningText(for: readingCard)
+            traditionalMeaning: traditionalMeaningText(for: readingCard),
+            artworkDescription: meaning(for: readingCard)?.artworkDescription
         )
     }
 
+    private func meaning(for readingCard: ReadingCard) -> CardMeaning? {
+        guard let card = readingCard.card, let cardID = card.id, let deckID = deck.id else { return nil }
+        return try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
+    }
+
     private func traditionalMeaningText(for readingCard: ReadingCard) -> String {
-        guard
-            let card = readingCard.card,
-            let cardID = card.id,
-            let deckID = deck.id,
-            let meaning = try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
-        else { return "" }
+        guard let meaning = meaning(for: readingCard) else { return "" }
         return (readingCard.isReversed ? meaning.reversedMeaning : meaning.uprightMeaning) ?? ""
     }
 

@@ -18,7 +18,8 @@ struct JournalTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private let journalRepository: JournalRepository
-    private let subscriptionStatus: SubscriptionStatusProviding
+    private let contentRepository: ContentRepository
+    private let entitlementGate: EntitlementGate
     private let exportService: JournalExportService
     private let onPaywallTriggered: ((String) -> Void)?
 
@@ -26,14 +27,16 @@ struct JournalTabView: View {
         lockController: JournalLockController,
         timelineViewModel: JournalTimelineViewModel,
         journalRepository: JournalRepository,
-        subscriptionStatus: SubscriptionStatusProviding,
+        contentRepository: ContentRepository,
+        entitlementGate: EntitlementGate,
         exportService: JournalExportService,
         onPaywallTriggered: ((String) -> Void)? = nil
     ) {
         _lockController = StateObject(wrappedValue: lockController)
         _timelineViewModel = StateObject(wrappedValue: timelineViewModel)
         self.journalRepository = journalRepository
-        self.subscriptionStatus = subscriptionStatus
+        self.contentRepository = contentRepository
+        self.entitlementGate = entitlementGate
         self.exportService = exportService
         self.onPaywallTriggered = onPaywallTriggered
     }
@@ -51,7 +54,8 @@ struct JournalTabView: View {
                     viewModel: timelineViewModel,
                     lockController: lockController,
                     journalRepository: journalRepository,
-                    subscriptionStatus: subscriptionStatus,
+                    contentRepository: contentRepository,
+                    entitlementGate: entitlementGate,
                     exportService: exportService,
                     onPaywallTriggered: onPaywallTriggered
                 )
@@ -71,20 +75,24 @@ extension JournalTabView {
     init(onPaywallTriggered: ((String) -> Void)? = nil) {
         let context = PersistenceController.shared.container.viewContext
         let journalRepository = CoreDataJournalRepository(context: context)
+        let contentRepository = CoreDataContentRepository(context: context)
+        let readingRepository = CoreDataReadingRepository(context: context)
         let userRepository = CoreDataUserRepository(context: context)
         let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
         let subscriptionStatus = CoreDataSubscriptionStatusProvider(userRepository: userRepository)
+        let entitlementGate = EntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus)
         let deletionService = JournalDeletionService(journalRepository: journalRepository)
 
         self.init(
             lockController: JournalLockController(preferencesRepository: preferencesRepository),
             timelineViewModel: JournalTimelineViewModel(
                 journalRepository: journalRepository,
-                subscriptionStatus: subscriptionStatus,
+                entitlementGate: entitlementGate,
                 deletionService: deletionService
             ),
             journalRepository: journalRepository,
-            subscriptionStatus: subscriptionStatus,
+            contentRepository: contentRepository,
+            entitlementGate: entitlementGate,
             exportService: OnDeviceJournalExportService(),
             onPaywallTriggered: onPaywallTriggered
         )

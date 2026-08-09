@@ -83,7 +83,7 @@ final class ReadingFlowViewModelTests: XCTestCase {
         let profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
         let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
         let subscriptionStatus = CoreDataSubscriptionStatusProvider(userRepository: userRepository)
-        let entitlementGate = ReadingFlowEntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus)
+        let entitlementGate = EntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus)
         let drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: preferencesRepository)
         let contextBuilder = AIContextBuilder(
             readingRepository: readingRepository,
@@ -162,6 +162,19 @@ final class ReadingFlowViewModelTests: XCTestCase {
         viewModel.handleDeckTap()
         XCTAssertEqual(viewModel.step, .reveal)
         XCTAssertEqual(viewModel.orderedReadingCards.count, 1)
+        XCTAssertNil(viewModel.drawErrorMessage, "§6.10 Error state must stay absent on the happy path, not just present on failure")
+    }
+
+    func testRevealContentCarriesTheP0ArtworkDescriptionForVoiceOver() throws {
+        let viewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread))
+        viewModel.confirmQuestionAndProceedToDraw()
+        viewModel.handleDeckTap()
+        let card = try XCTUnwrap(viewModel.orderedReadingCards.first)
+
+        let content = viewModel.revealContent(for: card)
+
+        XCTAssertNotNil(content.artworkDescription, "§6.11: every drawn card must carry its written artwork description through to the reveal")
+        XCTAssertFalse(content.artworkDescription?.isEmpty ?? true)
     }
 
     func testDailyCardTapDrawsAndAdvancesToReveal() {
@@ -277,6 +290,65 @@ final class ReadingFlowViewModelTests: XCTestCase {
             return XCTFail("offline must render the AI entry point disabled with a reason, not attempt the request")
         }
         XCTAssertEqual(aiClient.requestCount, 0)
+    }
+
+    func testShareAllowanceIsPremiumOnlyUnlessExempt() throws {
+        let userRepository = CoreDataUserRepository(context: context)
+        let subscriptionRepository = CoreDataSubscriptionRepository(context: context, userRepository: userRepository)
+
+        let freeViewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread))
+        guard case .limitReached = freeViewModel.shareAllowance() else {
+            return XCTFail("expected sharing to be blocked on free tier")
+        }
+
+        try subscriptionRepository.updateFromValidatedEntitlement(tier: .premium, source: "test", expiresAt: nil, validatedAt: Date())
+        let premiumViewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread))
+        XCTAssertEqual(premiumViewModel.shareAllowance(), .allowed)
+
+        try subscriptionRepository.updateFromValidatedEntitlement(tier: .free, source: "test", expiresAt: nil, validatedAt: Date())
+        let exemptViewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread), isExemptFromAllowance: true)
+        XCTAssertEqual(exemptViewModel.shareAllowance(), .allowed, "onboarding's exempt first reading must not be blocked from sharing either")
+    }
+
+    func testShareCardViewModelDefaultsToCardNameAndTraditionalMeaningOnly() throws {
+        let viewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread))
+        viewModel.confirmQuestionAndProceedToDraw()
+        viewModel.handleDeckTap()
+
+        let shareCardViewModel = try XCTUnwrap(viewModel.makeShareCardViewModel())
+
+        XCTAssertTrue(shareCardViewModel.options.includeTraditionalMeaning)
+        XCTAssertFalse(shareCardViewModel.options.includeQuestion)
+        XCTAssertFalse(shareCardViewModel.options.includeJournalNote)
+        XCTAssertFalse(shareCardViewModel.options.includeAIInterpretation)
+
+        let content = shareCardViewModel.content
+        XCTAssertFalse(shareCardViewModel.cards.isEmpty)
+        XCTAssertNotNil(content.traditionalMeaning, "traditional meaning is default-visible per file 20 step 5")
+        XCTAssertNil(content.question, "never included by default")
+        XCTAssertNil(content.journalNote, "never included by default")
+        XCTAssertNil(content.aiInterpretation, "never included by default")
+    }
+
+    func testMasterToggleOffBypassesTheAIGatewayEntirelyNotJustContextLayers() throws {
+        let userRepository = CoreDataUserRepository(context: context)
+        let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
+        try preferencesRepository.setAIInterpretationEnabled(false)
+
+        let viewModel = makeViewModel(entryContext: .presetSpread(oneCardSpread))
+        viewModel.confirmQuestionAndProceedToDraw()
+        viewModel.handleDeckTap()
+        let reading = try XCTUnwrap(viewModel.reading)
+
+        viewModel.beginInterpretation(for: reading)
+
+        guard case .unavailable = viewModel.interpretation.phase else {
+            return XCTFail("the master toggle must short-circuit before any AI client call is even attempted")
+        }
+        XCTAssertEqual(aiClient.requestCount, 0, "turning off AI interpretation must bypass the gateway entirely, not just omit context layers")
+        XCTAssertNil(viewModel.consentPromptRequest, "no consent prompt should ever appear while AI interpretation itself is off")
     }
 
     // MARK: - Traditional meaning renders with zero network dependency

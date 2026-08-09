@@ -13,13 +13,13 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel: HomeViewModel
     @Environment(\.scenePhase) private var scenePhase
-    @EnvironmentObject private var syncStatusMonitor: SyncStatusMonitor
+    @EnvironmentObject private var paywallPresenter: PaywallPresenter
+    @EnvironmentObject private var deepLinkCoordinator: DeepLinkCoordinator
 
     @State private var isPresentingFlow = false
     @State private var flowEntryContext: ReadingFlowEntryContext = .dailyCard
     @State private var composerReading: Reading?
     @State private var composerReflectionPrompt: String = ""
-    @State private var localOnlyMessage: String?
     @State private var journalDetailTarget: Reading?
 
     private let oneCardSpread: Spread?
@@ -52,10 +52,16 @@ struct HomeView: View {
             .padding(.vertical, Spacing.space24)
         }
         .background(Color.surfaceVoid.ignoresSafeArea())
-        .onAppear { viewModel.refresh() }
+        .onAppear {
+            viewModel.refresh()
+            handlePendingDeepLinkIfNeeded()
+        }
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
             viewModel.refresh()
+        }
+        .onChange(of: deepLinkCoordinator.pendingDeepLink) { _, _ in
+            handlePendingDeepLinkIfNeeded()
         }
         .fullScreenCover(isPresented: $isPresentingFlow) {
             presentedFlow
@@ -63,13 +69,13 @@ struct HomeView: View {
         .appSheet(item: $composerReading) { reading in
             JournalComposerSheet(
                 viewModel: makeComposerViewModel(for: reading, reflectionQuestion: composerReflectionPrompt),
-                onSaved: { _ in handleJournalSaved() }
+                onSaved: { _ in viewModel.refresh() }
             )
         }
         .sheet(item: $journalDetailTarget) { reading in
             NavigationStack {
                 JournalEntryDetailView(
-                    viewModel: JournalEntryDetailViewModel(reading: reading, journalRepository: makeJournalRepository()),
+                    viewModel: JournalEntryDetailViewModel(reading: reading, journalRepository: makeJournalRepository(), contentRepository: makeContentRepository()),
                     journalRepository: makeJournalRepository()
                 )
                 .toolbar {
@@ -79,18 +85,14 @@ struct HomeView: View {
                 }
             }
         }
-        .alert(
-            "Saved locally",
-            isPresented: Binding(get: { localOnlyMessage != nil }, set: { if !$0 { localOnlyMessage = nil } })
-        ) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(localOnlyMessage ?? "")
-        }
     }
 
     private func makeJournalRepository() -> JournalRepository {
         CoreDataJournalRepository(context: PersistenceController.shared.container.viewContext)
+    }
+
+    private func makeContentRepository() -> ContentRepository {
+        CoreDataContentRepository(context: PersistenceController.shared.container.viewContext)
     }
 
     private func makeComposerViewModel(for reading: Reading, reflectionQuestion: String) -> JournalComposerViewModel {
@@ -106,13 +108,6 @@ struct HomeView: View {
         )
     }
 
-    /// File 13 step 9: exactly once, at the very first journal save.
-    private func handleJournalSaved() {
-        guard !LocalOnlyMessageStore.hasShown, syncStatusMonitor.status == .localOnly else { return }
-        LocalOnlyMessageStore.markShown()
-        localOnlyMessage = "Your readings are saved on this device. Sign in to iCloud to keep them across devices."
-    }
-
     @ViewBuilder
     private var presentedFlow: some View {
         if let flowView = ReadingFlowView(
@@ -120,6 +115,9 @@ struct HomeView: View {
             onSaveToJournal: { reading, prompt in
                 composerReflectionPrompt = prompt
                 composerReading = reading
+            },
+            onPaywallTriggered: { message in
+                _ = paywallPresenter.present(.limitReached(message: message))
             },
             onExit: {
                 isPresentingFlow = false
@@ -142,6 +140,25 @@ struct HomeView: View {
     private func present(_ context: ReadingFlowEntryContext) {
         flowEntryContext = context
         isPresentingFlow = true
+    }
+
+    /// File 20 step 2: reuses whichever of the Daily Card module's own two entry points
+    /// (`.dailyCard` to draw, `.resume` to reopen what's already drawn) its own button
+    /// would use for the current state — never a second, widget-only entry point.
+    private func handlePendingDeepLinkIfNeeded() {
+        guard let deepLink = deepLinkCoordinator.consumePendingDeepLink() else { return }
+        switch deepLink {
+        case .dailyCard:
+            if case .drawn(let reading, _, _) = viewModel.dailyCardState {
+                present(.resume(reading))
+            } else {
+                present(.dailyCard)
+            }
+        case .paywall:
+            // Handled entirely in `ContentView.onOpenURL` (opens the paywall directly,
+            // never reaches `deepLinkCoordinator.pendingDeepLink`) — unreachable here.
+            break
+        }
     }
 
     // MARK: - Greeting
@@ -175,12 +192,15 @@ struct HomeView: View {
             case .drawn(let reading, let readingCard, let snippet):
                 CardFaceView(
                     artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
-                    isReversed: readingCard.isReversed
+                    isReversed: readingCard.isReversed,
+                    name: readingCard.card?.name,
+                    artworkDescription: viewModel.meaning(for: readingCard)?.artworkDescription
                 )
                 .frame(maxWidth: 160)
                 Text(readingCard.card?.name ?? "")
                     .font(.title2)
                     .foregroundStyle(Color.textPrimary)
+                    .accessibilityHidden(true)
                 Text(snippet)
                     .font(.bodyRead)
                     .foregroundStyle(Color.textSecondary)
@@ -298,11 +318,13 @@ extension HomeView {
         let readingRepository = CoreDataReadingRepository(context: context)
         let userRepository = CoreDataUserRepository(context: context)
         let profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
+        let subscriptionStatus = CoreDataSubscriptionStatusProvider(userRepository: userRepository)
 
         let viewModel = HomeViewModel(
             readingRepository: readingRepository,
             profileRepository: profileRepository,
             contentRepository: contentRepository,
+            subscriptionStatus: subscriptionStatus,
             deck: deck
         )
 

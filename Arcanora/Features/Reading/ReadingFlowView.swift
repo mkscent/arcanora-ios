@@ -15,7 +15,6 @@ struct ReadingFlowView: View {
     @StateObject private var modalCoordinator = ModalCoordinator()
     var onSaveToJournal: ((Reading, String) -> Void)?
     var onAskFollowUp: (() -> Void)?
-    var onShare: (() -> Void)?
     var onPaywallTriggered: ((String) -> Void)?
     var onExit: (() -> Void)?
 
@@ -26,14 +25,12 @@ struct ReadingFlowView: View {
         viewModel: ReadingFlowViewModel,
         onSaveToJournal: ((Reading, String) -> Void)? = nil,
         onAskFollowUp: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
         onPaywallTriggered: ((String) -> Void)? = nil,
         onExit: (() -> Void)? = nil
     ) {
         _viewModel = StateObject(wrappedValue: viewModel)
         self.onSaveToJournal = onSaveToJournal
         self.onAskFollowUp = onAskFollowUp
-        self.onShare = onShare
         self.onPaywallTriggered = onPaywallTriggered
         self.onExit = onExit
     }
@@ -109,7 +106,6 @@ struct ReadingFlowView: View {
                 viewModel: viewModel,
                 onSaveToJournal: onSaveToJournal,
                 onAskFollowUp: onAskFollowUp ?? presentConversationSheet,
-                onShare: onShare,
                 onPaywallTriggered: onPaywallTriggered
             )
         }
@@ -153,7 +149,6 @@ extension ReadingFlowView {
         isExemptFromAllowance: Bool = false,
         onSaveToJournal: ((Reading, String) -> Void)? = nil,
         onAskFollowUp: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
         onPaywallTriggered: ((String) -> Void)? = nil,
         onExit: (() -> Void)? = nil
     ) {
@@ -168,7 +163,6 @@ extension ReadingFlowView {
             viewModel: viewModel,
             onSaveToJournal: onSaveToJournal,
             onAskFollowUp: onAskFollowUp,
-            onShare: onShare,
             onPaywallTriggered: onPaywallTriggered,
             onExit: onExit
         )
@@ -195,7 +189,7 @@ extension ReadingFlowViewModel {
         let profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
         let preferencesRepository = CoreDataPreferencesRepository(context: context, userRepository: userRepository)
         let subscriptionStatus = CoreDataSubscriptionStatusProvider(userRepository: userRepository)
-        let entitlementGate = ReadingFlowEntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus)
+        let entitlementGate = EntitlementGate(readingRepository: readingRepository, subscriptionStatus: subscriptionStatus)
         let drawEngine = DrawEngine(readingRepository: readingRepository, preferencesRepository: preferencesRepository)
         let contextBuilder = AIContextBuilder(
             readingRepository: readingRepository,

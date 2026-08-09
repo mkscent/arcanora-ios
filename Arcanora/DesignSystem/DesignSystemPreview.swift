@@ -110,7 +110,7 @@ struct DesignSystemPreview: View {
                 }
 
                 section("Empty state") {
-                    EmptyStateView(message: "No readings yet.", actionTitle: "Draw your first card") {}
+                    EmptyStateView(message: "Your readings will gather here.", actionTitle: "Draw your first card") {}
                 }
             }
             .padding(Spacing.screenMargin)

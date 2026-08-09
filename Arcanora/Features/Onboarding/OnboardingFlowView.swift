@@ -12,6 +12,7 @@ import SwiftUI
 
 struct OnboardingFlowView: View {
     @StateObject private var viewModel: OnboardingViewModel
+    @State private var isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
 
     init(viewModel: OnboardingViewModel) {
         _viewModel = StateObject(wrappedValue: viewModel)
@@ -23,7 +24,13 @@ struct OnboardingFlowView: View {
             stepContent
         }
         .background(Color.surfaceVoid.ignoresSafeArea())
-        .animation(Motion.standard, value: viewModel.step)
+        // §6.11: an instant step swap under Reduce Motion, rather than the cross-fade —
+        // same pattern file 04's reveal sequence already uses.
+        .animation(isReduceMotionEnabled ? nil : Motion.standard, value: viewModel.step)
+        .onAppear { isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.reduceMotionStatusDidChangeNotification)) { _ in
+            isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
+        }
     }
 
     @ViewBuilder

@@ -49,25 +49,23 @@ private struct MultiCardRevealView: View {
 
     @State private var activatedCount = 1
     @State private var completedCount = 0
+    // §6.11/file 19: a fixed side-by-side HStack of 2-3 cards' worth of position-label text
+    // and card art has no structural guard against overflowing screen width once Dynamic
+    // Type reaches the accessibility range — switch to a scrollable, stacked layout there.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: Spacing.space16) {
-            ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
-                VStack(spacing: Spacing.space8) {
-                    Text(card.positionLabel ?? "")
-                        .overlineStyle()
-                        .foregroundStyle(Color.textTertiary)
-
-                    if index < activatedCount {
-                        RevealSequenceView(
-                            content: contentFor(card),
-                            onShuffleBegin: index == 0 ? onFirstCardShuffleBegin : {},
-                            onSequenceComplete: { handleCardComplete() },
-                            haptics: index == cards.count - 1 ? HapticEngine.shared : NoOpHapticEngine()
-                        )
-                    } else {
-                        Color.clear.frame(maxWidth: 220)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                ScrollView {
+                    VStack(spacing: Spacing.space24) {
+                        cardRows
                     }
+                    .padding(.vertical, Spacing.space24)
+                }
+            } else {
+                HStack(spacing: Spacing.space16) {
+                    cardRows
                 }
             }
         }
@@ -77,6 +75,28 @@ private struct MultiCardRevealView: View {
                 try? await Task.sleep(nanoseconds: 400_000_000)
                 guard !Task.isCancelled else { return }
                 activatedCount = index + 1
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var cardRows: some View {
+        ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
+            VStack(spacing: Spacing.space8) {
+                Text(card.positionLabel ?? "")
+                    .overlineStyle()
+                    .foregroundStyle(Color.textTertiary)
+
+                if index < activatedCount {
+                    RevealSequenceView(
+                        content: contentFor(card),
+                        onShuffleBegin: index == 0 ? onFirstCardShuffleBegin : {},
+                        onSequenceComplete: { handleCardComplete() },
+                        haptics: index == cards.count - 1 ? HapticEngine.shared : NoOpHapticEngine()
+                    )
+                } else {
+                    Color.clear.frame(maxWidth: 220)
+                }
             }
         }
     }

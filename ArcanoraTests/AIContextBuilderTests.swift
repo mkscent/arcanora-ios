@@ -109,7 +109,8 @@ final class AIContextBuilderTests: XCTestCase {
 
     func testConsentDeclinedOmitsHistoryAndJournalEvenWhenGatingWouldInclude() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(false)
+        try preferencesRepository.setAIHistoryConsent(false)
+        try preferencesRepository.setAIJournalConsent(false)
 
         // 5 prior readings sharing a category with the current one — gating alone would
         // include History; consent must still block it.
@@ -129,7 +130,8 @@ final class AIContextBuilderTests: XCTestCase {
 
     func testConsentGrantedIncludesHistoryWhenGatingPasses() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(true)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
 
         for index in 0..<5 {
             try makeReading(sequenceNumber: Int64(index + 1), cardSlug: "the-fool", category: "Love", drawnAt: daysAgo(10, from: now))
@@ -141,11 +143,39 @@ final class AIContextBuilderTests: XCTestCase {
         XCTAssertNotNil(payload.history, "5 prior readings with matching card + category should clear the gate")
     }
 
+    func testHistoryAndJournalConsentAreFullyIndependentInEitherDirection() async throws {
+        let now = Date()
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(false)
+
+        var priorReading: Reading?
+        for index in 0..<5 {
+            priorReading = try makeReading(sequenceNumber: Int64(index + 1), cardSlug: "the-fool", category: "Love", drawnAt: daysAgo(10, from: now))
+        }
+        // Linked to a same-category, same-card prior reading so journal gating (matched
+        // independently of history gating, in `RelevanceRetriever.relevantJournalExcerpts`)
+        // actually clears — an unlinked entry would never pass regardless of consent.
+        try journalRepository.createEntry(reading: priorReading, note: "A private reflection about love.", mood: nil, tags: [])
+        let current = try makeReading(sequenceNumber: 6, cardSlug: "the-fool", category: "Love", drawnAt: now)
+
+        let historyGrantedPayload = await makeBuilder(clock: { now }).buildInterpretationPayload(for: current)
+        XCTAssertNotNil(historyGrantedPayload.history, "granting history consent must not depend on journal consent")
+        XCTAssertNil(historyGrantedPayload.journal, "declining journal consent must hold even though history is granted")
+
+        try preferencesRepository.setAIHistoryConsent(false)
+        try preferencesRepository.setAIJournalConsent(true)
+
+        let journalGrantedPayload = await makeBuilder(clock: { now }).buildInterpretationPayload(for: current)
+        XCTAssertNil(journalGrantedPayload.history, "declining history consent must hold even though journal is granted")
+        XCTAssertNotNil(journalGrantedPayload.journal, "granting journal consent must not depend on history consent")
+    }
+
     // MARK: - History gating (§9.2)
 
     func testFewerThanFivePriorReadingsOmitsHistoryEntirely() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(true)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
 
         for index in 0..<4 {
             try makeReading(sequenceNumber: Int64(index + 1), cardSlug: "the-fool", category: "Love", drawnAt: daysAgo(10, from: now))
@@ -159,7 +189,8 @@ final class AIContextBuilderTests: XCTestCase {
 
     func testReadingsOlderThanNinetyDaysAreExcludedFromHistory() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(true)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
 
         // 5 prior readings that clear the count threshold, but all too old to be relevant.
         for index in 0..<5 {
@@ -176,7 +207,8 @@ final class AIContextBuilderTests: XCTestCase {
 
     func testSystemLayerAlwaysContainsTheHistoryDisclosureInstruction() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(true)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
         let noHistoryReading = try makeReading(sequenceNumber: 1, cardSlug: "the-fool", category: "Love", drawnAt: now)
 
         let payloadWithoutHistory = await makeBuilder(clock: { now }).buildInterpretationPayload(for: noHistoryReading)
@@ -203,7 +235,8 @@ final class AIContextBuilderTests: XCTestCase {
 
     func testSystemAndCardReferenceAreByteIdenticalRegardlessOfQuestionOrHistory() async throws {
         let now = Date()
-        try preferencesRepository.setAIPersonalizationConsent(true)
+        try preferencesRepository.setAIHistoryConsent(true)
+        try preferencesRepository.setAIJournalConsent(true)
 
         let readingA = try makeReading(sequenceNumber: 1, cardSlug: "the-fool", category: "Love", question: "What should I focus on?", drawnAt: now)
         let readingB = try makeReading(sequenceNumber: 2, cardSlug: "the-fool", category: "Career", question: nil, drawnAt: now)

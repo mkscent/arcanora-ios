@@ -6,9 +6,15 @@
 //  since the backend has no access to user data (§16). File 05 calls this at beat 2 of the
 //  reveal; file 10 is the eventual network consumer of what this produces.
 //
-//  Consent boundary (§17.1, §9.2): AI-personalization consent gates *both* History and
-//  Journal together. Declining leaves the rest of the app working unchanged — this builder
-//  simply omits those two layers and still returns a fully valid payload.
+//  Consent boundary (§17.1, §9.2, revised by file 18): History and Journal each have their
+//  own, separately-declinable consent flag (`Preferences.aiHistoryConsent`/
+//  `.aiJournalConsent`) — file 08 originally bundled these into one flag; file 18 requires
+//  them independent, so this builder checks each layer's own consent and its own
+//  data-sufficiency/relevance result, with no dependency between the two. Declining either
+//  (or both) leaves the rest of the app working unchanged — this builder simply omits the
+//  declined layer(s) and still returns a fully valid payload. `isAIInterpretationEnabled()`
+//  is the separate, broader master toggle (file 18 step 3) — callers must check it
+//  *before* ever reaching this type at all; see `ReadingFlowViewModel.beginInterpretation`.
 //
 
 import CoreData
@@ -53,19 +59,18 @@ final class AIContextBuilder {
     /// wires real I/O around this call; the work itself is local Core Data reads, fast
     /// enough not to delay file 05's beat-2 dispatch.
     func buildInterpretationPayload(for reading: Reading) async -> AIRequestPayload {
-        let consentGranted = (try? preferencesRepository.currentPreferences().aiPersonalizationConsent) ?? false
+        let preferences = try? preferencesRepository.currentPreferences()
 
         var historyLayer: String?
+        if preferences?.aiHistoryConsent == true,
+           let priorReadings = try? relevanceRetriever.relevantPriorReadings(for: reading), !priorReadings.isEmpty {
+            historyLayer = Self.buildHistoryLayer(priorReadings: priorReadings, now: clock())
+        }
+
         var journalLayer: String?
-
-        if consentGranted {
-            if let priorReadings = try? relevanceRetriever.relevantPriorReadings(for: reading), !priorReadings.isEmpty {
-                historyLayer = Self.buildHistoryLayer(priorReadings: priorReadings, now: clock())
-
-                if let entries = try? relevanceRetriever.relevantJournalExcerpts(for: reading), !entries.isEmpty {
-                    journalLayer = Self.buildJournalLayer(entries: entries, now: clock())
-                }
-            }
+        if preferences?.aiJournalConsent == true,
+           let entries = try? relevanceRetriever.relevantJournalExcerpts(for: reading), !entries.isEmpty {
+            journalLayer = Self.buildJournalLayer(entries: entries, now: clock())
         }
 
         let payload = AIRequestPayload(
@@ -87,6 +92,41 @@ final class AIContextBuilder {
         #endif
 
         return payload
+    }
+
+    /// File 18 step 3: the master toggle. `ReadingFlowViewModel` checks this *before*
+    /// calling anything else on this type at all — when `false`, no AI gateway call of
+    /// any kind happens, not even a plain non-personalized interpretation.
+    func isAIInterpretationEnabled() -> Bool {
+        (try? preferencesRepository.currentPreferences().aiInterpretationEnabled) ?? true
+    }
+
+    /// File 18 step 1: "request it at the first moment it would actually apply." Re-runs
+    /// each layer's own relevance/data-sufficiency check (ignoring consent) and flags a
+    /// layer as needing a decision only if it would otherwise have something to offer —
+    /// never prompts speculatively for a layer that has nothing relevant yet, and never
+    /// re-prompts a layer that's already been asked (granted or declined).
+    func consentPromptNeeded(for reading: Reading) -> AIConsentPromptRequest? {
+        guard let preferences = try? preferencesRepository.currentPreferences() else { return nil }
+
+        let needsHistoryDecision = !preferences.aiHistoryConsentAsked
+            && ((try? relevanceRetriever.relevantPriorReadings(for: reading))?.isEmpty == false)
+        let needsJournalDecision = !preferences.aiJournalConsentAsked
+            && ((try? relevanceRetriever.relevantJournalExcerpts(for: reading))?.isEmpty == false)
+
+        guard needsHistoryDecision || needsJournalDecision else { return nil }
+        return AIConsentPromptRequest(needsHistoryDecision: needsHistoryDecision, needsJournalDecision: needsJournalDecision)
+    }
+
+    /// `nil` for a layer means "this response doesn't cover that layer" (leaves its
+    /// consent state — and its "asked" flag — untouched), not "declined."
+    func recordConsentDecision(historyGranted: Bool?, journalGranted: Bool?) {
+        if let historyGranted {
+            try? preferencesRepository.setAIHistoryConsent(historyGranted)
+        }
+        if let journalGranted {
+            try? preferencesRepository.setAIJournalConsent(journalGranted)
+        }
     }
 
     // MARK: - System (static, byte-identical on every call — §9.2 prefix caching)

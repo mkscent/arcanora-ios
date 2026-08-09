@@ -163,12 +163,17 @@ struct RevealSequenceView: View {
         let name: String
         let isReversed: Bool
         let traditionalMeaning: String
+        /// §6.11/file 19: the P0 written artwork description, read as the VoiceOver value
+        /// following the name/orientation label. `nil` only if content failed to load —
+        /// the reveal still renders, just without that one value.
+        let artworkDescription: String?
 
-        init(artwork: Image, name: String, isReversed: Bool, traditionalMeaning: String) {
+        init(artwork: Image, name: String, isReversed: Bool, traditionalMeaning: String, artworkDescription: String? = nil) {
             self.artwork = artwork
             self.name = name
             self.isReversed = isReversed
             self.traditionalMeaning = traditionalMeaning
+            self.artworkDescription = artworkDescription
         }
     }
 
@@ -178,6 +183,11 @@ struct RevealSequenceView: View {
     @StateObject private var driver: RevealSequenceDriver
     @State private var isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
     @State private var isGlowBloomVisible = false
+    // §6.11/file 19: "the reveal screen switches to a scrolling layout at accessibility
+    // sizes" — an explicit PRD requirement, not an incidental consequence of Dynamic Type.
+    // At AX1–AX3 the fixed layout below is never at risk of overflow (name + traditional
+    // meaning + one button comfortably fit); only accessibility-range sizes switch modes.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
         content: CardContent,
@@ -201,11 +211,14 @@ struct RevealSequenceView: View {
                 .ignoresSafeArea()
                 .animation(Motion.quick, value: driver.beat == .commit)
 
-            cardStage
-
-            if driver.beat == .name || driver.beat == .settle2 {
-                revealedContent
-                    .transition(.opacity)
+            if dynamicTypeSize.isAccessibilitySize {
+                ScrollView {
+                    revealForeground
+                        .padding(.vertical, Spacing.space24)
+                        .frame(maxWidth: .infinity)
+                }
+            } else {
+                revealForeground
             }
         }
         .contentShape(Rectangle())
@@ -225,6 +238,17 @@ struct RevealSequenceView: View {
         // Beats 1–4 never steal VoiceOver focus or announce anything — only the name and
         // final settle beats expose accessible content, and only once they're on screen.
         .accessibilityElement(children: (driver.beat == .name || driver.beat == .settle2) ? .contain : .ignore)
+    }
+
+    private var revealForeground: some View {
+        ZStack {
+            cardStage
+
+            if driver.beat == .name || driver.beat == .settle2 {
+                revealedContent
+                    .transition(.opacity)
+            }
+        }
     }
 
     @ViewBuilder
@@ -367,7 +391,12 @@ struct RevealSequenceView: View {
             }
         }
         .padding(.horizontal, Spacing.ritualMargin)
+        // The single accessibility element for the whole reveal — `CardFaceView` above
+        // stays `accessibilityHidden` (no `name` passed) specifically to avoid this being
+        // announced twice. §6.11: label reads "{name}, reversed", value carries the P0
+        // artwork description that follows it.
         .accessibilityLabel(content.isReversed ? "\(content.name), reversed" : content.name)
+        .accessibilityValue(content.artworkDescription ?? "")
     }
 
     // MARK: - Shuffle stack geometry

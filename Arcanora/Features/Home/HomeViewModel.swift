@@ -32,6 +32,7 @@ final class HomeViewModel: ObservableObject {
     private let readingRepository: ReadingRepository
     private let profileRepository: ProfileRepository
     private let contentRepository: ContentRepository
+    private let subscriptionStatus: SubscriptionStatusProviding
     private let deck: Deck
     private let clock: () -> Date
     private let timeZone: () -> TimeZone
@@ -40,6 +41,7 @@ final class HomeViewModel: ObservableObject {
         readingRepository: ReadingRepository,
         profileRepository: ProfileRepository,
         contentRepository: ContentRepository,
+        subscriptionStatus: SubscriptionStatusProviding,
         deck: Deck,
         clock: @escaping () -> Date = Date.init,
         timeZone: @escaping () -> TimeZone = { .current }
@@ -47,6 +49,7 @@ final class HomeViewModel: ObservableObject {
         self.readingRepository = readingRepository
         self.profileRepository = profileRepository
         self.contentRepository = contentRepository
+        self.subscriptionStatus = subscriptionStatus
         self.deck = deck
         self.clock = clock
         self.timeZone = timeZone
@@ -95,20 +98,32 @@ final class HomeViewModel: ObservableObject {
             let readingCard = reading.cards.first
         else {
             dailyCardState = .undrawn
+            writeWidgetSnapshot()
             return
         }
         dailyCardState = .drawn(reading: reading, readingCard: readingCard, meaningSnippet: meaningSnippet(for: readingCard))
+        writeWidgetSnapshot()
+    }
+
+    /// File 20 step 3: keeps the widget's shared cache current on the same cadence Home
+    /// itself refreshes on (appear + every foreground) — catches a Daily Card drawn on
+    /// another device without requiring this app to be opened first.
+    private func writeWidgetSnapshot() {
+        DailyCardWidgetSnapshotWriter.write(
+            dailyCardState: dailyCardState,
+            contentRepository: contentRepository,
+            deck: deck,
+            subscriptionStatus: subscriptionStatus
+        )
+    }
+
+    func meaning(for readingCard: ReadingCard) -> CardMeaning? {
+        guard let card = readingCard.card, let cardID = card.id, let deckID = deck.id else { return nil }
+        return try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
     }
 
     private func meaningSnippet(for readingCard: ReadingCard) -> String {
-        guard
-            let card = readingCard.card,
-            let cardID = card.id,
-            let deckID = deck.id,
-            let meaning = try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en")
-        else {
-            return ""
-        }
+        guard let meaning = meaning(for: readingCard) else { return "" }
         return (readingCard.isReversed ? meaning.reversedMeaning : meaning.uprightMeaning) ?? ""
     }
 

@@ -55,6 +55,15 @@ struct DrawStepView: View {
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
 
+            // §6.10 Error state: inline, in place, naming what happened then what to do —
+            // never a system alert for a recoverable failure.
+            if let drawErrorMessage = viewModel.drawErrorMessage {
+                Text(drawErrorMessage)
+                    .font(.caption)
+                    .foregroundStyle(Color.accentBurgundy)
+                    .multilineTextAlignment(.center)
+            }
+
             Spacer()
         }
         .padding(Spacing.ritualMargin)

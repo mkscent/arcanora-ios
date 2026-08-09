@@ -116,10 +116,12 @@ final class PersistenceControllerTests: XCTestCase {
         XCTAssertNotNil(profile.onboardingCompletedAt)
 
         try preferencesRepo.setReversalsEnabled(false)
-        try preferencesRepo.setAIPersonalizationConsent(true)
+        try preferencesRepo.setAIHistoryConsent(true)
+        try preferencesRepo.setAIJournalConsent(true)
         let preferences = try preferencesRepo.currentPreferences()
         XCTAssertFalse(preferences.reversalsEnabled)
-        XCTAssertTrue(preferences.aiPersonalizationConsent)
+        XCTAssertTrue(preferences.aiHistoryConsent)
+        XCTAssertTrue(preferences.aiJournalConsent)
 
         try preferencesRepo.setNotificationPreference(category: "dailyCard", isEnabled: true, timeOfDay: nil)
         let notificationPrefs = try preferencesRepo.notificationPreferences()

@@ -16,6 +16,7 @@ struct CardDetailView: View {
     let contentRepository: ContentRepository
     let favouriteRepository: CardFavouriteRepository
     var onSelectRelatedCard: ((Card) -> Void)?
+    var onPaywallTriggered: ((String) -> Void)?
 
     @State private var isPresentingReadingFlow = false
     @State private var oneCardSpread: Spread?
@@ -33,9 +34,7 @@ struct CardDetailView: View {
                         relatedCardsSection
                     }
                 } else {
-                    Text("Content for this card isn't available yet.")
-                        .font(.bodyRead)
-                        .foregroundStyle(Color.textTertiary)
+                    EmptyStateView(message: "This card's full entry is still on its way.")
                 }
                 actionsSection
             }
@@ -58,13 +57,18 @@ struct CardDetailView: View {
 
     private var artworkSection: some View {
         VStack(spacing: Spacing.space16) {
-            CardFaceView(artwork: CardArtworkResolver.image(assetName: viewModel.card.imageAssetName))
-                .frame(maxWidth: 260)
-                .frame(maxWidth: .infinity)
+            CardFaceView(
+                artwork: CardArtworkResolver.image(assetName: viewModel.card.imageAssetName),
+                name: viewModel.card.name,
+                artworkDescription: viewModel.meaning?.artworkDescription
+            )
+            .frame(maxWidth: 260)
+            .frame(maxWidth: .infinity)
             Text(viewModel.card.name ?? "")
                 .font(.ritual)
                 .foregroundStyle(Color.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .center)
+                .accessibilityHidden(true)
         }
     }
 
@@ -133,12 +137,17 @@ struct CardDetailView: View {
                             onSelectRelatedCard?(related)
                         } label: {
                             VStack(spacing: Spacing.space4) {
-                                CardFaceView(artwork: CardArtworkResolver.image(assetName: related.imageAssetName))
-                                    .frame(width: 90)
+                                CardFaceView(
+                                    artwork: CardArtworkResolver.image(assetName: related.imageAssetName),
+                                    name: related.name,
+                                    artworkDescription: relatedCardArtworkDescription(for: related)
+                                )
+                                .frame(width: 90)
                                 Text(related.name ?? "")
                                     .font(.caption)
                                     .foregroundStyle(Color.textPrimary)
                                     .lineLimit(1)
+                                    .accessibilityHidden(true)
                             }
                         }
                         .buttonStyle(.plain)
@@ -175,6 +184,7 @@ struct CardDetailView: View {
     private var presentedReadingFlow: some View {
         if let oneCardSpread, let flowView = ReadingFlowView(
             entryContext: .seededCard(viewModel.card, oneCardSpread),
+            onPaywallTriggered: onPaywallTriggered,
             onExit: { isPresentingReadingFlow = false }
         ) {
             flowView
@@ -188,6 +198,11 @@ struct CardDetailView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.surfaceVoid.ignoresSafeArea())
         }
+    }
+
+    private func relatedCardArtworkDescription(for card: Card) -> String? {
+        guard let cardID = card.id, let deckID = viewModel.deck.id else { return nil }
+        return (try? contentRepository.cardMeaning(cardID: cardID, deckID: deckID, locale: "en"))?.artworkDescription
     }
 
     private func labeledSection(_ label: String, @ViewBuilder content: () -> some View) -> some View {

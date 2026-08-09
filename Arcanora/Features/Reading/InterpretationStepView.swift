@@ -22,12 +22,12 @@ struct InterpretationStepView: View {
     /// has to supply it (it's transient `ReadingFlowViewModel` state, not persisted).
     var onSaveToJournal: ((Reading, String) -> Void)?
     var onAskFollowUp: (() -> Void)?
-    var onShare: (() -> Void)?
     var onPaywallTriggered: ((String) -> Void)?
 
     @State private var enlargedCard: ReadingCard?
     @State private var placeholderSheetMessage: String?
     @State private var followUpBlockedMessage: String?
+    @State private var shareCardViewModel: ShareCardViewModel?
 
     var body: some View {
         ScrollView {
@@ -50,6 +50,18 @@ struct InterpretationStepView: View {
         )) { item in
             PlaceholderSheetView(message: item.message)
         }
+        .sheet(item: $shareCardViewModel) { shareCardViewModel in
+            ShareCardView(viewModel: shareCardViewModel)
+        }
+        .sheet(item: $viewModel.consentPromptRequest) { request in
+            AIConsentPromptView(
+                request: request,
+                onRespond: { history, journal in
+                    viewModel.respondToConsentPrompt(historyGranted: history, journalGranted: journal)
+                },
+                onDismiss: { viewModel.dismissConsentPrompt() }
+            )
+        }
         .alert(
             "Follow-up unavailable",
             isPresented: Binding(get: { followUpBlockedMessage != nil }, set: { if !$0 { followUpBlockedMessage = nil } })
@@ -70,10 +82,13 @@ struct InterpretationStepView: View {
                 } label: {
                     CardFaceView(
                         artwork: CardArtworkResolver.image(assetName: card.card?.imageAssetName),
-                        isReversed: card.isReversed
+                        isReversed: card.isReversed,
+                        name: card.card?.name,
+                        artworkDescription: viewModel.meaning(for: card)?.artworkDescription
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityHint("Double tap to view full size")
             }
         }
     }
@@ -85,7 +100,9 @@ struct InterpretationStepView: View {
                 Spacer()
                 CardFaceView(
                     artwork: CardArtworkResolver.image(assetName: card.card?.imageAssetName),
-                    isReversed: card.isReversed
+                    isReversed: card.isReversed,
+                    name: card.card?.name,
+                    artworkDescription: viewModel.meaning(for: card)?.artworkDescription
                 )
                 .padding(.horizontal, Spacing.ritualMargin)
                 Spacer()
@@ -217,11 +234,7 @@ struct InterpretationStepView: View {
             }
 
             TextButton(title: "Share") {
-                guard let onShare else {
-                    placeholderSheetMessage = "Sharing is coming in a future update."
-                    return
-                }
-                onShare()
+                handleShareTapped()
             }
         }
     }
@@ -235,6 +248,21 @@ struct InterpretationStepView: View {
                 return
             }
             onAskFollowUp()
+        case .limitReached(let message):
+            if let onPaywallTriggered {
+                onPaywallTriggered(message)
+            } else {
+                followUpBlockedMessage = message
+            }
+        }
+    }
+
+    /// File 20 step 7: gates the share *action* itself — a free-tier tap never reaches
+    /// the share sheet, it opens the paywall naming the locked feature instead.
+    private func handleShareTapped() {
+        switch viewModel.shareAllowance() {
+        case .allowed:
+            shareCardViewModel = viewModel.makeShareCardViewModel()
         case .limitReached(let message):
             if let onPaywallTriggered {
                 onPaywallTriggered(message)

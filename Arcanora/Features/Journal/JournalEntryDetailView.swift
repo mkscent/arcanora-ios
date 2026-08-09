@@ -74,7 +74,9 @@ struct JournalEntryDetailView: View {
                 VStack(spacing: Spacing.space4) {
                     CardFaceView(
                         artwork: CardArtworkResolver.image(assetName: card.card?.imageAssetName),
-                        isReversed: card.isReversed
+                        isReversed: card.isReversed,
+                        name: card.card?.name,
+                        artworkDescription: viewModel.meaning(for: card)?.artworkDescription
                     )
                     if card.isClarification {
                         Text("Clarification")

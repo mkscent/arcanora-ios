@@ -9,21 +9,47 @@
 /* Begin PBXBuildFile section */
 		023AC44F39A6C11A72AC0C4C /* PersistenceControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495397D0AFB3895BE80C9735 /* PersistenceControllerTests.swift */; };
 		047FAA74182053EBD2238E65 /* RevealSequenceDriverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4A065C3233CCF069F4F68B /* RevealSequenceDriverTests.swift */; };
+		076C5C9CFD851BAFEADBF5EA /* SubscriptionRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F49EAE80F19EDCDF44777DB6 /* SubscriptionRepositoryTests.swift */; };
+		14320A1E0B697EBDBB8D4E9F /* NotificationSchedulePlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3624D740F4287DED77BBE8 /* NotificationSchedulePlannerTests.swift */; };
 		188AFA5F6AAB6DDF6084DED3 /* JournalRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EFEB8419772C67C4629D18 /* JournalRepositoryTests.swift */; };
+		1FE517C57B3728CD4D299CF1 /* ArcanoraWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FBA784D4DA2FEBDEA873836 /* ArcanoraWidgetsBundle.swift */; };
+		24790BE02335CA84CFA70F8D /* PaywallViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE7EEC121FE9CB0E785220B2 /* PaywallViewModelTests.swift */; };
+		257CDBC16CFEF90AB5399F1C /* PaywallPresenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA944C01B564CF128EF604E /* PaywallPresenterTests.swift */; };
 		268F95A0CB7724B09B493DB3 /* ReadingFlowViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABB808C27967786EBE1E52E /* ReadingFlowViewModelTests.swift */; };
 		321194B93860AF2034D23028 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB17839A4F4C987E39FFCCB /* HomeViewModelTests.swift */; };
 		3B3D316FB428368B397B304C /* JournalViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D2443DF714DB24B7F27321 /* JournalViewModelTests.swift */; };
 		451E0CBF54E85A0E2D957048 /* JournalExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2140B228BD6AE40768A44145 /* JournalExportServiceTests.swift */; };
 		46A21B06CCE715649F6FB510 /* AIConversationSheetViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E344AECCAEC5714316D1E2 /* AIConversationSheetViewModelTests.swift */; };
+		500F1FFC2200DC8AA70C2052 /* ShareCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61FB22BF591D341E61F15CA /* ShareCardTests.swift */; };
 		586426ABF2DFEF0017F95CF4 /* OnboardingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48040DFA3ABC0EBADECE762 /* OnboardingViewModelTests.swift */; };
+		58E228C231A2CF626745A45D /* FullAccountDeletionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DED69ABB3C88509CA84481 /* FullAccountDeletionServiceTests.swift */; };
+		6AC59E80D32E6F43EB40E878 /* ArcanoraWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D983E4CDCFDA910F1F5932DA /* ArcanoraWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		729E26B7125152D13F0F1D6A /* AccessibilityAndStatesStructuralTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49D7E17E9ADEA6FC9D4621F /* AccessibilityAndStatesStructuralTests.swift */; };
+		8453A5194759241225FD6F88 /* PrivacyViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BBA0E98B88A639B3AC0E15B /* PrivacyViewModelTests.swift */; };
 		978D420135D94E92E2684B49 /* ContentPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B261D35526681CDA009347A /* ContentPipelineTests.swift */; };
 		98D4DD0F8792FC5978EBE1E1 /* Bundled in Resources */ = {isa = PBXBuildFile; fileRef = CCD7975605C96CB5EDFB8C8C /* Bundled */; };
+		99BD9AF5060E7A4BDBF01C6C /* WidgetSharingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34DB8116CD04988FA93707F7 /* WidgetSharingTests.swift */; };
 		AACA761C70C90FECCA208BF9 /* EncyclopediaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1670FBBC04849394E4CCCF34 /* EncyclopediaTests.swift */; };
+		ABB5606070C5B383A1B78FDD /* DailyCardWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9892F15DF1ECA79806126BB7 /* DailyCardWidget.swift */; };
 		B467BFD0D72D66947E634A15 /* AIConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBC58B2671ADCFE88319A1D /* AIConversationTests.swift */; };
 		B4C3701F57171AA8B4816563 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F527974F94CA7BF554314172 /* Foundation.framework */; };
+		B70488A170B8B1184D9A0E1B /* EntitlementGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBF46C3B5163CF4D0326DF1 /* EntitlementGateTests.swift */; };
 		B88DDC5CE1158E80956FA341 /* ReadingFlowEntitlementGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C7B5AF19D977DAD81D91612 /* ReadingFlowEntitlementGateTests.swift */; };
+		BD05413C49978653B3F7386B /* WidgetColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC177B700806E7821A37B80 /* WidgetColors.swift */; };
+		BEBC494DB38CD66451B07287 /* NotificationMiscTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A931A45119E6C58804D47E /* NotificationMiscTests.swift */; };
+		CA6AFEF36084369536F51F36 /* DeepLinkCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFEED0C99F4119A367FBC3A8 /* DeepLinkCoordinatorTests.swift */; };
 		D2CC36DFE3F7F8D8050C6BEC /* DrawEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41388551614D9EAFABADAB42 /* DrawEngineTests.swift */; };
 		D96B3509E8ECD327A3F12538 /* JournalLockControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 293522CC4994EB43991DE88E /* JournalLockControllerTests.swift */; };
+		DB4923AA9302F3A2178FB8B7 /* InsightOrchestratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12957D57A2483D0CC1B78061 /* InsightOrchestratorTests.swift */; };
+		DB80C44D09AA793A137FB60C /* DailyCardWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25348DFF5267BD300466F82D /* DailyCardWidgetSnapshot.swift */; };
+		E4AD14F716D83B8E4A13D968 /* DataDeletionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56AE3CD6381562A640CFCD9 /* DataDeletionViewModelTests.swift */; };
+		EEB8C10089C06EB2318A262D /* QuietHoursPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC0C1C4C751BA0CD0814767 /* QuietHoursPolicyTests.swift */; };
+		EF091577B7D64C946FFAACB9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F527974F94CA7BF554314172 /* Foundation.framework */; };
+		F5A9DE5E493198DD397092F2 /* InsightEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319087AF2E58DB8580E28E5A /* InsightEngineTests.swift */; };
+		F6C702BB30285AF9005F2267 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = F6C702BA30285AF9005F2267 /* RevenueCat */; };
+		F6C702BD30285AF9005F2267 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = F6C702BC30285AF9005F2267 /* RevenueCatUI */; };
+		F6C70C253028B5ED005F2267 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = F6C70C243028B5ED005F2267 /* RevenueCat */; };
+		F6C70C273028B5ED005F2267 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = F6C70C263028B5ED005F2267 /* RevenueCatUI */; };
 		FD8778C4D98856D26B58F5F6 /* AIContextBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B5CA64555018BAEDC93D85 /* AIContextBuilderTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -35,35 +61,88 @@
 			remoteGlobalIDString = F6BDF4C5302709BF00CE9AB6;
 			remoteInfo = Arcanora;
 		};
+		2AEFEDC4620719281A395528 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6BDF4BE302709BF00CE9AB6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 589E0D22AB51E0A48EB806B6;
+			remoteInfo = ArcanoraWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		416A31C0119EFEB9278DB431 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6AC59E80D32E6F43EB40E878 /* ArcanoraWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		09E344AECCAEC5714316D1E2 /* AIConversationSheetViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIConversationSheetViewModelTests.swift; sourceTree = "<group>"; };
+		12957D57A2483D0CC1B78061 /* InsightOrchestratorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InsightOrchestratorTests.swift; sourceTree = "<group>"; };
+		13A931A45119E6C58804D47E /* NotificationMiscTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationMiscTests.swift; sourceTree = "<group>"; };
 		1670FBBC04849394E4CCCF34 /* EncyclopediaTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EncyclopediaTests.swift; sourceTree = "<group>"; };
+		1BC177B700806E7821A37B80 /* WidgetColors.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetColors.swift; sourceTree = "<group>"; };
 		2140B228BD6AE40768A44145 /* JournalExportServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JournalExportServiceTests.swift; sourceTree = "<group>"; };
+		25348DFF5267BD300466F82D /* DailyCardWidgetSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DailyCardWidgetSnapshot.swift; path = Arcanora/Shared/Widgets/DailyCardWidgetSnapshot.swift; sourceTree = "<group>"; };
 		25D2443DF714DB24B7F27321 /* JournalViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JournalViewModelTests.swift; sourceTree = "<group>"; };
 		293522CC4994EB43991DE88E /* JournalLockControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JournalLockControllerTests.swift; sourceTree = "<group>"; };
+		319087AF2E58DB8580E28E5A /* InsightEngineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InsightEngineTests.swift; sourceTree = "<group>"; };
+		34DB8116CD04988FA93707F7 /* WidgetSharingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSharingTests.swift; sourceTree = "<group>"; };
 		3B261D35526681CDA009347A /* ContentPipelineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentPipelineTests.swift; sourceTree = "<group>"; };
 		3C7B5AF19D977DAD81D91612 /* ReadingFlowEntitlementGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReadingFlowEntitlementGateTests.swift; sourceTree = "<group>"; };
 		41388551614D9EAFABADAB42 /* DrawEngineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DrawEngineTests.swift; sourceTree = "<group>"; };
 		47EFEB8419772C67C4629D18 /* JournalRepositoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JournalRepositoryTests.swift; sourceTree = "<group>"; };
 		495397D0AFB3895BE80C9735 /* PersistenceControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PersistenceControllerTests.swift; sourceTree = "<group>"; };
+		5BBA0E98B88A639B3AC0E15B /* PrivacyViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrivacyViewModelTests.swift; sourceTree = "<group>"; };
+		6BA944C01B564CF128EF604E /* PaywallPresenterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallPresenterTests.swift; sourceTree = "<group>"; };
+		9892F15DF1ECA79806126BB7 /* DailyCardWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DailyCardWidget.swift; sourceTree = "<group>"; };
+		9FBA784D4DA2FEBDEA873836 /* ArcanoraWidgetsBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ArcanoraWidgetsBundle.swift; sourceTree = "<group>"; };
 		A1B5CA64555018BAEDC93D85 /* AIContextBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIContextBuilderTests.swift; sourceTree = "<group>"; };
 		A48040DFA3ABC0EBADECE762 /* OnboardingViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingViewModelTests.swift; sourceTree = "<group>"; };
 		A83F26569ED56ACDB07C03CA /* ArcanoraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ArcanoraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AD4A065C3233CCF069F4F68B /* RevealSequenceDriverTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RevealSequenceDriverTests.swift; sourceTree = "<group>"; };
+		AFEED0C99F4119A367FBC3A8 /* DeepLinkCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeepLinkCoordinatorTests.swift; sourceTree = "<group>"; };
+		B61FB22BF591D341E61F15CA /* ShareCardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareCardTests.swift; sourceTree = "<group>"; };
 		BCB17839A4F4C987E39FFCCB /* HomeViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
+		BE7EEC121FE9CB0E785220B2 /* PaywallViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallViewModelTests.swift; sourceTree = "<group>"; };
+		C7DED69ABB3C88509CA84481 /* FullAccountDeletionServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FullAccountDeletionServiceTests.swift; sourceTree = "<group>"; };
+		CC3624D740F4287DED77BBE8 /* NotificationSchedulePlannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationSchedulePlannerTests.swift; sourceTree = "<group>"; };
 		CCD7975605C96CB5EDFB8C8C /* Bundled */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Bundled; path = Content/Bundled; sourceTree = "<group>"; };
+		CEBF46C3B5163CF4D0326DF1 /* EntitlementGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EntitlementGateTests.swift; sourceTree = "<group>"; };
+		CFC0C1C4C751BA0CD0814767 /* QuietHoursPolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuietHoursPolicyTests.swift; sourceTree = "<group>"; };
+		D49D7E17E9ADEA6FC9D4621F /* AccessibilityAndStatesStructuralTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccessibilityAndStatesStructuralTests.swift; sourceTree = "<group>"; };
+		D983E4CDCFDA910F1F5932DA /* ArcanoraWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ArcanoraWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E56AE3CD6381562A640CFCD9 /* DataDeletionViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DataDeletionViewModelTests.swift; sourceTree = "<group>"; };
 		EABB808C27967786EBE1E52E /* ReadingFlowViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReadingFlowViewModelTests.swift; sourceTree = "<group>"; };
 		EBBC58B2671ADCFE88319A1D /* AIConversationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIConversationTests.swift; sourceTree = "<group>"; };
+		F49EAE80F19EDCDF44777DB6 /* SubscriptionRepositoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubscriptionRepositoryTests.swift; sourceTree = "<group>"; };
 		F527974F94CA7BF554314172 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		F6BDF4C6302709BF00CE9AB6 /* Arcanora.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Arcanora.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AE8532F8F6E181D6596585E8 /* Exceptions for "Arcanora" folder in "Arcanora" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F6BDF4C5302709BF00CE9AB6 /* Arcanora */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F6BDF4C8302709BF00CE9AB6 /* Arcanora */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				AE8532F8F6E181D6596585E8 /* Exceptions for "Arcanora" folder in "Arcanora" target */,
 			);
 			path = Arcanora;
 			sourceTree = "<group>";
@@ -71,6 +150,14 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2A679FE56742CDDBB2ED4609 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF091577B7D64C946FFAACB9 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E2D761FE60EF6DECFA4A0C16 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -83,18 +170,40 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F6C70C273028B5ED005F2267 /* RevenueCatUI in Frameworks */,
+				F6C702BD30285AF9005F2267 /* RevenueCatUI in Frameworks */,
+				F6C702BB30285AF9005F2267 /* RevenueCat in Frameworks */,
+				F6C70C253028B5ED005F2267 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		3734E60E8311A3AD26587A7B /* Shared (widget copy) */ = {
+			isa = PBXGroup;
+			children = (
+				25348DFF5267BD300466F82D /* DailyCardWidgetSnapshot.swift */,
+			);
+			name = "Shared (widget copy)";
+			sourceTree = "<group>";
+		};
 		9D2A6F51DD81E5C4D9C389D4 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
 				F527974F94CA7BF554314172 /* Foundation.framework */,
 			);
 			name = iOS;
+			sourceTree = "<group>";
+		};
+		B77F48D8821EEC7C7FE58325 /* ArcanoraWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				9FBA784D4DA2FEBDEA873836 /* ArcanoraWidgetsBundle.swift */,
+				9892F15DF1ECA79806126BB7 /* DailyCardWidget.swift */,
+				1BC177B700806E7821A37B80 /* WidgetColors.swift */,
+			);
+			path = ArcanoraWidgets;
 			sourceTree = "<group>";
 		};
 		BA30F47EAC00674AAF6EC0ED /* ArcanoraTests */ = {
@@ -116,6 +225,22 @@
 				293522CC4994EB43991DE88E /* JournalLockControllerTests.swift */,
 				2140B228BD6AE40768A44145 /* JournalExportServiceTests.swift */,
 				1670FBBC04849394E4CCCF34 /* EncyclopediaTests.swift */,
+				319087AF2E58DB8580E28E5A /* InsightEngineTests.swift */,
+				12957D57A2483D0CC1B78061 /* InsightOrchestratorTests.swift */,
+				CEBF46C3B5163CF4D0326DF1 /* EntitlementGateTests.swift */,
+				F49EAE80F19EDCDF44777DB6 /* SubscriptionRepositoryTests.swift */,
+				6BA944C01B564CF128EF604E /* PaywallPresenterTests.swift */,
+				BE7EEC121FE9CB0E785220B2 /* PaywallViewModelTests.swift */,
+				CC3624D740F4287DED77BBE8 /* NotificationSchedulePlannerTests.swift */,
+				CFC0C1C4C751BA0CD0814767 /* QuietHoursPolicyTests.swift */,
+				13A931A45119E6C58804D47E /* NotificationMiscTests.swift */,
+				C7DED69ABB3C88509CA84481 /* FullAccountDeletionServiceTests.swift */,
+				5BBA0E98B88A639B3AC0E15B /* PrivacyViewModelTests.swift */,
+				E56AE3CD6381562A640CFCD9 /* DataDeletionViewModelTests.swift */,
+				D49D7E17E9ADEA6FC9D4621F /* AccessibilityAndStatesStructuralTests.swift */,
+				B61FB22BF591D341E61F15CA /* ShareCardTests.swift */,
+				34DB8116CD04988FA93707F7 /* WidgetSharingTests.swift */,
+				AFEED0C99F4119A367FBC3A8 /* DeepLinkCoordinatorTests.swift */,
 			);
 			path = ArcanoraTests;
 			sourceTree = "<group>";
@@ -136,6 +261,8 @@
 				C2BCEF624C7007889D20EE14 /* Frameworks */,
 				BA30F47EAC00674AAF6EC0ED /* ArcanoraTests */,
 				CCD7975605C96CB5EDFB8C8C /* Bundled */,
+				B77F48D8821EEC7C7FE58325 /* ArcanoraWidgets */,
+				3734E60E8311A3AD26587A7B /* Shared (widget copy) */,
 			);
 			sourceTree = "<group>";
 		};
@@ -144,6 +271,7 @@
 			children = (
 				F6BDF4C6302709BF00CE9AB6 /* Arcanora.app */,
 				A83F26569ED56ACDB07C03CA /* ArcanoraTests.xctest */,
+				D983E4CDCFDA910F1F5932DA /* ArcanoraWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -151,6 +279,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		589E0D22AB51E0A48EB806B6 /* ArcanoraWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CBC23948344DCFEA43F105B4 /* Build configuration list for PBXNativeTarget "ArcanoraWidgets" */;
+			buildPhases = (
+				BB43679913879093ED8BC615 /* Sources */,
+				2A679FE56742CDDBB2ED4609 /* Frameworks */,
+				9A3FDF652C90A21699C02ADE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ArcanoraWidgets;
+			productName = ArcanoraWidgets;
+			productReference = D983E4CDCFDA910F1F5932DA /* ArcanoraWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C691E05B82C956CF0FB73FE9 /* ArcanoraTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8A4D6D063DEC6C420F18173F /* Build configuration list for PBXNativeTarget "ArcanoraTests" */;
@@ -176,10 +321,12 @@
 				F6BDF4C2302709BF00CE9AB6 /* Sources */,
 				F6BDF4C3302709BF00CE9AB6 /* Frameworks */,
 				F6BDF4C4302709BF00CE9AB6 /* Resources */,
+				416A31C0119EFEB9278DB431 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				831AB61A35ED8D8D9A9BA6C2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F6BDF4C8302709BF00CE9AB6 /* Arcanora */,
@@ -213,6 +360,9 @@
 			);
 			mainGroup = F6BDF4BD302709BF00CE9AB6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F6C70C233028B5ED005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F6BDF4C7302709BF00CE9AB6 /* Products */;
 			projectDirPath = "";
@@ -220,12 +370,20 @@
 			targets = (
 				F6BDF4C5302709BF00CE9AB6 /* Arcanora */,
 				C691E05B82C956CF0FB73FE9 /* ArcanoraTests */,
+				589E0D22AB51E0A48EB806B6 /* ArcanoraWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		2E51481C65471215E7C80EBE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A3FDF652C90A21699C02ADE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -263,6 +421,33 @@
 				D96B3509E8ECD327A3F12538 /* JournalLockControllerTests.swift in Sources */,
 				451E0CBF54E85A0E2D957048 /* JournalExportServiceTests.swift in Sources */,
 				AACA761C70C90FECCA208BF9 /* EncyclopediaTests.swift in Sources */,
+				F5A9DE5E493198DD397092F2 /* InsightEngineTests.swift in Sources */,
+				DB4923AA9302F3A2178FB8B7 /* InsightOrchestratorTests.swift in Sources */,
+				B70488A170B8B1184D9A0E1B /* EntitlementGateTests.swift in Sources */,
+				076C5C9CFD851BAFEADBF5EA /* SubscriptionRepositoryTests.swift in Sources */,
+				257CDBC16CFEF90AB5399F1C /* PaywallPresenterTests.swift in Sources */,
+				24790BE02335CA84CFA70F8D /* PaywallViewModelTests.swift in Sources */,
+				14320A1E0B697EBDBB8D4E9F /* NotificationSchedulePlannerTests.swift in Sources */,
+				EEB8C10089C06EB2318A262D /* QuietHoursPolicyTests.swift in Sources */,
+				BEBC494DB38CD66451B07287 /* NotificationMiscTests.swift in Sources */,
+				58E228C231A2CF626745A45D /* FullAccountDeletionServiceTests.swift in Sources */,
+				8453A5194759241225FD6F88 /* PrivacyViewModelTests.swift in Sources */,
+				E4AD14F716D83B8E4A13D968 /* DataDeletionViewModelTests.swift in Sources */,
+				729E26B7125152D13F0F1D6A /* AccessibilityAndStatesStructuralTests.swift in Sources */,
+				500F1FFC2200DC8AA70C2052 /* ShareCardTests.swift in Sources */,
+				99BD9AF5060E7A4BDBF01C6C /* WidgetSharingTests.swift in Sources */,
+				CA6AFEF36084369536F51F36 /* DeepLinkCoordinatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB43679913879093ED8BC615 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FE517C57B3728CD4D299CF1 /* ArcanoraWidgetsBundle.swift in Sources */,
+				ABB5606070C5B383A1B78FDD /* DailyCardWidget.swift in Sources */,
+				BD05413C49978653B3F7386B /* WidgetColors.swift in Sources */,
+				DB80C44D09AA793A137FB60C /* DailyCardWidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,6 +461,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		831AB61A35ED8D8D9A9BA6C2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ArcanoraWidgets;
+			target = 589E0D22AB51E0A48EB806B6 /* ArcanoraWidgets */;
+			targetProxy = 2AEFEDC4620719281A395528 /* PBXContainerItemProxy */;
+		};
 		E7ACF6B26BDAD00911CC6153 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Arcanora;
@@ -285,6 +476,34 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		139CEA2E3FABF26D7D5A043E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ArcanoraWidgets/ArcanoraWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = WXU87WZ569;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ArcanoraWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.Arcanora.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		15CCED8014C0A786F881F55E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -308,6 +527,33 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Arcanora.app/Arcanora";
 				TEST_TARGET_NAME = Arcanora;
+			};
+			name = Debug;
+		};
+		8083019F2F6CA6414FC06A2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = ArcanoraWidgets/ArcanoraWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = WXU87WZ569;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ArcanoraWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.proodolabs.ios.Arcanora.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -469,6 +715,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Arcanora/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -517,6 +764,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Arcanora/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -562,6 +810,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		CBC23948344DCFEA43F105B4 /* Build configuration list for PBXNativeTarget "ArcanoraWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				139CEA2E3FABF26D7D5A043E /* Release */,
+				8083019F2F6CA6414FC06A2A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F6BDF4C1302709BF00CE9AB6 /* Build configuration list for PBXProject "Arcanora" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -581,6 +838,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F6C702B930285AF9005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.83.1;
+			};
+		};
+		F6C70C233028B5ED005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.83.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F6C702BA30285AF9005F2267 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F6C702B930285AF9005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		F6C702BC30285AF9005F2267 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F6C702B930285AF9005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
+		};
+		F6C70C243028B5ED005F2267 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F6C70C233028B5ED005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		F6C70C263028B5ED005F2267 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F6C70C233028B5ED005F2267 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F6BDF4BE302709BF00CE9AB6 /* Project object */;
 }

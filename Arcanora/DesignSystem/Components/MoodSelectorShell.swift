@@ -28,6 +28,9 @@ struct MoodSelectorShell: View {
                         .background(selection == option ? Color.accentGold : Color.surfaceCard)
                         .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
                 }
+                // §6.11: selection is conveyed by a gold fill for sighted users — this is
+                // the non-visual equivalent, since VoiceOver never announces color changes.
+                .accessibilityAddTraits(selection == option ? .isSelected : [])
             }
         }
         .animation(Motion.instant, value: selection)

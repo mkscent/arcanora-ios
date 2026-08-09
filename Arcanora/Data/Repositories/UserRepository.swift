@@ -46,7 +46,11 @@ final class CoreDataUserRepository: UserRepository {
         let preferences = Preferences(context: context)
         preferences.id = UUID()
         preferences.reversalsEnabled = true
-        preferences.aiPersonalizationConsent = false
+        preferences.aiHistoryConsentAsked = false
+        preferences.aiHistoryConsent = false
+        preferences.aiJournalConsentAsked = false
+        preferences.aiJournalConsent = false
+        preferences.aiInterpretationEnabled = true
         preferences.journalLockEnabled = false
         preferences.createdAt = now
         preferences.modifiedAt = now
