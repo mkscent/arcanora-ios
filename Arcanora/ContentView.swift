@@ -31,8 +31,7 @@ struct ContentView: View {
                 .tabItem { Label("Home", systemImage: "house") }
                 .tag(0)
 
-            // File 05 fills this in.
-            PlaceholderTabView(title: "Read")
+            ReadTabView()
                 .tabItem { Label("Read", systemImage: "moon.stars") }
                 .tag(1)
 
