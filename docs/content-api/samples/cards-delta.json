@@ -1,10 +1,10 @@
 {
-  "_comment": "Example response to GET /v1/content/cards?locale=en&since=1d40aa7 — only the card(s) whose version changed after the client's known version come back, not the full 78.",
+  "_comment": "Example response to GET /v1/content/cards?locale=en&since=1d40aa7 where 1d40aa7 is stale (something changed since then). Confirmed against the live deployment: this endpoint is all-or-nothing at the collection level — a stale `since` returns every card, not just the ones that changed. See docs/api-reference.md §1.3.",
   "cardContentVersion": "a3f9c21",
   "cards": [
     {
-      "cardID": "the-fool",
-      "deckID": "classic",
+      "cardId": "the-fool",
+      "deckId": "classic",
       "locale": "en",
       "keywords": ["new beginnings", "spontaneity", "leap of faith", "innocence"],
       "uprightMeaning": "[SAMPLE] Upright meaning for The Fool — revised copy, note the added 'innocence' keyword above versus the full-fetch sample.",
@@ -23,5 +23,6 @@
       "relatedCards": ["the-magician", "king-of-pentacles"],
       "version": "a3f9c21"
     }
-  ]
+  ],
+  "_comment2": "...the remaining 77 cards follow the same shape, omitted here for brevity."
 }

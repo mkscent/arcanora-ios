@@ -2,8 +2,8 @@
   "cardContentVersion": "a3f9c21",
   "cards": [
     {
-      "cardID": "the-fool",
-      "deckID": "classic",
+      "cardId": "the-fool",
+      "deckId": "classic",
       "locale": "en",
       "keywords": ["new beginnings", "spontaneity", "leap of faith"],
       "uprightMeaning": "[SAMPLE] Upright meaning for The Fool — reflective, exploratory language, never a flat prediction.",
@@ -23,8 +23,8 @@
       "version": "a3f9c21"
     },
     {
-      "cardID": "the-magician",
-      "deckID": "classic",
+      "cardId": "the-magician",
+      "deckId": "classic",
       "locale": "en",
       "keywords": ["willpower", "manifestation", "resourcefulness"],
       "uprightMeaning": "[SAMPLE] Upright meaning for The Magician.",
@@ -44,8 +44,8 @@
       "version": "1d40aa7"
     },
     {
-      "cardID": "the-star",
-      "deckID": "classic",
+      "cardId": "the-star",
+      "deckId": "classic",
       "locale": "en",
       "keywords": ["hope", "renewal", "inspiration"],
       "uprightMeaning": "[SAMPLE] Upright meaning for The Star.",

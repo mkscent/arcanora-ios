@@ -2,6 +2,10 @@
   "contentVersion": "1.0.0",
   "locale": "en",
   "deckSlug": "classic",
+  "cardContentVersion": "1.0.0",
+  "spreadsVersion": "1.0.0",
+  "reflectionPromptsVersion": "1.0.0",
+  "crisisResourcesVersion": "1.0.0",
   "records": [
     {
       "id": "deck",

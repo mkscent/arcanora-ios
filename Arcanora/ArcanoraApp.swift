@@ -23,6 +23,14 @@ struct ArcanoraApp: App {
     /// `NetworkStatusMonitor` instance (e.g. the reading flow's own), which exists for
     /// gating AI entry points specifically, not for chrome-level display.
     private let networkStatusMonitor = NetworkStatusMonitor()
+    /// Talks to the live Content API (file 09) to keep bundled content current without an
+    /// app release. Fired at launch and on every foreground below — there's no
+    /// background-task infrastructure in this codebase yet (same constraint noted on the
+    /// journal purge sweep above), so "regularly" means "as often as the app is opened or
+    /// resumed," not a scheduled background refresh.
+    private let contentUpdateService: ContentUpdateService
+
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let context = persistenceController.container.viewContext
@@ -40,10 +48,11 @@ struct ArcanoraApp: App {
         _ = try? JournalDeletionService(journalRepository: journalRepository).purgeExpiredJournalEntries(now: Date())
 
         // §16 step 2/4: RevenueCat is server-side receipt validation, never a
-        // client-only entitlement grant. TODO: replace with the real RevenueCat public
-        // API key once App Store Connect products are configured (external to this
-        // codebase, per the implementation brief's own scope note).
-        RevenueCatEntitlementService.configure(apiKey: "appl_PLACEHOLDER_REPLACE_WITH_REAL_REVENUECAT_API_KEY")
+        // client-only entitlement grant. Using the RevenueCat test API key for now;
+        // swap for the real public API key once App Store Connect products are
+        // configured (external to this codebase, per the implementation brief's own
+        // scope note).
+        RevenueCatEntitlementService.configure(apiKey: "test_hiqgRNAnfBQbSSeFcPjrphRyaVL")
 
         let userRepository = CoreDataUserRepository(context: context)
         let subscriptionRepository = CoreDataSubscriptionRepository(context: context, userRepository: userRepository)
@@ -57,8 +66,9 @@ struct ArcanoraApp: App {
         Task { await entitlementService.syncEntitlement() }
 
         // Bundled content load: zero network dependency, safe to re-run (§16.1, §16.5).
+        let contentLoader = ContentLoader(context: context)
         do {
-            try ContentLoader(context: context).loadBundledContentIfNeeded()
+            try contentLoader.loadBundledContentIfNeeded()
         } catch {
             assertionFailure("Failed to load bundled content: \(error)")
         }
@@ -68,6 +78,10 @@ struct ArcanoraApp: App {
             assertionFailure("Content integrity check failed:\n" + issues.map(\.description).joined(separator: "\n"))
         }
         #endif
+
+        let contentUpdateService = ContentUpdateService(apiClient: RemoteContentAPIClient(), loader: contentLoader)
+        self.contentUpdateService = contentUpdateService
+        Task { await ArcanoraApp.refreshContent(contentUpdateService) }
     }
 
     var body: some Scene {
@@ -80,5 +94,17 @@ struct ArcanoraApp: App {
                 .environmentObject(networkStatusMonitor)
                 .environmentObject(deepLinkCoordinator)
         }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            Task { await ArcanoraApp.refreshContent(contentUpdateService) }
+        }
+    }
+
+    /// Best-effort: offline or a backend hiccup just means the on-device store stays on
+    /// whatever content it last successfully applied — content is always usable offline
+    /// (§16.1), a failed refresh is never surfaced as an error to the user.
+    @MainActor
+    private static func refreshContent(_ service: ContentUpdateService) async {
+        _ = try? await service.checkForUpdates()
     }
 }

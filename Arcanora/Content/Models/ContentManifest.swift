@@ -14,6 +14,12 @@ struct ContentManifest: Codable, Equatable {
     let contentVersion: String
     let locale: String
     let deckSlug: String
+    /// Per-collection version — what `ContentUpdateService` diffs against for the
+    /// `/v1/content/cards` bulk endpoint, since the live API has no per-record fetch.
+    let cardContentVersion: String
+    let spreadsVersion: String
+    let reflectionPromptsVersion: String
+    let crisisResourcesVersion: String
     let records: [ContentManifestRecord]
 }
 

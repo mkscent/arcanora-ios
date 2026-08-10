@@ -4,8 +4,8 @@
 //
 //  Covers implementation file 02's explicit acceptance criteria: a fresh install loads all
 //  78 cards with zero network dependency, the integrity check passes against the
-//  placeholder bundle, delta updates fetch only changed records, and nothing in the
-//  pipeline's output ever reads "Rider-Waite".
+//  placeholder bundle, delta updates skip collections that haven't changed, and nothing in
+//  the pipeline's output ever reads "Rider-Waite".
 //
 
 import CoreData
@@ -114,27 +114,29 @@ final class ContentPipelineTests: XCTestCase {
         XCTAssertTrue(issues.contains { $0.reason.contains("Rider-Waite") })
     }
 
-    // MARK: - Delta update (only changed records download)
+    // MARK: - Delta update (only changed collections download)
 
-    func testDeltaUpdateOnlyDownloadsChangedRecords() async throws {
+    func testDeltaUpdateRefetchesOnlyTheChangedCollection() async throws {
         let controller = PersistenceController.inMemory
         let context = controller.container.viewContext
         resetLoadedContentVersion()
         let loader = ContentLoader(context: context)
         try loader.loadBundledContentIfNeeded()
 
-        // Everything is already at v1.0.0 except one meaning, which the fixture manifest
-        // bumps to v1.0.1 with new text — this is the only record that should download.
+        // The live Content API has no per-record fetch — bumping one meaning bumps the whole
+        // cardMeanings collection version, so the client re-downloads all 78 meanings, but
+        // spreads/reflection-prompts (unchanged collections) must still cost zero requests.
         let fixture = FixtureContentAPIClient(baseManifestBundle: Bundle.main)
         fixture.bumpCardMeaning(cardSlug: "the-fool", newUprightMeaning: "Updated upright meaning for The Fool.")
 
         let updateService = ContentUpdateService(apiClient: fixture, loader: loader)
         let summary = try await updateService.checkForUpdates()
 
-        XCTAssertEqual(summary.recordsUpdated, 1, "only the one changed record should be fetched, not the full 78-card set")
-        XCTAssertEqual(fixture.fetchRecordDataCallCount, 1)
+        XCTAssertEqual(summary.recordsUpdated, 78, "the whole cardMeanings collection re-applies, not just the one edited record")
+        XCTAssertEqual(fixture.fetchCardMeaningsCallCount, 1)
+        XCTAssertEqual(fixture.fetchSpreadsCallCount, 0, "spreads didn't change, so they must not be re-fetched")
+        XCTAssertEqual(fixture.fetchReflectionPromptsCallCount, 0, "reflection prompts didn't change, so they must not be re-fetched")
         XCTAssertGreaterThan(summary.bytesDownloaded, 0)
-        XCTAssertLessThan(summary.bytesDownloaded, 5_000, "one meaning record, not the whole bundle")
 
         let request = CardMeaning.fetchRequest()
         request.predicate = NSPredicate(format: "card.slug == %@", "the-fool")
@@ -155,7 +157,9 @@ final class ContentPipelineTests: XCTestCase {
         let summary = try await updateService.checkForUpdates()
 
         XCTAssertEqual(summary.recordsUpdated, 0)
-        XCTAssertEqual(fixture.fetchRecordDataCallCount, 0)
+        XCTAssertEqual(fixture.fetchCardMeaningsCallCount, 0)
+        XCTAssertEqual(fixture.fetchSpreadsCallCount, 0)
+        XCTAssertEqual(fixture.fetchReflectionPromptsCallCount, 0)
         XCTAssertEqual(summary.bytesDownloaded, 0)
     }
 
@@ -164,65 +168,87 @@ final class ContentPipelineTests: XCTestCase {
     private func resetLoadedContentVersion() {
         UserDefaults.standard.removeObject(forKey: "arcanora.content.loadedContentVersion")
         UserDefaults.standard.removeObject(forKey: "arcanora.content.recordVersions")
+        UserDefaults.standard.removeObject(forKey: "arcanora.content.collectionVersions")
         UserDefaults.standard.removeObject(forKey: "arcanora.content.reflectionPrompts")
     }
 }
 
 /// A fixture `ContentAPIClient` backed by the same bundled JSON the app ships, so tests
-/// exercise real payload decoding without needing file 09's backend to exist yet.
+/// exercise real payload decoding without needing file 09's backend to be reachable. Mirrors
+/// the live API's collection-level `since=` behavior: a fetch call for an unchanged collection
+/// version returns an empty collection, and any change returns the whole collection.
 private final class FixtureContentAPIClient: ContentAPIClient {
-    private(set) var fetchRecordDataCallCount = 0
+    private(set) var fetchCardMeaningsCallCount = 0
+    private(set) var fetchSpreadsCallCount = 0
+    private(set) var fetchReflectionPromptsCallCount = 0
 
-    private let bundle: Bundle
     private var manifest: ContentManifest
-    private var overridePaths: [String: Data] = [:]
+    private var cardMeanings: [CardMeaningPayload]
+    private let spreads: [SpreadPayload]
+    private let reflectionPrompts: ReflectionPromptsPayload
 
     init(baseManifestBundle: Bundle) {
-        self.bundle = baseManifestBundle
-        let url = baseManifestBundle.url(forResource: "Bundled/v0/manifest", withExtension: "json")!
-        self.manifest = try! JSONDecoder().decode(ContentManifest.self, from: try! Data(contentsOf: url))
-    }
-
-    func bumpCardMeaning(cardSlug: String, newUprightMeaning: String) {
-        let recordID = "meaning-classic-en-\(cardSlug)"
-        guard let index = manifest.records.firstIndex(where: { $0.id == recordID }) else {
-            fatalError("no manifest record for \(recordID)")
+        func bundled<T: Decodable>(_ resource: String, as type: T.Type) -> T {
+            let url = baseManifestBundle.url(forResource: "Bundled/v0/\(resource)", withExtension: "json")!
+            return try! JSONDecoder().decode(T.self, from: try! Data(contentsOf: url))
         }
-        let original = manifest.records[index]
-        let bumped = ContentManifestRecord(id: original.id, type: original.type, version: "1.0.1", path: original.path)
-        manifest = ContentManifest(
-            contentVersion: manifest.contentVersion,
-            locale: manifest.locale,
-            deckSlug: manifest.deckSlug,
-            records: manifest.records.enumerated().map { $0.offset == index ? bumped : $0.element }
-        )
 
-        let data = try! Data(contentsOf: bundle.url(forResource: "Bundled/v0/\(original.path.dropLast(5))", withExtension: "json")!)
-        var payload = try! JSONDecoder().decode(CardMeaningPayload.self, from: data)
-        payload = CardMeaningPayload(
-            cardID: payload.cardID, deckID: payload.deckID, locale: payload.locale,
-            keywords: payload.keywords, uprightMeaning: newUprightMeaning,
-            reversedMeaning: payload.reversedMeaning, love: payload.love, career: payload.career,
-            money: payload.money, personalGrowth: payload.personalGrowth, spirituality: payload.spirituality,
-            symbolism: payload.symbolism, longDescription: payload.longDescription,
-            artworkDescription: payload.artworkDescription, element: payload.element,
-            astrologicalAssociation: payload.astrologicalAssociation, numerology: payload.numerology,
-            relatedCards: payload.relatedCards
-        )
-        overridePaths[original.path] = try! JSONEncoder().encode(payload)
+        self.manifest = bundled("manifest", as: ContentManifest.self)
+        self.spreads = bundled("spreads", as: [SpreadPayload].self)
+        self.reflectionPrompts = bundled("reflection-prompts/en", as: ReflectionPromptsPayload.self)
+        self.cardMeanings = manifest.records
+            .filter { $0.type == .cardMeaning }
+            .map { bundled(String($0.path.dropLast(5)), as: CardMeaningPayload.self) }
     }
 
-    func fetchManifest() async throws -> ContentManifest {
+    /// Simulates a backend content edit: bumps the whole cardMeanings collection version,
+    /// since the live API has no per-record versioning.
+    func bumpCardMeaning(cardSlug: String, newUprightMeaning: String) {
+        guard let index = cardMeanings.firstIndex(where: { $0.cardID == cardSlug }) else {
+            fatalError("no card meaning for \(cardSlug)")
+        }
+        let original = cardMeanings[index]
+        cardMeanings[index] = CardMeaningPayload(
+            cardID: original.cardID, deckID: original.deckID, locale: original.locale,
+            keywords: original.keywords, uprightMeaning: newUprightMeaning,
+            reversedMeaning: original.reversedMeaning, love: original.love, career: original.career,
+            money: original.money, personalGrowth: original.personalGrowth, spirituality: original.spirituality,
+            symbolism: original.symbolism, longDescription: original.longDescription,
+            artworkDescription: original.artworkDescription, element: original.element,
+            astrologicalAssociation: original.astrologicalAssociation, numerology: original.numerology,
+            relatedCards: original.relatedCards
+        )
+        manifest = ContentManifest(
+            contentVersion: manifest.contentVersion, locale: manifest.locale, deckSlug: manifest.deckSlug,
+            cardContentVersion: "1.0.1", spreadsVersion: manifest.spreadsVersion,
+            reflectionPromptsVersion: manifest.reflectionPromptsVersion,
+            crisisResourcesVersion: manifest.crisisResourcesVersion, records: manifest.records
+        )
+    }
+
+    func fetchManifest(locale: String) async throws -> ContentManifest {
         manifest
     }
 
-    func fetchRecordData(at path: String) async throws -> Data {
-        fetchRecordDataCallCount += 1
-        if let override = overridePaths[path] {
-            return override
-        }
-        let resource = "Bundled/v0/\(path.dropLast(5))"
-        let url = bundle.url(forResource: resource, withExtension: "json")!
-        return try Data(contentsOf: url)
+    func fetchCardMeanings(locale: String, since: String?) async throws -> CardMeaningsPage {
+        fetchCardMeaningsCallCount += 1
+        let unchanged = since != nil && since == manifest.cardContentVersion
+        return CardMeaningsPage(cardContentVersion: manifest.cardContentVersion, cards: unchanged ? [] : cardMeanings)
+    }
+
+    func fetchSpreads(since: String?) async throws -> SpreadsPage {
+        fetchSpreadsCallCount += 1
+        let unchanged = since != nil && since == manifest.spreadsVersion
+        return SpreadsPage(spreadsVersion: manifest.spreadsVersion, spreads: unchanged ? [] : spreads)
+    }
+
+    func fetchReflectionPrompts(locale: String, since: String?) async throws -> ReflectionPromptsPage {
+        fetchReflectionPromptsCallCount += 1
+        let unchanged = since != nil && since == manifest.reflectionPromptsVersion
+        return ReflectionPromptsPage(
+            reflectionPromptsVersion: manifest.reflectionPromptsVersion,
+            locale: reflectionPrompts.locale,
+            prompts: unchanged ? [] : reflectionPrompts.prompts
+        )
     }
 }

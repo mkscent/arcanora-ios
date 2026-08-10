@@ -54,6 +54,14 @@ final class ContentLoader {
 
         UserDefaults.standard.set(manifest.contentVersion, forKey: DefaultsKeys.loadedContentVersion)
         ContentRecordVersionStore.merge(Dictionary(uniqueKeysWithValues: manifest.records.map { ($0.id, $0.version) }))
+        // Seeds ContentUpdateService's collection-level bookkeeping too, so a `checkForUpdates()`
+        // right after a bundled load correctly no-ops against an unchanged live manifest instead
+        // of treating every collection as never-yet-applied.
+        ContentCollectionVersionStore.merge([
+            .cardMeanings: manifest.cardContentVersion,
+            .spreads: manifest.spreadsVersion,
+            .reflectionPrompts: manifest.reflectionPromptsVersion,
+        ])
         return true
     }
 
@@ -97,6 +105,28 @@ final class ContentLoader {
         case .reflectionPrompts:
             try upsertReflectionPrompts(decoder.decode(ReflectionPromptsPayload.self, from: data))
         }
+    }
+
+    // MARK: - Collection-level application (ContentUpdateService, live Content API)
+
+    /// The live Content API serves card meanings as one bulk collection, not one manifest
+    /// record per card — this is `apply(record:data:)`'s `.cardMeaning` case, applied in bulk,
+    /// so a network delta and the bundled per-card load can never disagree about what a record
+    /// means.
+    func applyCardMeanings(_ payloads: [CardMeaningPayload]) throws {
+        for payload in payloads {
+            try upsertMeaning(payload)
+        }
+    }
+
+    func applySpreads(_ payloads: [SpreadPayload]) throws {
+        for payload in payloads {
+            try upsertSpread(payload)
+        }
+    }
+
+    func applyReflectionPrompts(_ payload: ReflectionPromptsPayload) throws {
+        try upsertReflectionPrompts(payload)
     }
 
     // MARK: - Upserts
