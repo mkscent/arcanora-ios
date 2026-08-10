@@ -134,6 +134,9 @@ struct DataDeletionView: View {
                 .foregroundStyle(Color.textTertiary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.surfaceVoid)
+        .listRowBackground(Color.surfaceCard)
     }
 
     private var deletionCompleteView: some View {

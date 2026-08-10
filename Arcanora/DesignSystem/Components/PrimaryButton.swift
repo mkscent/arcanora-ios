@@ -12,7 +12,7 @@ private struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.bodyUI)
-            .foregroundStyle(Color.surfaceVoid)
+            .foregroundStyle(Color.inkOnGold)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(configuration.isPressed ? Color.accentGoldDim : Color.accentGold)
             .clipShape(RoundedRectangle(cornerRadius: Geometry.buttonRadius, style: .continuous))

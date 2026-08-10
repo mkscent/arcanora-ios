@@ -34,7 +34,6 @@ struct NotificationsStepView: View {
             DatePicker("Daily card time", selection: $dailyCardTime, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
-                .colorScheme(.dark)
 
             Spacer()
 

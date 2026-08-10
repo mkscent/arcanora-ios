@@ -22,7 +22,7 @@ struct MoodSelectorShell: View {
                 } label: {
                     Text(option)
                         .font(.caption)
-                        .foregroundStyle(selection == option ? Color.surfaceVoid : Color.textPrimary)
+                        .foregroundStyle(selection == option ? Color.inkOnGold : Color.textPrimary)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, minHeight: Geometry.minTouchTarget)
                         .background(selection == option ? Color.accentGold : Color.surfaceCard)

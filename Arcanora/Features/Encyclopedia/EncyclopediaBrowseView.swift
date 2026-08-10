@@ -88,7 +88,7 @@ struct EncyclopediaBrowseView: View {
                     } label: {
                         Text(suit.capitalized)
                             .font(.bodyUI)
-                            .foregroundStyle(isSelected ? Color.surfaceVoid : Color.textPrimary)
+                            .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
                             .padding(.horizontal, Spacing.space16)
                             .frame(minHeight: Geometry.minTouchTarget)
                             .background(isSelected ? Color.accentGold : Color.surfaceCard)

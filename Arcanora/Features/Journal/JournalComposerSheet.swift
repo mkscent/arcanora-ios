@@ -130,7 +130,7 @@ struct JournalComposerSheet: View {
         } label: {
             Text(label)
                 .font(.bodyUI)
-                .foregroundStyle(isSelected ? Color.surfaceVoid : Color.textPrimary)
+                .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
                 .padding(.horizontal, Spacing.space16)
                 .frame(minHeight: Geometry.minTouchTarget)
                 .frame(maxWidth: .infinity)

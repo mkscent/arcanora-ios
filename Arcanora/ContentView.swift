@@ -51,7 +51,6 @@ struct ContentView: View {
         }
         .safeAreaInset(edge: .top) { StatusBanner() }
         .tint(Color.accentGold)
-        .preferredColorScheme(.dark)
         // File 20 step 2: the widget's deep link routes here — `arcanora://daily-card`
         // switches to Home, which owns the one real Daily Card presentation path and
         // observes `deepLinkCoordinator` itself to actually open it.

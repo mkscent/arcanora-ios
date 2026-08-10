@@ -57,6 +57,9 @@ struct ProfileTabView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.surfaceVoid)
+            .listRowBackground(Color.surfaceCard)
             .navigationTitle("Profile")
         }
         .onAppear(perform: refreshTier)

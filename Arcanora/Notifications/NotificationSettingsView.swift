@@ -56,6 +56,9 @@ struct NotificationSettingsView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.surfaceVoid)
+        .listRowBackground(Color.surfaceCard)
         .navigationTitle("Notifications")
         .task { await viewModel.load() }
     }

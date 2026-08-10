@@ -110,6 +110,9 @@ struct PrivacyView: View {
                 Text("Export or delete your journal, or your entire account, at any time — no support ticket needed.")
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.surfaceVoid)
+        .listRowBackground(Color.surfaceCard)
         .navigationTitle("Privacy")
         .task { await viewModel.load() }
     }
