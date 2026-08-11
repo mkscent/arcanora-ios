@@ -18,16 +18,45 @@ struct StatusBanner: View {
     @EnvironmentObject private var networkStatusMonitor: NetworkStatusMonitor
     @EnvironmentObject private var syncStatusMonitor: SyncStatusMonitor
 
+    /// The specific message text the user last closed — dismissal is per-message, not a
+    /// blanket "never show this banner again," so a genuinely new state (or the same one
+    /// recurring after going away) still surfaces.
+    @State private var dismissedMessage: String?
+
     var body: some View {
-        if let message {
-            Text(message)
-                .font(.caption)
-                .foregroundStyle(Color.textTertiary)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Spacing.space8)
-                .padding(.horizontal, Spacing.screenMargin)
+        // `onChange` needs to observe `message` even while the banner itself is hidden
+        // (nothing shown, or dismissed) — nesting it inside the `if let` below would stop
+        // tracking the instant the banner disappears, which is exactly the transition it
+        // needs to see. The `Group` keeps a stable view identity across that toggle.
+        Group {
+            if let message, message != dismissedMessage {
+                HStack(spacing: Spacing.space8) {
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(Color.textTertiary)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Button {
+                        dismissedMessage = message
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.caption)
+                            .foregroundStyle(Color.textTertiary)
+                            .frame(minWidth: Geometry.minTouchTarget, minHeight: Geometry.minTouchTarget)
+                    }
+                    .accessibilityLabel("Dismiss")
+                }
+                .padding(.leading, Spacing.screenMargin)
+                .padding(.trailing, Spacing.space8)
                 .glassSurface(fallback: Color.surfaceRaised, in: Rectangle())
+            }
+        }
+        // Reconnecting/resyncing clears the message entirely — that transition also
+        // clears the dismissal, so the next distinct issue (even the same wording)
+        // starts undismissed rather than staying silently hidden forever.
+        .onChange(of: message) { _, newValue in
+            if newValue == nil { dismissedMessage = nil }
         }
     }
 
