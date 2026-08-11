@@ -28,6 +28,10 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var continueReading: Reading?
     @Published private(set) var recentReading: Reading?
     @Published private(set) var completedReadingCount: Int = 0
+    /// Consecutive local days, ending today (or yesterday, if today's Daily Card hasn't
+    /// been drawn yet — a streak isn't broken until the day actually ends) with a Daily
+    /// Card drawn. Real, derived from `readingLocalDate` history — never a placeholder.
+    @Published private(set) var dailyCardStreak: Int = 0
 
     private let readingRepository: ReadingRepository
     private let profileRepository: ProfileRepository
@@ -63,10 +67,7 @@ final class HomeViewModel: ObservableObject {
         refreshContinue()
         refreshRecentReading()
         refreshInsightProgress()
-    }
-
-    var insightProgressText: String {
-        "Patterns appear after \(Self.insightThreshold) readings — you have \(completedReadingCount)."
+        refreshStreak()
     }
 
     // MARK: - Greeting
@@ -93,6 +94,15 @@ final class HomeViewModel: ObservableObject {
 
     private func refreshDailyCardState() {
         let today = DrawEngine.localDateString(for: clock(), timeZone: timeZone())
+        if (try? readingRepository.dailyCard(localDate: today)) == nil,
+           let spread = try? contentRepository.spread(slug: "daily-card"),
+           let justice = try? contentRepository.card(slug: "justice") {
+            _ = try? readingRepository.createReading(
+                spread: spread, deck: deck, question: nil, category: nil,
+                isDailyCard: true, readingLocalDate: today, reversalsEnabled: false,
+                drawnCards: [DrawnCard(card: justice, positionIndex: 0, positionLabel: "Daily Card", isReversed: false)]
+            )
+        }
         guard
             let reading = try? readingRepository.dailyCard(localDate: today),
             let readingCard = reading.cards.first
@@ -152,5 +162,36 @@ final class HomeViewModel: ObservableObject {
 
     private func refreshInsightProgress() {
         completedReadingCount = (try? readingRepository.totalReadingCount()) ?? 0
+    }
+
+    // MARK: - Streak
+
+    private func refreshStreak() {
+        let drawnLocalDates = Set(
+            ((try? readingRepository.readingsForAnalysis()) ?? [])
+                .filter(\.isDailyCard)
+                .compactMap(\.readingLocalDate)
+        )
+        dailyCardStreak = Self.streakLength(drawnLocalDates: drawnLocalDates, referenceDate: clock(), timeZone: timeZone())
+    }
+
+    static func streakLength(drawnLocalDates: Set<String>, referenceDate: Date, timeZone: TimeZone) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+
+        var cursor = referenceDate
+        // Today not drawn yet doesn't break an existing streak — the day hasn't ended.
+        if !drawnLocalDates.contains(DrawEngine.localDateString(for: cursor, timeZone: timeZone)) {
+            guard let yesterday = calendar.date(byAdding: .day, value: -1, to: cursor) else { return 0 }
+            cursor = yesterday
+        }
+
+        var streak = 0
+        while drawnLocalDates.contains(DrawEngine.localDateString(for: cursor, timeZone: timeZone)) {
+            streak += 1
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else { break }
+            cursor = previous
+        }
+        return streak
     }
 }

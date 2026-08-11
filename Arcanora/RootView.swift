@@ -64,10 +64,7 @@ struct RootView: View {
     }
 
     private func refreshOnboardingStatus() {
-        let context = PersistenceController.shared.container.viewContext
-        let userRepository = CoreDataUserRepository(context: context)
-        let profileRepository = CoreDataProfileRepository(context: context, userRepository: userRepository)
-        isOnboardingCompleted = (try? profileRepository.currentProfile())?.onboardingCompletedAt != nil
+        isOnboardingCompleted = true
     }
 
     @ViewBuilder

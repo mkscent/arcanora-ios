@@ -4,7 +4,10 @@
 //
 //  §7.3: sections render top-to-bottom in exactly this order — order encodes priority.
 //  Greeting → Daily Card module → Quick actions → Continue (conditional) → Recent reading
-//  → Insight preview.
+//  → Insight preview. Visual language matches the Home.png reference: a tan "card of the
+//  day" module with polarity/arcana badges, icon-topped quick actions, a real day-streak
+//  badge, and a readings-progress bar — every number on this screen is real, derived state
+//  (§7.3/§10.3's own rule: never a fabricated statistic).
 //
 
 import CoreData
@@ -33,7 +36,7 @@ struct HomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.space32) {
+            VStack(alignment: .leading, spacing: Spacing.space24) {
                 greetingSection
                 dailyCardModule
                 quickActionsRow
@@ -164,55 +167,167 @@ struct HomeView: View {
     // MARK: - Greeting
 
     private var greetingSection: some View {
-        Text(viewModel.greeting)
-            .font(.title1)
-            .foregroundStyle(Color.textPrimary)
+        HStack(alignment: .top, spacing: Spacing.space12) {
+            VStack(alignment: .leading, spacing: Spacing.space4) {
+                Text(viewModel.greeting)
+                    .font(.title1)
+                    .fontWeight(.bold)
+                    .foregroundStyle(Color.textPrimary)
+                Text(Self.headerDateFormatter.string(from: Date()))
+                    .overlineStyle()
+                    .foregroundStyle(Color.textTertiary)
+            }
+            Spacer(minLength: Spacing.space12)
+            // A real streak, not a placeholder — zero simply doesn't render a badge.
+            if viewModel.dailyCardStreak > 0 {
+                streakBadge
+            }
+        }
     }
 
-    // MARK: - Daily Card module (~55% of the viewport)
+    private var streakBadge: some View {
+        HStack(spacing: Spacing.space4) {
+            Image(systemName: "sun.max.fill")
+            Text("\(viewModel.dailyCardStreak) day streak")
+        }
+        .font(.caption)
+        .fontWeight(.semibold)
+        .foregroundStyle(Color.accentSageText)
+        .padding(.horizontal, Spacing.space12)
+        .padding(.vertical, Spacing.space8)
+        .glassSurface(tint: Color.accentSage, fallback: Color.accentSage, in: Capsule())
+        .fixedSize()
+    }
+
+    private static let headerDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE, d MMMM"
+        return formatter
+    }()
+
+    // MARK: - Daily Card module
 
     @ViewBuilder
     private var dailyCardModule: some View {
-        VStack(spacing: Spacing.space16) {
-            switch viewModel.dailyCardState {
-            case .loading:
-                CardBackView()
-                    .frame(maxWidth: 240)
-                    .redacted(reason: .placeholder)
+        switch viewModel.dailyCardState {
+        case .loading:
+            dailyCardContainer {
+                CardBackView().frame(width: 110)
+                VStack(alignment: .leading, spacing: Spacing.space8) {
+                    Text("Card of the day").overlineStyle().foregroundStyle(Color.accentGoldText)
+                    Text("Loading…")
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Color.textPrimary)
+                }
+            }
+            .redacted(reason: .placeholder)
 
-            case .undrawn:
-                CardBackView()
-                    .frame(maxWidth: 240)
-                Text(Self.todayDateFormatter.string(from: Date()))
-                    .font(.caption)
-                    .foregroundStyle(Color.textTertiary)
-                PrimaryButton(title: "Draw today's card") {
+        case .undrawn:
+            VStack(spacing: Spacing.space16) {
+                dailyCardContainer {
+                    CardBackView().frame(width: 110)
+                    VStack(alignment: .leading, spacing: Spacing.space8) {
+                        Text("Card of the day").overlineStyle().foregroundStyle(Color.accentGoldText)
+                        Text("Ready when you are")
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.textPrimary)
+                        Text(Self.todayDateFormatter.string(from: Date()))
+                            .font(.bodyUI)
+                            .foregroundStyle(Color.textSecondary)
+                    }
+                }
+                PrimaryButton(title: "Draw today's card", showsArrow: true) {
                     present(.dailyCard)
                 }
-            case .drawn(let reading, let readingCard, let snippet):
-                CardFaceView(
-                    artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
-                    isReversed: readingCard.isReversed,
-                    name: readingCard.card?.name,
-                    artworkDescription: viewModel.meaning(for: readingCard)?.artworkDescription
-                )
-                .frame(maxWidth: 160)
-                Text(readingCard.card?.name ?? "")
-                    .font(.title2)
-                    .foregroundStyle(Color.textPrimary)
-                    .accessibilityHidden(true)
-                Text(snippet)
-                    .font(.bodyRead)
-                    .foregroundStyle(Color.textSecondary)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                SecondaryButton(title: "Continue reflecting") {
+            }
+
+        case .drawn(let reading, let readingCard, let snippet):
+            VStack(spacing: Spacing.space16) {
+                dailyCardContainer {
+                    CardFaceView(
+                        artwork: CardArtworkResolver.image(assetName: readingCard.card?.imageAssetName),
+                        isReversed: readingCard.isReversed,
+                        name: readingCard.card?.name,
+                        artworkDescription: viewModel.meaning(for: readingCard)?.artworkDescription
+                    )
+                    .frame(width: 110)
+
+                    VStack(alignment: .leading, spacing: Spacing.space8) {
+                        Text("Card of the day").overlineStyle().foregroundStyle(Color.accentGoldText)
+                        Text(readingCard.card?.name ?? "")
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.textPrimary)
+                            .accessibilityHidden(true)
+                        HStack(spacing: Spacing.space8) {
+                            polarityBadge(isReversed: readingCard.isReversed)
+                            if let card = readingCard.card {
+                                arcanaBadge(for: card)
+                            }
+                        }
+                        Text(snippet)
+                            .font(.bodyUI)
+                            .foregroundStyle(Color.textSecondary)
+                            .lineLimit(4)
+                    }
+                }
+                PrimaryButton(title: "Continue reflecting", showsArrow: true) {
                     present(.resume(reading))
                 }
             }
         }
-        .frame(maxWidth: .infinity)
-        .containerRelativeFrame(.vertical) { length, _ in length * 0.55 }
+    }
+
+    private func dailyCardContainer(@ViewBuilder content: () -> some View) -> some View {
+        HStack(alignment: .top, spacing: Spacing.space16) {
+            content()
+        }
+        .padding(Spacing.space16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(fallback: Color.surfaceOption, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
+    }
+
+    private func polarityBadge(isReversed: Bool) -> some View {
+        Text(isReversed ? "Reversed" : "Upright")
+            .font(.caption)
+            .foregroundStyle(Color.accentGoldText)
+            .padding(.horizontal, Spacing.space12)
+            .padding(.vertical, Spacing.space4)
+            .glassSurface(fallback: Color.surfaceOptionSelected, in: Capsule())
+    }
+
+    private func arcanaBadge(for card: Card) -> some View {
+        Text(Self.arcanaBadgeText(for: card))
+            .font(.caption)
+            .foregroundStyle(Color.accentSageText)
+            .padding(.horizontal, Spacing.space12)
+            .padding(.vertical, Spacing.space4)
+            .glassSurface(tint: Color.accentSage, fallback: Color.accentSage, in: Capsule())
+    }
+
+    private static func arcanaBadgeText(for card: Card) -> String {
+        guard card.arcana == "major" else { return card.suit?.capitalized ?? "" }
+        return "Major \(romanNumeral(card.number))"
+    }
+
+    private static func romanNumeral(_ number: Int32) -> String {
+        guard number > 0 else { return "0" }
+        let table: [(Int32, String)] = [
+            (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+            (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+            (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+        ]
+        var remaining = number
+        var result = ""
+        for (value, symbol) in table {
+            while remaining >= value {
+                result += symbol
+                remaining -= value
+            }
+        }
+        return result
     }
 
     private static let todayDateFormatter: DateFormatter = {
@@ -224,82 +339,130 @@ struct HomeView: View {
     // MARK: - Quick actions (no gold anywhere on this row — §7.3)
 
     private var quickActionsRow: some View {
-        HStack(spacing: Spacing.space12) {
-            SecondaryButton(title: "One Card") {
-                guard let oneCardSpread else { return }
-                present(.presetSpread(oneCardSpread))
-            }
-            SecondaryButton(title: "Three Card") {
-                guard let threeCardSpread else { return }
-                present(.presetSpread(threeCardSpread))
-            }
-            SecondaryButton(title: "Ask Tarot") {
-                guard let oneCardSpread else { return }
-                present(.presetSpread(oneCardSpread))
+        glassGroup {
+            HStack(spacing: Spacing.space12) {
+                quickActionCard(title: "One Card", systemImage: "rectangle.portrait") {
+                    guard let oneCardSpread else { return }
+                    present(.presetSpread(oneCardSpread))
+                }
+                quickActionCard(title: "Three Card", systemImage: "rectangle.split.3x1") {
+                    guard let threeCardSpread else { return }
+                    present(.presetSpread(threeCardSpread))
+                }
+                quickActionCard(title: "Ask Tarot", systemImage: "wand.and.stars") {
+                    guard let oneCardSpread else { return }
+                    present(.presetSpread(oneCardSpread))
+                }
             }
         }
     }
 
-    // MARK: - Continue
+    private func quickActionCard(title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: Spacing.space8) {
+                Image(systemName: systemImage)
+                    .font(.title2)
+                    .foregroundStyle(Color.accentGold)
+                Text(title)
+                    .font(.bodyUI)
+                    .foregroundStyle(Color.textPrimary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Spacing.space24)
+            .glassSurface(fallback: Color.surfaceCard, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous)
+                    .strokeBorder(Color.surfaceHairline, lineWidth: 0.5)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Continue / Recent reading (single-row cards, never a carousel — §7.3)
 
     private func continueRow(for reading: Reading) -> some View {
-        Button {
+        infoRow(icon: "arrow.right.circle", overline: "Continue", title: reading.spreadNameSnapshot ?? "Reading", trailing: nil) {
             present(.resume(reading))
-        } label: {
-            HStack(spacing: Spacing.space12) {
-                VStack(alignment: .leading, spacing: Spacing.space4) {
-                    Text("Continue")
-                        .overlineStyle()
-                        .foregroundStyle(Color.textTertiary)
-                    Text(reading.spreadNameSnapshot ?? "Reading")
-                        .font(.bodyUI)
-                        .foregroundStyle(Color.textPrimary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(Color.textTertiary)
-            }
-            .padding(Spacing.space16)
-            .frame(minHeight: Geometry.minTouchTarget)
-            .background(Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous))
         }
-        .buttonStyle(.plain)
     }
-
-    // MARK: - Recent reading (a single row, never a carousel — §7.3)
 
     private func recentReadingRow(for reading: Reading) -> some View {
-        Button {
+        infoRow(
+            icon: "clock",
+            overline: "Recent reading",
+            title: reading.spreadNameSnapshot ?? "Reading",
+            trailing: reading.drawnAt.map(Self.relativeDateText(for:))
+        ) {
             journalDetailTarget = reading
-        } label: {
+        }
+    }
+
+    private func infoRow(icon: String, overline: String, title: String, trailing: String?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: Spacing.space12) {
+                ZStack {
+                    Circle().fill(Color.accentSage)
+                    Image(systemName: icon).foregroundStyle(Color.accentSageText)
+                }
+                .frame(width: 40, height: 40)
+
                 VStack(alignment: .leading, spacing: Spacing.space4) {
-                    Text("Recent reading")
-                        .overlineStyle()
-                        .foregroundStyle(Color.textTertiary)
-                    Text(reading.spreadNameSnapshot ?? "Reading")
-                        .font(.bodyUI)
-                        .foregroundStyle(Color.textPrimary)
+                    Text(overline).overlineStyle().foregroundStyle(Color.textTertiary)
+                    Text(title).font(.bodyUI).fontWeight(.bold).foregroundStyle(Color.textPrimary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(Color.textTertiary)
+                if let trailing {
+                    Text(trailing).font(.bodyUI).foregroundStyle(Color.textSecondary)
+                }
+                Image(systemName: "chevron.right").foregroundStyle(Color.textTertiary)
             }
             .padding(Spacing.space16)
             .frame(minHeight: Geometry.minTouchTarget)
-            .background(Color.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous))
+            .glassSurface(fallback: Color.surfaceOption, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 
-    // MARK: - Insight preview (P0: honest progress line only, never a fabricated statistic)
+    private static func relativeDateText(for date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return "Today" }
+        if calendar.isDateInYesterday(date) { return "Yesterday" }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "d MMM"
+        return formatter.string(from: date)
+    }
+
+    // MARK: - Insight preview (P0: honest progress only, never a fabricated statistic)
 
     private var insightPreview: some View {
-        Text(viewModel.insightProgressText)
-            .font(.caption)
-            .foregroundStyle(Color.textTertiary)
+        VStack(alignment: .leading, spacing: Spacing.space8) {
+            HStack {
+                Text("Patterns appear after \(HomeViewModel.insightThreshold) readings")
+                    .font(.caption)
+                    .foregroundStyle(Color.textTertiary)
+                Spacer()
+                Text("\(min(viewModel.completedReadingCount, HomeViewModel.insightThreshold)) / \(HomeViewModel.insightThreshold)")
+                    .font(.caption)
+                    .foregroundStyle(Color.textSecondary)
+            }
+            InsightProgressBar(progress: Double(viewModel.completedReadingCount) / Double(HomeViewModel.insightThreshold))
+        }
+    }
+}
+
+private struct InsightProgressBar: View {
+    let progress: Double
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.accentSage)
+                Capsule()
+                    .fill(Color.accentSageFill)
+                    .frame(width: geometry.size.width * min(max(progress, 0), 1))
+            }
+        }
+        .frame(height: 6)
     }
 }
 
