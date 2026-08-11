@@ -38,7 +38,7 @@ struct FirstReadingStepView: View {
 
             if readingViewModel.step == .interpretation {
                 VStack {
-                    PrimaryButton(title: "Continue", action: onReachedInterpretation)
+                    PrimaryButton(title: "Continue", showsArrow: true, action: onReachedInterpretation)
                 }
                 .padding(Spacing.screenMargin)
                 .background(

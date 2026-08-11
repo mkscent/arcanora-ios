@@ -15,22 +15,23 @@ struct MoodSelectorShell: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Spacing.space8), count: 4)
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: Spacing.space8) {
-            ForEach(options, id: \.self) { option in
-                Button {
-                    selection = option
-                } label: {
-                    Text(option)
-                        .font(.caption)
-                        .foregroundStyle(selection == option ? Color.inkOnGold : Color.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity, minHeight: Geometry.minTouchTarget)
-                        .background(selection == option ? Color.accentGold : Color.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
+        glassGroup {
+            LazyVGrid(columns: columns, spacing: Spacing.space8) {
+                ForEach(options, id: \.self) { option in
+                    Button {
+                        selection = option
+                    } label: {
+                        Text(option)
+                            .font(.caption)
+                            .foregroundStyle(selection == option ? Color.inkOnGold : Color.textPrimary)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: Geometry.minTouchTarget)
+                            .selectableChipBackground(isSelected: selection == option)
+                    }
+                    // §6.11: selection is conveyed by a gold fill for sighted users — this is
+                    // the non-visual equivalent, since VoiceOver never announces color changes.
+                    .accessibilityAddTraits(selection == option ? .isSelected : [])
                 }
-                // §6.11: selection is conveyed by a gold fill for sighted users — this is
-                // the non-visual equivalent, since VoiceOver never announces color changes.
-                .accessibilityAddTraits(selection == option ? .isSelected : [])
             }
         }
         .animation(Motion.instant, value: selection)

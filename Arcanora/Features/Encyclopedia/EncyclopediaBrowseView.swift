@@ -80,23 +80,24 @@ struct EncyclopediaBrowseView: View {
 
     private var suitPicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.space8) {
-                ForEach(viewModel.suits, id: \.self) { suit in
-                    let isSelected = viewModel.selectedSuit == suit
-                    Button {
-                        viewModel.selectedSuit = suit
-                    } label: {
-                        Text(suit.capitalized)
-                            .font(.bodyUI)
-                            .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
-                            .padding(.horizontal, Spacing.space16)
-                            .frame(minHeight: Geometry.minTouchTarget)
-                            .background(isSelected ? Color.accentGold : Color.surfaceCard)
-                            .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
+            glassGroup {
+                HStack(spacing: Spacing.space8) {
+                    ForEach(viewModel.suits, id: \.self) { suit in
+                        let isSelected = viewModel.selectedSuit == suit
+                        Button {
+                            viewModel.selectedSuit = suit
+                        } label: {
+                            Text(suit.capitalized)
+                                .font(.bodyUI)
+                                .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
+                                .padding(.horizontal, Spacing.space16)
+                                .frame(minHeight: Geometry.minTouchTarget)
+                                .selectableChipBackground(isSelected: isSelected)
+                        }
                     }
                 }
+                .padding(.horizontal, Spacing.screenMargin)
             }
-            .padding(.horizontal, Spacing.screenMargin)
         }
     }
 

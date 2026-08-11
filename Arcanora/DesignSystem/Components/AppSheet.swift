@@ -18,7 +18,7 @@ extension View {
                 .presentationDetents([.medium, .large])
                 .presentationCornerRadius(Geometry.sheetRadius)
                 .presentationDragIndicator(.visible)
-                .background(Color.surfaceRaised)
+                .appSheetBackground()
         }
     }
 
@@ -34,7 +34,19 @@ extension View {
                 .presentationDetents([.medium, .large])
                 .presentationCornerRadius(Geometry.sheetRadius)
                 .presentationDragIndicator(.visible)
-                .background(Color.surfaceRaised)
+                .appSheetBackground()
+        }
+    }
+
+    /// iOS 26+: leaves the sheet's own presentation background alone, so the system's
+    /// native Liquid Glass sheet chrome shows through instead of a flat fill. Below that,
+    /// there's no OS-level glass to defer to, so it keeps the original opaque surface.
+    @ViewBuilder
+    private func appSheetBackground() -> some View {
+        if #available(iOS 26.0, *) {
+            self
+        } else {
+            self.background(Color.surfaceRaised)
         }
     }
 }

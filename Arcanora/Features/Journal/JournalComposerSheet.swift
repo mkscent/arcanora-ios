@@ -116,9 +116,11 @@ struct JournalComposerSheet: View {
     }
 
     private func chipGrid(_ labels: [String]) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: Spacing.space8)], spacing: Spacing.space8) {
-            ForEach(labels, id: \.self) { label in
-                tagChip(label)
+        glassGroup {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: Spacing.space8)], spacing: Spacing.space8) {
+                ForEach(labels, id: \.self) { label in
+                    tagChip(label)
+                }
             }
         }
     }
@@ -134,8 +136,7 @@ struct JournalComposerSheet: View {
                 .padding(.horizontal, Spacing.space16)
                 .frame(minHeight: Geometry.minTouchTarget)
                 .frame(maxWidth: .infinity)
-                .background(isSelected ? Color.accentGold : Color.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
+                .selectableChipBackground(isSelected: isSelected)
         }
         .buttonStyle(.plain)
         // §6.11: selection is conveyed by a gold fill for sighted users — VoiceOver never

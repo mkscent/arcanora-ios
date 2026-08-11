@@ -27,7 +27,7 @@ struct StatusBanner: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Spacing.space8)
                 .padding(.horizontal, Spacing.screenMargin)
-                .background(Color.surfaceRaised)
+                .glassSurface(fallback: Color.surfaceRaised, in: Rectangle())
         }
     }
 

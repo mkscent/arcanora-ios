@@ -11,12 +11,12 @@ import SwiftUI
 private struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.bodyUI)
+            .font(.bodyRead)
+            .fontWeight(.bold)
             .foregroundStyle(Color.textPrimary)
             .frame(maxWidth: .infinity, minHeight: 52)
             .overlay(
-                RoundedRectangle(cornerRadius: Geometry.buttonRadius, style: .continuous)
-                    .strokeBorder(Color.surfaceHairline, lineWidth: 0.5)
+                Capsule().strokeBorder(Color.surfaceHairline, lineWidth: 0.5)
             )
             .opacity(configuration.isPressed ? 0.6 : 1)
             .animation(Motion.instant, value: configuration.isPressed)
@@ -28,9 +28,25 @@ struct SecondaryButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(title, action: action)
-            .buttonStyle(SecondaryButtonStyle())
-            .frame(minHeight: Geometry.minTouchTarget)
+        Group {
+            if #available(iOS 26.0, *) {
+                // Real system glass (untinted) for the same reason as `PrimaryButton` —
+                // Apple's own chrome sells "ghost glass" better than a hand-rolled one.
+                Button(action: action) {
+                    Text(title)
+                        .font(.bodyRead)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Color.textPrimary)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.capsule)
+            } else {
+                Button(title, action: action)
+                    .buttonStyle(SecondaryButtonStyle())
+            }
+        }
+        .frame(minHeight: Geometry.minTouchTarget)
     }
 }
 

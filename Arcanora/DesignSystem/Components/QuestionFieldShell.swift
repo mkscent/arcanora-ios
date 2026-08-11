@@ -27,7 +27,12 @@ struct QuestionFieldShell: View {
             .lineLimit(dynamicTypeSize.isAccessibilitySize ? 1...12 : 1...4)
             .focused($isFocused)
             .padding(Spacing.space12)
-            .background(
+            .background {
+                if isFocused {
+                    Color.clear.glassSurface(fallback: .clear, in: RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous))
+                }
+            }
+            .overlay(
                 RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous)
                     .strokeBorder(isFocused ? Color.surfaceHairline : Color.clear, lineWidth: 0.5)
             )

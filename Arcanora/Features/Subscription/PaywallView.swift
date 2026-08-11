@@ -110,16 +110,17 @@ struct PaywallView: View {
                 .redacted(reason: .placeholder)
         }
         .padding(Spacing.space16)
-        .background(Color.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous))
+        .glassSurface(fallback: Color.surfaceCard)
     }
 
     // MARK: - Plan comparison (legible without scrolling — §14.3)
 
     private var plansSection: some View {
-        VStack(spacing: Spacing.space12) {
-            ForEach(viewModel.plans) { plan in
-                planCard(plan)
+        glassGroup {
+            VStack(spacing: Spacing.space12) {
+                ForEach(viewModel.plans) { plan in
+                    planCard(plan)
+                }
             }
         }
     }
@@ -154,12 +155,14 @@ struct PaywallView: View {
             }
             .padding(Spacing.space16)
             .frame(minHeight: Geometry.minTouchTarget)
-            .background(isSelected ? Color.accentGold.opacity(0.15) : Color.surfaceCard)
+            .glassSurface(
+                tint: isSelected ? Color.accentGold : nil,
+                fallback: isSelected ? Color.accentGold.opacity(0.15) : Color.surfaceCard
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous)
                     .strokeBorder(isSelected ? Color.accentGold : Color.surfaceHairline, lineWidth: isSelected ? 2 : 0.5)
             )
-            .clipShape(RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous))
         }
         .buttonStyle(.plain)
     }

@@ -29,8 +29,7 @@ struct InsightCardShell: View {
         }
         .padding(Spacing.space16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.surfaceRaised)
-        .clipShape(RoundedRectangle(cornerRadius: Geometry.cardRadius, style: .continuous))
+        .glassSurface(fallback: Color.surfaceRaised)
     }
 }
 

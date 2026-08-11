@@ -87,6 +87,7 @@ struct OnboardingFlowView: View {
             SingleSelectStepView(
                 title: "Your experience with tarot?",
                 options: viewModel.experienceOptions,
+                subtitles: viewModel.experienceOptionSubtitles,
                 selection: $viewModel.selectedExperience,
                 onContinue: viewModel.advanceFromExperience
             )
@@ -146,6 +147,7 @@ private struct IntroductionStepView: View {
 private struct MultiSelectStepView: View {
     let title: String
     let options: [String]
+    var subtitles: [String: String] = [:]
     @Binding var selection: Set<String>
     let canContinue: Bool
     let onContinue: () -> Void
@@ -156,30 +158,28 @@ private struct MultiSelectStepView: View {
                 .font(.title1)
                 .foregroundStyle(Color.textPrimary)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: Spacing.space8)], spacing: Spacing.space8) {
-                ForEach(options, id: \.self) { option in
-                    let isSelected = selection.contains(option)
-                    Button {
-                        if isSelected {
-                            selection.remove(option)
-                        } else {
-                            selection.insert(option)
+            glassGroup {
+                VStack(spacing: Spacing.space8) {
+                    ForEach(options, id: \.self) { option in
+                        let isSelected = selection.contains(option)
+                        OnboardingOptionRow(
+                            title: option,
+                            subtitle: subtitles[option],
+                            isSelected: isSelected,
+                            indicator: .checkbox
+                        ) {
+                            if isSelected {
+                                selection.remove(option)
+                            } else {
+                                selection.insert(option)
+                            }
                         }
-                    } label: {
-                        Text(option)
-                            .font(.bodyUI)
-                            .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
-                            .padding(.horizontal, Spacing.space16)
-                            .frame(minHeight: Geometry.minTouchTarget)
-                            .frame(maxWidth: .infinity)
-                            .background(isSelected ? Color.accentGold : Color.surfaceCard)
-                            .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
                     }
                 }
             }
 
             Spacer()
-            PrimaryButton(title: "Continue", action: onContinue)
+            PrimaryButton(title: "Continue", showsArrow: true, action: onContinue)
                 .disabled(!canContinue)
         }
         .padding(Spacing.screenMargin)
@@ -190,6 +190,7 @@ private struct MultiSelectStepView: View {
 private struct SingleSelectStepView: View {
     let title: String
     let options: [String]
+    var subtitles: [String: String] = [:]
     @Binding var selection: String?
     let onContinue: () -> Void
 
@@ -199,36 +200,24 @@ private struct SingleSelectStepView: View {
                 .font(.title1)
                 .foregroundStyle(Color.textPrimary)
 
-            VStack(spacing: Spacing.space8) {
-                ForEach(options, id: \.self) { option in
-                    let isSelected = selection == option
-                    Button {
-                        selection = option
-                    } label: {
-                        HStack {
-                            Text(option)
-                                .font(.bodyUI)
-                                .foregroundStyle(Color.textPrimary)
-                            Spacer()
-                            if isSelected {
-                                Image(systemName: "checkmark")
-                                    .foregroundStyle(Color.accentGold)
-                            }
+            glassGroup {
+                VStack(spacing: Spacing.space8) {
+                    ForEach(options, id: \.self) { option in
+                        let isSelected = selection == option
+                        OnboardingOptionRow(
+                            title: option,
+                            subtitle: subtitles[option],
+                            isSelected: isSelected,
+                            indicator: .radio
+                        ) {
+                            selection = option
                         }
-                        .padding(Spacing.space16)
-                        .frame(minHeight: Geometry.minTouchTarget)
-                        .background(Color.surfaceCard)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous)
-                                .strokeBorder(isSelected ? Color.accentGold : Color.clear, lineWidth: 1)
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous))
                     }
                 }
             }
 
             Spacer()
-            PrimaryButton(title: "Continue", action: onContinue)
+            PrimaryButton(title: "Continue", showsArrow: true, action: onContinue)
                 .disabled(selection == nil)
         }
         .padding(Spacing.screenMargin)

@@ -17,6 +17,11 @@ enum Geometry {
     static let buttonRadius: CGFloat = 12
     static let chipRadius: CGFloat = 8
     static let inputRadius: CGFloat = 12
+    /// Onboarding option rows (ui.png reference) — a noticeably softer, "big pill card"
+    /// radius than the rest of the app's cards/inputs, by design.
+    static let optionRowRadius: CGFloat = 20
+    /// Selection indicator (radio circle / checkbox) diameter in onboarding option rows.
+    static let optionIndicatorSize: CGFloat = 24
 
     /// Minimum touch target size, with 8pt minimum separation between adjacent targets.
     static let minTouchTarget: CGFloat = 44

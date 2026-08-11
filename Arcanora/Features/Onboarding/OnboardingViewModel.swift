@@ -33,6 +33,14 @@ final class OnboardingViewModel: ObservableObject {
     let experienceOptions = ["New to tarot", "Tried it", "Occasional", "Experienced"]
     let readingStyleOptions = ["Short & direct", "Detailed", "Reflective", "Traditional"]
 
+    /// One sentence per experience level, shown as the row subtitle (ui.png reference).
+    let experienceOptionSubtitles: [String: String] = [
+        "New to tarot": "Never pulled a card. Start me at the beginning.",
+        "Tried it": "A few readings, but the cards still blur together.",
+        "Occasional": "I pull now and then and mostly follow along.",
+        "Experienced": "I read for myself or others and know the spreads.",
+    ]
+
     private let profileRepository: ProfileRepository
     private let preferencesRepository: PreferencesRepository
     private let notificationPermissionRequester: NotificationPermissionRequesting

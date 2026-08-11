@@ -54,7 +54,7 @@ struct QuestionFramingStepView: View {
         .background(Color.surfaceVoid)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Spacing.space12) {
-                PrimaryButton(title: "Continue", action: viewModel.confirmQuestionAndProceedToDraw)
+                PrimaryButton(title: "Continue", showsArrow: true, action: viewModel.confirmQuestionAndProceedToDraw)
                     .disabled(viewModel.selectedSpread == nil)
                 TextButton(title: "Draw without a question") {
                     viewModel.question = ""
@@ -67,46 +67,48 @@ struct QuestionFramingStepView: View {
     }
 
     private var categoryChips: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: Spacing.space8)], spacing: Spacing.space8) {
-            ForEach(viewModel.availableCategories, id: \.self) { category in
-                let isSelected = viewModel.selectedCategory == category
-                Button {
-                    viewModel.selectedCategory = isSelected ? nil : category
-                } label: {
-                    Text(category)
-                        .font(.bodyUI)
-                        .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
-                        .padding(.horizontal, Spacing.space16)
-                        .frame(minHeight: Geometry.minTouchTarget)
-                        .frame(maxWidth: .infinity)
-                        .background(isSelected ? Color.accentGold : Color.surfaceCard)
-                        .clipShape(RoundedRectangle(cornerRadius: Geometry.chipRadius, style: .continuous))
+        glassGroup {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: Spacing.space8)], spacing: Spacing.space8) {
+                ForEach(viewModel.availableCategories, id: \.self) { category in
+                    let isSelected = viewModel.selectedCategory == category
+                    Button {
+                        viewModel.selectedCategory = isSelected ? nil : category
+                    } label: {
+                        Text(category)
+                            .font(.bodyUI)
+                            .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
+                            .padding(.horizontal, Spacing.space16)
+                            .frame(minHeight: Geometry.minTouchTarget)
+                            .frame(maxWidth: .infinity)
+                            .selectableChipBackground(isSelected: isSelected)
+                    }
                 }
             }
         }
     }
 
     private var spreadPicker: some View {
-        VStack(spacing: Spacing.space8) {
-            ForEach(pickableSpreads, id: \.id) { spread in
-                let isSelected = viewModel.selectedSpread?.id == spread.id
-                Button {
-                    viewModel.selectedSpread = spread
-                } label: {
-                    HStack {
-                        Text(spread.name ?? "")
-                            .font(.bodyUI)
-                            .foregroundStyle(Color.textPrimary)
-                        Spacer()
-                        if isSelected {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(Color.accentGold)
+        glassGroup {
+            VStack(spacing: Spacing.space8) {
+                ForEach(pickableSpreads, id: \.id) { spread in
+                    let isSelected = viewModel.selectedSpread?.id == spread.id
+                    Button {
+                        viewModel.selectedSpread = spread
+                    } label: {
+                        HStack {
+                            Text(spread.name ?? "")
+                                .font(.bodyUI)
+                                .foregroundStyle(Color.textPrimary)
+                            Spacer()
+                            if isSelected {
+                                Image(systemName: "checkmark")
+                                    .foregroundStyle(Color.accentGold)
+                            }
                         }
+                        .padding(Spacing.space16)
+                        .frame(minHeight: Geometry.minTouchTarget)
+                        .glassSurface(fallback: Color.surfaceCard, in: RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous))
                     }
-                    .padding(Spacing.space16)
-                    .frame(minHeight: Geometry.minTouchTarget)
-                    .background(Color.surfaceCard)
-                    .clipShape(RoundedRectangle(cornerRadius: Geometry.inputRadius, style: .continuous))
                 }
             }
         }
