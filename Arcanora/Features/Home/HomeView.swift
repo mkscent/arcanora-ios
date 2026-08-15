@@ -24,6 +24,8 @@ struct HomeView: View {
     @State private var composerReading: Reading?
     @State private var composerReflectionPrompt: String = ""
     @State private var journalDetailTarget: Reading?
+    @State private var isPresentingDrawTypePicker = false
+    @State private var drawTypePickerInitialSelection: DrawType = .singleCard
 
     private let oneCardSpread: Spread?
     private let threeCardSpread: Spread?
@@ -54,7 +56,7 @@ struct HomeView: View {
             .padding(.horizontal, Spacing.screenMargin)
             .padding(.vertical, Spacing.space24)
         }
-        .background(Color.surfaceVoid.ignoresSafeArea())
+        .screenBackdrop()
         .onAppear {
             viewModel.refresh()
             handlePendingDeepLinkIfNeeded()
@@ -68,6 +70,13 @@ struct HomeView: View {
         }
         .fullScreenCover(isPresented: $isPresentingFlow) {
             presentedFlow
+        }
+        .sheet(isPresented: $isPresentingDrawTypePicker) {
+            DrawTypePickerSheet(
+                selection: drawTypePickerInitialSelection,
+                isDailyCardDrawn: isDailyCardDrawn,
+                onConfirm: handleDrawTypeConfirmed
+            )
         }
         .appSheet(item: $composerReading) { reading in
             JournalComposerSheet(
@@ -145,6 +154,35 @@ struct HomeView: View {
         isPresentingFlow = true
     }
 
+    private var isDailyCardDrawn: Bool {
+        if case .drawn = viewModel.dailyCardState { return true }
+        return false
+    }
+
+    private func openDrawTypePicker(_ initialSelection: DrawType) {
+        drawTypePickerInitialSelection = initialSelection
+        isPresentingDrawTypePicker = true
+    }
+
+    private func handleDrawTypeConfirmed(_ drawType: DrawType) {
+        switch drawType {
+        case .dailyCard:
+            if case .drawn(let reading, _, _) = viewModel.dailyCardState {
+                present(.resume(reading))
+            } else {
+                present(.dailyCard)
+            }
+        case .singleCard:
+            guard let oneCardSpread else { return }
+            present(.presetSpread(oneCardSpread))
+        case .threeCard:
+            guard let threeCardSpread else { return }
+            present(.presetSpread(threeCardSpread))
+        case .askQuestion:
+            present(.spreadSelection)
+        }
+    }
+
     /// File 20 step 2: reuses whichever of the Daily Card module's own two entry points
     /// (`.dailyCard` to draw, `.resume` to reopen what's already drawn) its own button
     /// would use for the current state — never a second, widget-only entry point.
@@ -188,7 +226,7 @@ struct HomeView: View {
     private var streakBadge: some View {
         HStack(spacing: Spacing.space4) {
             Image(systemName: "sun.max.fill")
-            Text("\(viewModel.dailyCardStreak) day streak")
+            Text("\(viewModel.dailyCardStreak) days in a row")
         }
         .font(.caption)
         .fontWeight(.semibold)
@@ -271,6 +309,9 @@ struct HomeView: View {
                             .font(.bodyUI)
                             .foregroundStyle(Color.textSecondary)
                             .lineLimit(4)
+                        TextButton(title: "Read the full pull →") {
+                            present(.resume(reading))
+                        }
                     }
                 }
                 PrimaryButton(title: "Continue reflecting", showsArrow: true) {
@@ -299,35 +340,12 @@ struct HomeView: View {
     }
 
     private func arcanaBadge(for card: Card) -> some View {
-        Text(Self.arcanaBadgeText(for: card))
+        Text(card.arcanaLabel)
             .font(.caption)
             .foregroundStyle(Color.accentSageText)
             .padding(.horizontal, Spacing.space12)
             .padding(.vertical, Spacing.space4)
             .glassSurface(tint: Color.accentSage, fallback: Color.accentSage, in: Capsule())
-    }
-
-    private static func arcanaBadgeText(for card: Card) -> String {
-        guard card.arcana == "major" else { return card.suit?.capitalized ?? "" }
-        return "Major \(romanNumeral(card.number))"
-    }
-
-    private static func romanNumeral(_ number: Int32) -> String {
-        guard number > 0 else { return "0" }
-        let table: [(Int32, String)] = [
-            (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
-            (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
-            (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
-        ]
-        var remaining = number
-        var result = ""
-        for (value, symbol) in table {
-            while remaining >= value {
-                result += symbol
-                remaining -= value
-            }
-        }
-        return result
     }
 
     private static let todayDateFormatter: DateFormatter = {
@@ -336,44 +354,88 @@ struct HomeView: View {
         return formatter
     }()
 
-    // MARK: - Quick actions (no gold anywhere on this row — §7.3)
+    // MARK: - Draw something new (screens.png panel 01)
 
     private var quickActionsRow: some View {
-        glassGroup {
-            HStack(spacing: Spacing.space12) {
-                quickActionCard(title: "One Card", systemImage: "rectangle.portrait") {
-                    guard let oneCardSpread else { return }
-                    present(.presetSpread(oneCardSpread))
-                }
-                quickActionCard(title: "Three Card", systemImage: "rectangle.split.3x1") {
-                    guard let threeCardSpread else { return }
-                    present(.presetSpread(threeCardSpread))
-                }
-                quickActionCard(title: "Ask Tarot", systemImage: "wand.and.stars") {
-                    guard let oneCardSpread else { return }
-                    present(.presetSpread(oneCardSpread))
+        VStack(alignment: .leading, spacing: Spacing.space12) {
+            Text("Draw something new")
+                .overlineStyle()
+                .foregroundStyle(Color.textTertiary)
+
+            glassGroup {
+                HStack(spacing: Spacing.space12) {
+                    drawOptionCard(
+                        title: "Single card",
+                        subtitle: "One clear read",
+                        systemImage: "rectangle.portrait"
+                    ) {
+                        openDrawTypePicker(.singleCard)
+                    }
+                    drawOptionCard(
+                        title: "Three card",
+                        subtitle: "Past, present, next",
+                        systemImage: "rectangle.split.3x1"
+                    ) {
+                        openDrawTypePicker(.threeCard)
+                    }
                 }
             }
+
+            askQuestionRow
         }
     }
 
-    private func quickActionCard(title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+    private func drawOptionCard(title: String, subtitle: String, systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: Spacing.space8) {
+            VStack(alignment: .leading, spacing: Spacing.space8) {
                 Image(systemName: systemImage)
                     .font(.title2)
                     .foregroundStyle(Color.accentGold)
                 Text(title)
                     .font(.bodyUI)
+                    .fontWeight(.bold)
                     .foregroundStyle(Color.textPrimary)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(Color.textSecondary)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, Spacing.space24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Spacing.space16)
             .glassSurface(fallback: Color.surfaceCard, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous)
                     .strokeBorder(Color.surfaceHairline, lineWidth: 0.5)
             )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var askQuestionRow: some View {
+        Button {
+            openDrawTypePicker(.askQuestion)
+        } label: {
+            HStack(spacing: Spacing.space12) {
+                ZStack {
+                    Circle().fill(Color.accentGold.opacity(0.15))
+                    Image(systemName: "questionmark.circle")
+                        .foregroundStyle(Color.accentGold)
+                }
+                .frame(width: 40, height: 40)
+
+                VStack(alignment: .leading, spacing: Spacing.space4) {
+                    Text("Ask a question")
+                        .font(.bodyUI)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Color.textPrimary)
+                    Text("Type it out, then pull for it")
+                        .font(.caption)
+                        .foregroundStyle(Color.textSecondary)
+                }
+                Spacer()
+            }
+            .padding(Spacing.space16)
+            .frame(minHeight: Geometry.minTouchTarget)
+            .glassSurface(fallback: Color.surfaceOption, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
         }
         .buttonStyle(.plain)
     }

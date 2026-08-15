@@ -26,6 +26,7 @@ struct JournalTimelineView: View {
     @State private var isPresentingReadingFlow = false
     @State private var composerReading: Reading?
     @State private var composerReflectionPrompt: String = ""
+    @State private var selectedFilter: JournalRowFilter = .all
 
     var body: some View {
         NavigationStack {
@@ -42,7 +43,7 @@ struct JournalTimelineView: View {
                     list
                 }
             }
-            .navigationTitle("Journal")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     lockToggleButton
@@ -141,10 +142,29 @@ struct JournalTimelineView: View {
 
     private var list: some View {
         List {
-            ForEach(viewModel.sections) { section in
+            headerSection
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+            filterChipsRow
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+            if filteredSections.isEmpty {
+                EmptyStateView(message: "No readings match this filter yet.")
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Color.clear)
+            }
+
+            ForEach(filteredSections) { section in
                 Section {
                     ForEach(section.rows) { row in
-                        JournalRowView(row: row)
+                        JournalRowView(row: row, spreadKindLabel: Self.spreadKindLabel(for: row))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: Spacing.space4, leading: Spacing.screenMargin, bottom: Spacing.space4, trailing: Spacing.screenMargin))
                             .contentShape(Rectangle())
                             .onTapGesture {
                                 guard viewModel.handleRowTapped(row) else {
@@ -179,7 +199,84 @@ struct JournalTimelineView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background(Color.surfaceVoid)
+        .screenBackdrop()
+    }
+
+    // MARK: - Header + filters (screens.png panel 04)
+
+    private var headerSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.space4) {
+            Text("Journal")
+                .font(.title1)
+                .fontWeight(.bold)
+                .foregroundStyle(Color.textPrimary)
+            Text(journalSubtitle)
+                .font(.bodyUI)
+                .foregroundStyle(Color.textSecondary)
+        }
+        .padding(.horizontal, Spacing.screenMargin)
+        .padding(.top, Spacing.space8)
+        .padding(.bottom, Spacing.space16)
+    }
+
+    private var journalSubtitle: String {
+        let allRows = viewModel.sections.flatMap(\.rows)
+        guard let earliest = allRows.map(\.date).min() else {
+            return "Your readings will gather here."
+        }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "LLLL"
+        let count = allRows.count
+        return "\(count) reading\(count == 1 ? "" : "s") kept since \(formatter.string(from: earliest))."
+    }
+
+    private var filterChipsRow: some View {
+        HStack(spacing: Spacing.space8) {
+            ForEach(JournalRowFilter.allCases, id: \.self) { filter in
+                let isSelected = selectedFilter == filter
+                Button {
+                    selectedFilter = filter
+                } label: {
+                    Text(filter.rawValue)
+                        .font(.caption)
+                        .fontWeight(isSelected ? .semibold : .regular)
+                        .foregroundStyle(isSelected ? Color.inkOnGold : Color.textPrimary)
+                        .padding(.horizontal, Spacing.space16)
+                        .frame(minHeight: 36)
+                        .selectableChipBackground(isSelected: isSelected, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, Spacing.screenMargin)
+        .padding(.bottom, Spacing.space16)
+    }
+
+    private var filteredSections: [JournalMonthSection] {
+        guard selectedFilter != .all else { return viewModel.sections }
+        return viewModel.sections.compactMap { section in
+            let rows = section.rows.filter(matchesSelectedFilter)
+            guard !rows.isEmpty else { return nil }
+            return JournalMonthSection(id: section.id, title: section.title, rows: rows)
+        }
+    }
+
+    private func matchesSelectedFilter(_ row: JournalEntryRow) -> Bool {
+        switch selectedFilter {
+        case .all:
+            return true
+        case .questions:
+            return !(row.reading?.question?.isEmpty ?? true)
+        case .threeCard:
+            return row.readingCards.count >= 3
+        }
+    }
+
+    private static func spreadKindLabel(for row: JournalEntryRow) -> String {
+        if row.reading?.spreadNameSnapshot == "Daily Card" {
+            return "Card of the day"
+        }
+        return row.readingCards.count >= 3 ? "Three card" : "Single card"
     }
 
     private var lockToggleButton: some View {
@@ -233,39 +330,73 @@ struct IdentifiableURL: Identifiable {
     var id: URL { url }
 }
 
+private enum JournalRowFilter: String, CaseIterable {
+    case all = "All"
+    case questions = "Questions"
+    case threeCard = "Three card"
+}
+
 private struct JournalRowView: View {
     let row: JournalEntryRow
+    let spreadKindLabel: String
 
     var body: some View {
-        HStack(spacing: Spacing.space12) {
+        HStack(alignment: .top, spacing: Spacing.space12) {
             thumbnailStack
-            VStack(alignment: .leading, spacing: Spacing.space4) {
+
+            VStack(alignment: .leading, spacing: Spacing.space8) {
+                HStack(spacing: Spacing.space8) {
+                    Text(spreadKindLabel)
+                        .overlineStyle()
+                        .foregroundStyle(Color.textTertiary)
+                    Spacer()
+                    if row.isFavourite, !row.isLocked {
+                        Image(systemName: "heart.fill")
+                            .font(.caption)
+                            .foregroundStyle(Color.accentBurgundy)
+                    }
+                    if row.isLocked {
+                        Image(systemName: "lock.fill")
+                            .font(.caption)
+                            .foregroundStyle(Color.textTertiary)
+                    }
+                }
+
                 Text(row.titleText)
                     .font(.bodyUI)
+                    .fontWeight(.bold)
                     .foregroundStyle(row.isLocked ? Color.textTertiary : Color.textPrimary)
-                    .lineLimit(1)
-                Text(Self.dateFormatter.string(from: row.date))
-                    .font(.caption)
-                    .foregroundStyle(Color.textTertiary)
-            }
-            Spacer()
-            if row.isFavourite, !row.isLocked {
-                Image(systemName: "heart.fill")
-                    .font(.caption)
-                    .foregroundStyle(Color.accentBurgundy)
-            }
-            if row.isLocked {
-                Image(systemName: "lock.fill")
-                    .foregroundStyle(Color.textTertiary)
-            } else if let moodLabel = row.moodLabel {
-                Circle()
-                    .fill(Color.accentGold)
-                    .frame(width: 8, height: 8)
-                    .accessibilityLabel(moodLabel)
+                    .lineLimit(2)
+
+                if !row.isLocked {
+                    tagRow
+                }
             }
         }
-        .padding(.vertical, Spacing.space8)
+        .padding(Spacing.space16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(fallback: Color.surfaceOption, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
         .opacity(row.isLocked ? 0.5 : 1)
+    }
+
+    @ViewBuilder
+    private var tagRow: some View {
+        if row.moodLabel != nil || cardSummaryText != nil {
+            HStack(spacing: Spacing.space8) {
+                if let moodLabel = row.moodLabel {
+                    TagPill(text: moodLabel, style: .tinted)
+                }
+                if let cardSummaryText {
+                    TagPill(text: cardSummaryText, style: .plain)
+                }
+            }
+        }
+    }
+
+    private var cardSummaryText: String? {
+        guard let first = row.readingCards.first?.card?.name else { return nil }
+        let extra = row.readingCards.count - 1
+        return extra > 0 ? "\(first) · +\(extra)" : first
     }
 
     private var thumbnailStack: some View {
@@ -274,16 +405,10 @@ private struct JournalRowView: View {
                 CardArtworkResolver.image(assetName: card.card?.imageAssetName)
                     .resizable()
                     .aspectRatio(Geometry.cardAspectRatio, contentMode: .fill)
-                    .frame(width: 32, height: 32 / Geometry.cardAspectRatio)
+                    .frame(width: 36, height: 36 / Geometry.cardAspectRatio)
                     .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
             }
         }
-        .frame(width: 44, alignment: .leading)
+        .frame(width: 48, alignment: .leading)
     }
-
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        return formatter
-    }()
 }

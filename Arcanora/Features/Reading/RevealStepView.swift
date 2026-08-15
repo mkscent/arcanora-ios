@@ -37,7 +37,7 @@ struct RevealStepView: View {
                 )
             }
         }
-        .background(Color.surfaceVoid.ignoresSafeArea())
+        .screenBackdrop()
     }
 }
 

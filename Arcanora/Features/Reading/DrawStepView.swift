@@ -68,6 +68,6 @@ struct DrawStepView: View {
         }
         .padding(Spacing.ritualMargin)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.surfaceVoid)
+        .screenBackdrop()
     }
 }

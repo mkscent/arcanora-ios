@@ -33,14 +33,27 @@ struct InterpretationStepView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.space32) {
                 artworkRow
+                if viewModel.orderedReadingCards.count == 1 {
+                    cardIdentitySection
+                }
                 meaningSection
+                if viewModel.orderedReadingCards.count == 1 {
+                    quickQuestionChips
+                }
                 aiSection
                 reflectionSection
                 actionsSection
             }
             .padding(Spacing.screenMargin)
         }
-        .background(Color.surfaceVoid)
+        .screenBackdrop()
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text(headerOverline)
+                    .overlineStyle()
+                    .foregroundStyle(Color.textTertiary)
+            }
+        }
         .fullScreenCover(item: $enlargedCard) { card in
             enlargedArtwork(for: card)
         }
@@ -111,21 +124,109 @@ struct InterpretationStepView: View {
         }
     }
 
-    // MARK: - Traditional meaning (local, instant, zero network dependency)
+    // MARK: - Header / card identity (single-card layout, screens.png panel 03)
 
-    private var meaningSection: some View {
-        ForEach(viewModel.orderedReadingCards, id: \.id) { card in
-            VStack(alignment: .leading, spacing: Spacing.space12) {
-                if viewModel.orderedReadingCards.count > 1 {
-                    Text(card.positionLabel ?? "")
+    private var headerOverline: String {
+        let spreadLabel = viewModel.orderedReadingCards.count > 1 ? "\(viewModel.orderedReadingCards.count) card" : "Single card"
+        let whenLabel: String
+        if case .dailyCard = viewModel.entryContext {
+            whenLabel = "Today"
+        } else if let drawnAt = viewModel.reading?.drawnAt {
+            whenLabel = Self.relativeDateText(for: drawnAt)
+        } else {
+            whenLabel = "Today"
+        }
+        return "\(spreadLabel) · \(whenLabel)"
+    }
+
+    private static func relativeDateText(for date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return "Today" }
+        if calendar.isDateInYesterday(date) { return "Yesterday" }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "d MMM"
+        return formatter.string(from: date)
+    }
+
+    @ViewBuilder
+    private var cardIdentitySection: some View {
+        if let card = viewModel.orderedReadingCards.first {
+            VStack(alignment: .leading, spacing: Spacing.space4) {
+                Text(card.card?.name ?? "")
+                    .font(.title1)
+                    .fontWeight(.bold)
+                    .foregroundStyle(Color.textPrimary)
+                if let arcanaLabel = card.card?.arcanaLabel {
+                    Text("\(arcanaLabel) · \(card.isReversed ? "Reversed" : "Upright")")
                         .overlineStyle()
                         .foregroundStyle(Color.textTertiary)
                 }
-                InterpretationBlockShell(label: card.card?.name) {
+            }
+        }
+    }
+
+    // MARK: - Traditional meaning (local, instant, zero network dependency)
+
+    private var meaningSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.space16) {
+            HStack(spacing: Spacing.space4) {
+                Image(systemName: "sparkles")
+                Text("Your reading")
+            }
+            .overlineStyle()
+            .foregroundStyle(Color.accentGoldText)
+
+            ForEach(viewModel.orderedReadingCards, id: \.id) { card in
+                VStack(alignment: .leading, spacing: Spacing.space8) {
+                    if viewModel.orderedReadingCards.count > 1 {
+                        Text(card.positionLabel ?? "")
+                            .overlineStyle()
+                            .foregroundStyle(Color.textTertiary)
+                        Text(card.card?.name ?? "")
+                            .font(.bodyUI)
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.textPrimary)
+                    }
                     Text(viewModel.traditionalMeaningText(for: card))
+                        .font(.bodyRead)
+                        .lineSpacing(LineSpacing.bodyRead)
+                        .foregroundStyle(Color.textPrimary)
                 }
             }
         }
+        .padding(Spacing.space16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(fallback: Color.surfaceOption, in: RoundedRectangle(cornerRadius: Geometry.optionRowRadius, style: .continuous))
+    }
+
+    // MARK: - Quick-question chips (single card only — feed the same follow-up entry point)
+
+    private var quickQuestionChips: some View {
+        glassGroup {
+            HStack(spacing: Spacing.space8) {
+                quickQuestionChip(title: "Why this card?")
+                quickQuestionChip(title: "What do I do today?")
+                quickQuestionChip(title: "Ask my own") {
+                    handleAskFollowUpTapped()
+                }
+            }
+        }
+    }
+
+    private func quickQuestionChip(title: String, action: (() -> Void)? = nil) -> some View {
+        Button {
+            (action ?? { handleAskFollowUpTapped() })()
+        } label: {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(Color.textPrimary)
+                .padding(.horizontal, Spacing.space16)
+                .frame(minHeight: Geometry.minTouchTarget)
+                .glassSurface(fallback: Color.surfaceCard, in: Capsule())
+                .overlay(Capsule().strokeBorder(Color.surfaceHairline, lineWidth: 0.5))
+        }
+        .buttonStyle(.plain)
+        .disabled(viewModel.isOffline)
     }
 
     // MARK: - "For your question" (streamed AI)
@@ -212,31 +313,55 @@ struct InterpretationStepView: View {
 
     private var actionsSection: some View {
         VStack(spacing: Spacing.space12) {
-            PrimaryButton(title: "Save to journal") {
-                guard let onSaveToJournal, let reading = viewModel.reading else {
-                    placeholderSheetMessage = "The journal composer is coming in a future update."
-                    return
+            if viewModel.orderedReadingCards.count == 1 {
+                // Quick-question chips already surface the "ask a follow-up" entry point for a
+                // single-card reading (screens.png panel 03), so the pinned actions are just
+                // save + share here.
+                HStack(spacing: Spacing.space12) {
+                    PrimaryButton(title: "Save to journal", action: saveToJournal)
+                    shareIconButton
                 }
-                onSaveToJournal(reading, viewModel.reflectionPrompt)
-            }
+            } else {
+                PrimaryButton(title: "Save to journal", action: saveToJournal)
 
-            VStack(spacing: Spacing.space4) {
-                SecondaryButton(title: "Ask a follow-up") {
-                    handleAskFollowUpTapped()
+                VStack(spacing: Spacing.space4) {
+                    SecondaryButton(title: "Ask a follow-up") {
+                        handleAskFollowUpTapped()
+                    }
+                    .disabled(viewModel.isOffline)
+
+                    if viewModel.isOffline {
+                        Text("Follow-up needs a connection.")
+                            .font(.caption)
+                            .foregroundStyle(Color.textTertiary)
+                    }
                 }
-                .disabled(viewModel.isOffline)
 
-                if viewModel.isOffline {
-                    Text("Follow-up needs a connection.")
-                        .font(.caption)
-                        .foregroundStyle(Color.textTertiary)
+                TextButton(title: "Share") {
+                    handleShareTapped()
                 }
-            }
-
-            TextButton(title: "Share") {
-                handleShareTapped()
             }
         }
+    }
+
+    private func saveToJournal() {
+        guard let onSaveToJournal, let reading = viewModel.reading else {
+            placeholderSheetMessage = "The journal composer is coming in a future update."
+            return
+        }
+        onSaveToJournal(reading, viewModel.reflectionPrompt)
+    }
+
+    private var shareIconButton: some View {
+        Button(action: handleShareTapped) {
+            Image(systemName: "square.and.arrow.up")
+                .font(.title2)
+                .foregroundStyle(Color.textPrimary)
+                .frame(width: 52, height: 52)
+                .glassSurface(fallback: Color.surfaceCard, in: Circle())
+                .overlay(Circle().strokeBorder(Color.surfaceHairline, lineWidth: 0.5))
+        }
+        .buttonStyle(.plain)
     }
 
     private func handleAskFollowUpTapped() {
